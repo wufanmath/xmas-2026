@@ -1,0 +1,3469 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>吳凡數學 × 吳艾英文 年末拍貼機</title>
+    <meta
+      name="description"
+      content="吳凡數學 × 吳艾英文「感謝祭 × 聖誕節」純前端單檔網頁版拍貼機（人生四格），支援現場機台模式、學生手機模式與專屬領照頁。"
+    />
+    <meta property="og:title" content="吳凡數學 × 吳艾英文 年末拍貼機" />
+    <meta
+      property="og:description"
+      content="吳凡數學 × 吳艾英文「感謝祭 × 聖誕節」純前端單檔網頁版拍貼機（人生四格），留下屬於我們的年末四格回憶。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts: Plus Jakarta Sans (numerals/Latin) + Noto Sans TC (Traditional Chinese) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN (No build step required) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                DEFAULT: '#1b427d',
+                hover: '#143361',
+                soft: '#eef3fa',
+                border: '#d5e0f0',
+              },
+              surface: '#f3f4f6',
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- qrcode.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+      :root {
+        --brand: #1b427d;
+        --brand-hover: #143361;
+        --surface: #f3f4f6;
+      }
+
+      html,
+      body {
+        background-color: var(--surface);
+        color: #111827;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        touch-action: manipulation;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      @keyframes shutterFlash {
+        0% {
+          opacity: 0.96;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      .animate-flash {
+        animation: shutterFlash 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes countPop {
+        0% {
+          opacity: 0;
+          transform: scale(1.22);
+        }
+        20% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        85% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        100% {
+          opacity: 0.35;
+          transform: scale(0.94);
+        }
+      }
+
+      .animate-count-pop {
+        animation: countPop 920ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes developSlide {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(220%);
+        }
+      }
+
+      .animate-develop-bar {
+        animation: developSlide 1.3s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animate-flash,
+        .animate-count-pop,
+        .animate-develop-bar {
+          animation: none !important;
+        }
+      }
+
+      /* Ensure QR code canvas/img scales crisply */
+      #kiosk-qrcode img,
+      #kiosk-qrcode canvas {
+        display: block;
+        width: 100% !important;
+        height: auto !important;
+        image-rendering: pixelated;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-[#f3f4f6] text-slate-900 selection:bg-[#1b427d]/15 selection:text-[#1b427d]">
+    <!-- ====================================================================== -->
+    <!-- 全域輕量提示訊息 Toast                                                   -->
+    <!-- ====================================================================== -->
+    <div
+      id="global-toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed left-1/2 top-5 z-50 -translate-x-1/2 opacity-0 transition-all duration-200"
+    >
+      <div
+        id="global-toast-text"
+        class="rounded-xl border border-slate-200 bg-slate-900 px-4 py-2.5 text-sm font-medium text-white shadow-lg"
+      ></div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- 模式 0：LINE / IG / FB 內建瀏覽器防呆引導頁                                -->
+    <!-- ====================================================================== -->
+    <section id="view-inapp-guard" class="hidden min-h-screen flex-col items-center justify-center px-5 py-10">
+      <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+        <div class="mb-6 border-b border-slate-100 pb-5">
+          <p class="text-xs font-semibold tracking-wide text-[#1b427d]" data-bind="brand"></p>
+          <h1 class="mt-1.5 text-xl font-bold tracking-tight text-slate-900">請使用外部瀏覽器開啟拍貼機</h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            偵測到您目前使用 <span id="inapp-browser-name" class="font-semibold text-slate-900">應用程式內建瀏覽器</span>，可能無法正常啟用相機或下載相片。
+          </p>
+        </div>
+
+        <div class="space-y-4 text-sm text-slate-700">
+          <div class="rounded-xl bg-[#f3f4f6] p-4">
+            <p class="font-semibold text-slate-900">iPhone / iPad 用戶</p>
+            <p class="mt-1 leading-relaxed text-slate-600">
+              點選畫面右下角或右上角「⋯」選單，選擇「以 Safari 開啟」或「在預設瀏覽器中開啟」。
+            </p>
+          </div>
+          <div class="rounded-xl bg-[#f3f4f6] p-4">
+            <p class="font-semibold text-slate-900">Android 手機用戶</p>
+            <p class="mt-1 leading-relaxed text-slate-600">
+              點選畫面右上角「⋮」選單，選擇「在 Chrome 中開啟」或「以其他瀏覽器開啟」。
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-3">
+          <button
+            id="btn-inapp-copy"
+            type="button"
+            class="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1b427d] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#143361] active:scale-[0.99]"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>一鍵複製網址</span>
+          </button>
+
+          <button
+            id="btn-inapp-bypass"
+            type="button"
+            class="flex h-11 w-full items-center justify-center rounded-xl text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
+          >
+            我已切換或仍想在此嘗試開啟
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- 模式 3：專屬領照頁 (?view=編碼後的 Cloudinary 圖片網址)                    -->
+    <!-- ====================================================================== -->
+    <section id="view-pickup" class="hidden min-h-screen flex-col">
+      <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+        <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
+          <span class="truncate text-base font-bold tracking-tight text-[#1b427d]" data-bind="brand"></span>
+          <span class="shrink-0 text-xs font-medium text-slate-500">專屬領照頁</span>
+        </div>
+      </header>
+
+      <main class="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-6 sm:px-6 sm:py-10">
+        <!-- 驗證失敗或載入錯誤卡片 -->
+        <div id="pickup-error-card" class="mx-auto hidden w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 text-center shadow-sm">
+          <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <h1 class="text-lg font-bold text-slate-900">無法顯示相片</h1>
+          <p id="pickup-error-msg" class="mt-2 text-sm leading-relaxed text-slate-600">
+            此領照連結格式無效或已過期，請重新掃描現場機台 QR Code。
+          </p>
+        </div>
+
+        <!-- 正常領照內容 -->
+        <div id="pickup-content" class="hidden grid-cols-1 items-start gap-6 lg:grid lg:grid-cols-12 lg:gap-10">
+          <!-- 左側：9:16 成品圖展示 -->
+          <div class="flex flex-col items-center lg:col-span-6">
+            <div class="relative w-full max-w-[360px] overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <div id="pickup-loading" class="flex aspect-[9/16] w-full flex-col items-center justify-center rounded-xl bg-slate-100 text-slate-500">
+                <div class="h-7 w-7 animate-spin rounded-full border-2 border-slate-300 border-t-[#1b427d]"></div>
+                <p class="mt-3 text-xs font-medium">相片載入中...</p>
+              </div>
+              <img
+                id="pickup-image"
+                alt="吳凡數學 × 吳艾英文 拍貼機成品照"
+                referrerpolicy="no-referrer"
+                class="hidden aspect-[9/16] w-full rounded-xl object-contain"
+              />
+            </div>
+            <p class="mt-3 text-center text-xs font-medium text-slate-600">
+              長按上方相片即可直接儲存至手機相簿
+            </p>
+          </div>
+
+          <!-- 右側：下載與抽獎說明 -->
+          <div class="mt-6 flex flex-col gap-5 lg:col-span-6 lg:mt-0">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+              <p class="text-xs font-medium text-slate-500" data-bind="subtitle"></p>
+              <h1 class="mt-1.5 text-2xl font-bold tracking-tight text-slate-900" data-bind="title"></h1>
+
+              <div class="mt-6 space-y-3">
+                <button
+                  id="btn-pickup-download"
+                  type="button"
+                  class="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1b427d] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#143361] active:scale-[0.99]"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span id="btn-pickup-download-label">下載相片</span>
+                </button>
+                <p class="text-xs leading-relaxed text-slate-500" data-bind="iosSaveHint"></p>
+              </div>
+
+              <div class="mt-6 border-t border-slate-100 pt-6">
+                <h2 class="text-sm font-bold text-slate-900">年末感謝祭抽獎參加方式</h2>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-bind="raffleNotice"></p>
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#f3f4f6] px-4 py-3">
+                  <span class="text-xs font-semibold text-[#1b427d]" data-bind="igTagHint"></span>
+                  <button
+                    id="btn-pickup-copy-ig"
+                    type="button"
+                    class="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#1b427d] hover:text-[#1b427d]"
+                  >
+                    複製帳號
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- 模式 1：現場機台模式 (?mode=kiosk)                                       -->
+    <!-- ====================================================================== -->
+    <section id="view-kiosk" class="hidden h-[100dvh] w-full flex-col overflow-hidden bg-[#f3f4f6]">
+      <!-- 極簡頂部列 -->
+      <header class="z-20 shrink-0 border-b border-slate-200 bg-white">
+        <div class="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-6 px-5 lg:px-8">
+          <div class="flex min-w-0 items-center gap-3">
+            <span class="whitespace-nowrap text-base font-bold tracking-tight text-[#1b427d]" data-bind="brand"></span>
+            <span class="hidden text-slate-300 sm:inline" aria-hidden="true">·</span>
+            <span class="hidden truncate text-sm font-medium text-slate-600 sm:inline" data-bind="title"></span>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-2">
+            <!-- 靜音開關 -->
+            <button
+              id="btn-kiosk-mute"
+              type="button"
+              title="切換提示音與快門音效"
+              aria-label="切換音效"
+              class="flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            >
+              <svg id="icon-kiosk-sound-on" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <svg id="icon-kiosk-sound-off" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+
+            <!-- 低調齒輪設定按鈕 -->
+            <button
+              id="btn-kiosk-settings"
+              type="button"
+              title="機台設定"
+              aria-label="開啟機台設定"
+              class="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-800"
+            >
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 主內容容器：一頁完整呈現無捲動 -->
+      <main class="relative flex flex-1 overflow-y-auto lg:overflow-hidden">
+        <!-- (1-A) 待機頁：相機完全關閉防過熱 -->
+        <div id="kiosk-standby" class="mx-auto flex w-full max-w-[1360px] flex-1 items-center px-6 py-6 lg:px-10">
+          <div class="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            <!-- 左側品牌主視覺與啟動按鈕 -->
+            <div class="lg:col-span-6">
+              <p class="text-sm font-semibold text-[#1b427d]" data-bind="subtitle"></p>
+              <h1 class="mt-3 text-balance text-4xl font-bold leading-tight tracking-tight text-slate-900 xl:text-5xl">
+                年末感謝祭 × 聖誕節<br />專屬人生四格拍貼機
+              </h1>
+              <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-600" data-bind="raffleNotice"></p>
+
+              <!-- 簡潔三步驟流程 -->
+              <div class="mt-7 grid grid-cols-3 gap-4 border-y border-slate-200 py-5">
+                <div>
+                  <span class="tabular-nums text-xs font-bold text-[#1b427d]">01</span>
+                  <p class="mt-1 text-sm font-semibold text-slate-900">挑選外框濾鏡</p>
+                  <p class="mt-0.5 text-xs text-slate-500">即時對位互動合拍</p>
+                </div>
+                <div>
+                  <span class="tabular-nums text-xs font-bold text-[#1b427d]">02</span>
+                  <p class="mt-1 text-sm font-semibold text-slate-900">倒數連續快拍</p>
+                  <p class="mt-0.5 text-xs text-slate-500">3 秒提示一次完成</p>
+                </div>
+                <div>
+                  <span class="tabular-nums text-xs font-bold text-[#1b427d]">03</span>
+                  <p class="mt-1 text-sm font-semibold text-slate-900">掃碼秒領美照</p>
+                  <p class="mt-0.5 text-xs text-slate-500">發限動參加抽獎</p>
+                </div>
+              </div>
+
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <button
+                  id="btn-kiosk-start"
+                  type="button"
+                  class="flex h-14 items-center justify-center gap-3 rounded-xl bg-[#1b427d] px-9 text-base font-semibold text-white shadow-sm transition-all hover:bg-[#143361] active:scale-[0.98]"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  <span>開始拍照</span>
+                </button>
+                <span class="text-sm text-slate-500">點擊按鈕，或按空白鍵／Enter／簡報筆開始</span>
+              </div>
+            </div>
+
+            <!-- 右側三款限定外框即時預覽展示 -->
+            <div class="lg:col-span-6">
+              <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div class="mb-4 flex items-center justify-between">
+                  <h2 class="text-sm font-semibold text-slate-900">本次活動限定外框</h2>
+                  <span class="text-xs text-slate-500">9:16 限動版 · 4×6 典藏版</span>
+                </div>
+                <div id="kiosk-standby-showcase" class="grid grid-cols-3 gap-4">
+                  <!-- 由 JS 動態填入三款外框縮圖 -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (1-B) 機台預覽與連拍工作區 -->
+        <div id="kiosk-capture" class="mx-auto hidden w-full max-w-[1440px] flex-1 p-4 lg:p-6">
+          <div class="grid h-full grid-cols-1 gap-5 lg:grid-cols-12">
+            <!-- 左側大型拍攝舞台（佔 8 欄） -->
+            <div class="relative flex min-h-[380px] flex-col items-center justify-center overflow-hidden rounded-2xl bg-slate-900 p-4 lg:col-span-8 lg:h-full">
+              <!-- 上方拍攝進度資訊列 -->
+              <div class="pointer-events-none absolute left-4 right-4 top-4 z-20 flex items-center justify-between">
+                <div id="kiosk-stage-label" class="rounded-lg bg-black/55 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+                  預覽對位中
+                </div>
+                <div id="kiosk-shot-counter" class="tabular-nums rounded-lg bg-black/55 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+                  第 1 / 4 格
+                </div>
+              </div>
+
+              <!-- 動態對齊當前外框格子比例的視窗框 -->
+              <div class="flex h-full w-full items-center justify-center py-8">
+                <div
+                  id="kiosk-viewport-box"
+                  class="relative overflow-hidden rounded-xl bg-black shadow-2xl ring-1 ring-white/15 transition-[aspect-ratio] duration-200"
+                  style="aspect-ratio: 460 / 560; max-height: 100%; max-width: 100%; height: 100%;"
+                >
+                  <video
+                    id="kiosk-video"
+                    autoplay
+                    playsinline
+                    muted
+                    class="h-full w-full object-cover"
+                  ></video>
+                  <!-- 測試用模擬鏡頭 Canvas（僅無實體鏡頭時手動啟用） -->
+                  <canvas id="kiosk-mock-canvas" class="hidden h-full w-full object-cover"></canvas>
+
+                  <!-- 前景去背對位預覽圖層（絕不鏡像，精準裁切至當前格座標） -->
+                  <img
+                    id="kiosk-overlay-crop"
+                    alt=""
+                    aria-hidden="true"
+                    class="pointer-events-none absolute max-w-none select-none"
+                  />
+
+                  <!-- 倒數大數字 -->
+                  <div
+                    id="kiosk-countdown-wrap"
+                    class="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center bg-black/25"
+                  >
+                    <span
+                      id="kiosk-countdown-num"
+                      class="tabular-nums text-[7rem] font-bold leading-none text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)] lg:text-[9rem]"
+                    >
+                      3
+                    </span>
+                  </div>
+
+                  <!-- 白屏快門閃光特效 -->
+                  <div id="kiosk-flash" class="pointer-events-none absolute inset-0 z-30 bg-white opacity-0"></div>
+                </div>
+              </div>
+
+              <!-- 底部已拍縮圖進度條（連拍期間顯示） -->
+              <div id="kiosk-progress-strip" class="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
+                <!-- 由 JS 動態生成對應格數的縮圖槽 -->
+              </div>
+
+              <!-- 相機錯誤覆蓋層 -->
+              <div id="kiosk-cam-error" class="absolute inset-0 z-30 hidden flex-col items-center justify-center bg-slate-900/95 p-6 text-center">
+                <p id="kiosk-cam-error-msg" class="max-w-md text-base font-semibold text-white">無法存取攝影機</p>
+                <p class="mt-2 max-w-md text-sm text-slate-300">
+                  請確認瀏覽器已允許相機權限，並檢查外接鏡頭（如 Insta360 X4 Webcam 模式）是否已正確連接。
+                </p>
+                <div class="mt-6 flex flex-wrap justify-center gap-3">
+                  <button
+                    id="btn-kiosk-retry-cam"
+                    type="button"
+                    class="h-11 rounded-xl bg-white px-5 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-100"
+                  >
+                    重新偵測鏡頭
+                  </button>
+                  <button
+                    id="btn-kiosk-mock-cam"
+                    type="button"
+                    class="h-11 rounded-xl border border-white/25 px-5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+                  >
+                    無鏡頭時啟用模擬預覽
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右側控制面板（佔 4 欄） -->
+            <aside class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-4 lg:h-full lg:overflow-y-auto">
+              <div class="space-y-5">
+                <!-- 外框選擇 -->
+                <div>
+                  <div class="mb-2.5 flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-slate-900">1. 選擇外框款式</h2>
+                    <span id="kiosk-selected-frame-meta" class="text-xs text-slate-500">4 格連拍</span>
+                  </div>
+                  <div id="kiosk-frame-list" class="grid grid-cols-3 gap-2.5">
+                    <!-- JS 動態產生外框選擇卡片 -->
+                  </div>
+                </div>
+
+                <!-- 格位對位檢視切換 -->
+                <div class="border-t border-slate-100 pt-4">
+                  <div class="mb-2 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-700">檢視各格前景去背對位</span>
+                    <span class="text-xs text-slate-400">開拍後自動切換</span>
+                  </div>
+                  <div id="kiosk-slot-preview-tabs" class="flex items-center gap-1.5 rounded-xl bg-[#f3f4f6] p-1">
+                    <!-- JS 動態產生 1~N 格切換鈕 -->
+                  </div>
+                </div>
+
+                <!-- 濾鏡選擇 -->
+                <div class="border-t border-slate-100 pt-4">
+                  <h2 class="mb-2.5 text-sm font-bold text-slate-900">2. 選擇人像濾鏡</h2>
+                  <div id="kiosk-filter-list" class="grid grid-cols-2 gap-2">
+                    <!-- JS 動態產生濾鏡按鈕 -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- 底部操作按鈕區 -->
+              <div class="mt-5 space-y-2.5 border-t border-slate-100 pt-4">
+                <button
+                  id="btn-kiosk-shoot"
+                  type="button"
+                  class="flex h-14 w-full items-center justify-center gap-2.5 rounded-xl bg-[#1b427d] px-5 text-base font-semibold text-white transition-all hover:bg-[#143361] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+                  </svg>
+                  <span id="btn-kiosk-shoot-label">開始四連拍（空白鍵）</span>
+                </button>
+                <button
+                  id="btn-kiosk-back-standby"
+                  type="button"
+                  class="flex h-11 w-full items-center justify-center rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:opacity-40"
+                >
+                  返回待機頁
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- (1-C) 機台相片沖洗中過場頁 -->
+        <div id="kiosk-processing" class="mx-auto hidden w-full max-w-md flex-1 items-center justify-center p-6">
+          <div class="w-full rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+            <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef3fa] text-[#1b427d]">
+              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            <h2 class="text-xl font-bold tracking-tight text-slate-900">相片沖洗中</h2>
+            <p id="kiosk-processing-status" class="mt-2 text-sm text-slate-600">正在合成專屬四格相片與產生領照 QR Code...</p>
+            <div class="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+              <div class="animate-develop-bar h-full w-2/5 rounded-full bg-[#1b427d]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (1-D) 機台成品領照頁（雙欄一頁呈現無捲動） -->
+        <div id="kiosk-result" class="mx-auto hidden w-full max-w-[1280px] flex-1 items-center px-6 py-5 lg:px-10">
+          <div class="grid h-full max-h-[calc(100dvh-6rem)] w-full grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
+            <!-- 左側：9:16 成品圖展示 -->
+            <div class="flex h-full items-center justify-center lg:col-span-6">
+              <div class="flex h-full max-h-[calc(100dvh-8rem)] items-center justify-center rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+                <img
+                  id="kiosk-result-img"
+                  alt="拍攝完成 9:16 成品照"
+                  class="h-full max-h-[calc(100dvh-10rem)] w-auto rounded-xl object-contain"
+                />
+              </div>
+            </div>
+
+            <!-- 右側：QR Code 領照與抽獎提示 -->
+            <div class="flex flex-col justify-center lg:col-span-6">
+              <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:p-7">
+                <!-- 成功上傳並產生 QR Code 區塊 -->
+                <div id="kiosk-qr-success" class="hidden">
+                  <div class="flex flex-col items-center gap-6 sm:flex-row sm:items-center">
+                    <div class="shrink-0 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+                      <div id="kiosk-qrcode" class="h-[196px] w-[196px]"></div>
+                    </div>
+                    <div class="min-w-0 flex-1 text-center sm:text-left">
+                      <p class="text-xs font-semibold text-[#1b427d]">拍攝完成</p>
+                      <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">手機掃碼立即領照</h2>
+                      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                        請打開手機相機掃描左側 QR Code，即可儲存 9:16 高畫質限定相片。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 上傳失敗或尚未設定 Cloudinary 容錯區塊 -->
+                <div id="kiosk-qr-fallback" class="hidden">
+                  <p class="text-xs font-semibold text-amber-700">雲端同步提示</p>
+                  <h2 class="mt-1 text-xl font-bold text-slate-900">暫時無法產生雲端 QR Code</h2>
+                  <p id="kiosk-upload-error-msg" class="mt-2 text-sm leading-relaxed text-slate-600">
+                    網路連線中斷或尚未設定 Cloudinary 參數，您可重試上傳或先從本機備份下載相片。
+                  </p>
+                  <div class="mt-4 flex flex-wrap gap-2.5">
+                    <button
+                      id="btn-kiosk-retry-upload"
+                      type="button"
+                      class="h-11 rounded-xl bg-[#1b427d] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#143361]"
+                    >
+                      重試上傳
+                    </button>
+                    <button
+                      id="btn-kiosk-dl-story"
+                      type="button"
+                      class="h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:border-[#1b427d] hover:text-[#1b427d]"
+                    >
+                      本機備份 9:16
+                    </button>
+                    <button
+                      id="btn-kiosk-dl-print"
+                      type="button"
+                      class="h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:border-[#1b427d] hover:text-[#1b427d]"
+                    >
+                      本機備份 4×6
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 抽獎說明 -->
+                <div class="mt-6 border-t border-slate-100 pt-5">
+                  <p class="text-xs font-bold text-slate-900">IG 公開分享抽獎說明</p>
+                  <p class="mt-1.5 text-sm leading-relaxed text-slate-600" data-bind="raffleNotice"></p>
+                  <p class="mt-2 text-xs font-semibold text-[#1b427d]" data-bind="igTagHint"></p>
+                </div>
+
+                <!-- 自動重置倒數與下一位按鈕 -->
+                <div class="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                  <p class="tabular-nums text-sm text-slate-500">
+                    <span id="kiosk-reset-timer" class="font-bold text-slate-900">60</span> 秒後自動返回待機頁
+                  </p>
+                  <button
+                    id="btn-kiosk-next"
+                    type="button"
+                    class="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#1b427d] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#143361] active:scale-[0.98]"
+                  >
+                    <span>下一位拍攝</span>
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- 右下角極小、不干擾視覺的 4x6 列印檔背景備份狀態指示（僅有任務時顯示） -->
+      <button
+        id="kiosk-print-status"
+        type="button"
+        class="fixed bottom-3 right-4 z-30 hidden items-center gap-1.5 rounded-lg bg-white/90 px-2.5 py-1 text-[11px] font-medium text-slate-500 shadow-sm ring-1 ring-slate-200/80 backdrop-blur-sm transition-colors hover:text-slate-900"
+      >
+        <span id="kiosk-print-dot" class="h-2 w-2 rounded-full bg-slate-400"></span>
+        <span id="kiosk-print-text">列印檔備份中</span>
+      </button>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- 機台設定彈窗（Cloudinary / 攝影機鏡頭 / 鏡像 / 音效）                     -->
+    <!-- ====================================================================== -->
+    <div
+      id="kiosk-settings-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="kiosk-settings-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 p-4 backdrop-blur-sm"
+    >
+      <div class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <h2 id="kiosk-settings-title" class="text-base font-bold text-slate-900">現場機台設定</h2>
+          <button
+            id="btn-settings-close"
+            type="button"
+            aria-label="關閉設定"
+            class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <form id="kiosk-settings-form" class="mt-5 space-y-4">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="input-cloud-name" class="block text-xs font-semibold text-slate-700">Cloudinary Cloud Name</label>
+              <input
+                id="input-cloud-name"
+                type="text"
+                placeholder="例如：wufan-events"
+                autocomplete="off"
+                class="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition-colors focus:border-[#1b427d]"
+              />
+            </div>
+            <div>
+              <label for="input-upload-preset" class="block text-xs font-semibold text-slate-700">Unsigned Upload Preset</label>
+              <input
+                id="input-upload-preset"
+                type="text"
+                placeholder="例如：xmas_photobooth"
+                autocomplete="off"
+                class="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition-colors focus:border-[#1b427d]"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="select-kiosk-camera" class="block text-xs font-semibold text-slate-700">攝影機鏡頭裝置</label>
+              <button
+                id="btn-refresh-devices"
+                type="button"
+                class="text-xs font-medium text-[#1b427d] hover:underline"
+              >
+                重新偵測鏡頭
+              </button>
+            </div>
+            <select
+              id="select-kiosk-camera"
+              class="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition-colors focus:border-[#1b427d]"
+            >
+              <option value="">自動選擇預設鏡頭（優先 1080p）</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
+            <label class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 px-4 py-3">
+              <span class="text-sm font-medium text-slate-800">左右鏡像預覽與拍照</span>
+              <input id="checkbox-kiosk-mirror" type="checkbox" class="h-4 w-4 accent-[#1b427d]" />
+            </label>
+            <label class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 px-4 py-3">
+              <span class="text-sm font-medium text-slate-800">倒數與快門音效</span>
+              <input id="checkbox-kiosk-sound" type="checkbox" class="h-4 w-4 accent-[#1b427d]" />
+            </label>
+          </div>
+
+          <p class="text-xs leading-relaxed text-slate-500">
+            設定值將安全儲存於本機瀏覽器（localStorage）。也可透過網址附加
+            <code class="rounded bg-slate-100 px-1 py-0.5 text-[11px] text-slate-700">&amp;cloud=...&amp;preset=...</code>
+            自動寫入並立即隱藏參數。
+          </p>
+
+          <div class="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+            <button
+              id="btn-settings-cancel"
+              type="button"
+              class="h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50"
+            >
+              取消
+            </button>
+            <button
+              type="submit"
+              class="h-11 rounded-xl bg-[#1b427d] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#143361]"
+            >
+              儲存設定
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- 模式 2：學生手機模式（無 mode 與 view 參數）                              -->
+    <!-- ====================================================================== -->
+    <section id="view-mobile" class="hidden min-h-screen flex-col bg-[#f3f4f6]">
+      <!-- 頂部極簡品牌列（高 52px，符合行動裝置頂欄比例） -->
+      <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+        <div class="mx-auto flex h-[52px] max-w-5xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
+          <div class="min-w-0">
+            <p class="truncate text-sm font-bold tracking-tight text-[#1b427d] sm:text-base" data-bind="brand"></p>
+          </div>
+          <div class="flex shrink-0 items-center gap-1.5">
+            <button
+              id="btn-mobile-flip"
+              type="button"
+              aria-label="切換前後鏡頭"
+              class="flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-[#1b427d] hover:text-[#1b427d]"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17 2l4 4-4 4"></path>
+                <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
+                <path d="M7 22l-4-4 4-4"></path>
+                <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
+              </svg>
+              <span>切換鏡頭</span>
+            </button>
+            <button
+              id="btn-mobile-mute"
+              type="button"
+              aria-label="切換音效"
+              class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:border-[#1b427d] hover:text-[#1b427d]"
+            >
+              <svg id="icon-mobile-sound-on" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <svg id="icon-mobile-sound-off" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- (2-A) 手機拍攝與預覽畫面（桌面寬螢幕自動雙欄展開） -->
+      <main id="mobile-capture-view" class="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-4 sm:px-6 sm:py-6">
+        <div class="grid flex-1 grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+          <!-- 相機預覽舞台 -->
+          <div class="lg:col-span-7">
+            <div class="relative flex min-h-[340px] flex-col items-center justify-center overflow-hidden rounded-2xl bg-slate-900 p-3.5 sm:min-h-[480px] sm:p-5">
+              <div class="pointer-events-none absolute left-3.5 right-3.5 top-3.5 z-20 flex items-center justify-between">
+                <span id="mobile-stage-label" class="rounded-lg bg-black/55 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                  準備拍攝
+                </span>
+                <span id="mobile-shot-counter" class="tabular-nums rounded-lg bg-black/55 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                  第 1 / 4 格
+                </span>
+              </div>
+
+              <div class="flex h-[52vh] max-h-[520px] w-full items-center justify-center py-6 sm:h-[540px]">
+                <div
+                  id="mobile-viewport-box"
+                  class="relative overflow-hidden rounded-xl bg-black shadow-2xl ring-1 ring-white/15 transition-[aspect-ratio] duration-200"
+                  style="aspect-ratio: 460 / 560; max-height: 100%; max-width: 100%; height: 100%;"
+                >
+                  <video
+                    id="mobile-video"
+                    autoplay
+                    playsinline
+                    muted
+                    class="h-full w-full object-cover"
+                  ></video>
+                  <canvas id="mobile-mock-canvas" class="hidden h-full w-full object-cover"></canvas>
+
+                  <!-- 前景去背對位預覽圖層（絕不鏡像） -->
+                  <img
+                    id="mobile-overlay-crop"
+                    alt=""
+                    aria-hidden="true"
+                    class="pointer-events-none absolute max-w-none select-none"
+                  />
+
+                  <!-- 倒數大數字 -->
+                  <div
+                    id="mobile-countdown-wrap"
+                    class="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center bg-black/25"
+                  >
+                    <span
+                      id="mobile-countdown-num"
+                      class="tabular-nums text-[5.5rem] font-bold leading-none text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.55)] sm:text-[7rem]"
+                    >
+                      3
+                    </span>
+                  </div>
+
+                  <!-- 白屏快門閃光 -->
+                  <div id="mobile-flash" class="pointer-events-none absolute inset-0 z-30 bg-white opacity-0"></div>
+                </div>
+              </div>
+
+              <!-- 已拍張數進度點 -->
+              <div id="mobile-progress-strip" class="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5"></div>
+
+              <!-- 相機尚未啟動或錯誤引導 -->
+              <div id="mobile-cam-error" class="absolute inset-0 z-30 hidden flex-col items-center justify-center bg-slate-900/95 p-6 text-center">
+                <p id="mobile-cam-error-msg" class="text-base font-semibold text-white">無法開啟相機</p>
+                <p class="mt-2 max-w-xs text-xs leading-relaxed text-slate-300">
+                  請確認已允許本網頁存取相機權限，並使用 Safari（iOS）或 Chrome（Android）瀏覽。
+                </p>
+                <div class="mt-5 flex flex-wrap justify-center gap-2.5">
+                  <button
+                    id="btn-mobile-retry-cam"
+                    type="button"
+                    class="h-11 rounded-xl bg-white px-5 text-sm font-semibold text-slate-900"
+                  >
+                    重新開啟相機
+                  </button>
+                  <button
+                    id="btn-mobile-mock-cam"
+                    type="button"
+                    class="h-11 rounded-xl border border-white/25 px-4 text-xs font-medium text-white"
+                  >
+                    使用模擬畫面測試
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 控制面板（外框 / 對位檢視 / 濾鏡 / 快門） -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 lg:col-span-5">
+            <div class="mb-4 border-b border-slate-100 pb-3.5">
+              <p class="text-xs font-medium text-slate-500" data-bind="subtitle"></p>
+              <h1 class="mt-0.5 text-lg font-bold tracking-tight text-slate-900" data-bind="title"></h1>
+            </div>
+
+            <!-- 外框選擇 -->
+            <div>
+              <div class="mb-2 flex items-center justify-between">
+                <h2 class="text-xs font-bold text-slate-800">選擇限定外框</h2>
+                <span id="mobile-selected-frame-meta" class="text-xs text-slate-500">4 格連拍</span>
+              </div>
+              <div id="mobile-frame-list" class="grid grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <!-- 格位對位檢視 -->
+            <div class="mt-4 border-t border-slate-100 pt-3.5">
+              <div class="mb-2 flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-700">預覽各格對位框</span>
+                <span class="text-[11px] text-slate-400">可預先確認去背互動位置</span>
+              </div>
+              <div id="mobile-slot-preview-tabs" class="flex items-center gap-1 rounded-xl bg-[#f3f4f6] p-1"></div>
+            </div>
+
+            <!-- 濾鏡選擇 -->
+            <div class="mt-4 border-t border-slate-100 pt-3.5">
+              <h2 class="mb-2 text-xs font-bold text-slate-800">選擇人像濾鏡</h2>
+              <div id="mobile-filter-list" class="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-2 lg:overflow-visible"></div>
+            </div>
+
+            <!-- 開始拍攝 CTA -->
+            <div class="mt-5 pt-2">
+              <button
+                id="btn-mobile-shoot"
+                type="button"
+                class="flex h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#1b427d] px-5 py-3.5 text-base font-semibold text-white shadow-sm transition-all hover:bg-[#143361] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+                </svg>
+                <span id="btn-mobile-shoot-label">開始四連拍</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- (2-B) 手機相片合成過場 -->
+      <main id="mobile-processing-view" class="mx-auto hidden w-full max-w-md flex-1 items-center justify-center p-5">
+        <div class="w-full rounded-2xl border border-slate-200 bg-white p-7 text-center shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900">相片沖洗中</h2>
+          <p class="mt-1.5 text-sm text-slate-500">正在為您合成高畫質 9:16 專屬人生四格...</p>
+          <div class="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div class="animate-develop-bar h-full w-2/5 rounded-full bg-[#1b427d]"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- (2-C) 手機拍完成品頁（不需等待上傳即刻顯示） -->
+      <main id="mobile-result-view" class="mx-auto hidden w-full max-w-5xl flex-1 px-4 py-5 sm:px-6 sm:py-8">
+        <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10">
+          <!-- 成品預覽圖 -->
+          <div class="flex flex-col items-center lg:col-span-6">
+            <div class="w-full max-w-[350px] overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <img
+                id="mobile-result-img"
+                alt="拍攝完成的 9:16 人生四格相片"
+                class="aspect-[9/16] w-full rounded-xl object-contain"
+              />
+            </div>
+            <p class="mt-3 text-center text-xs font-medium text-slate-600" data-bind="iosSaveHint"></p>
+          </div>
+
+          <!-- 下載與抽獎指引卡片 -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <p class="text-xs font-semibold text-[#1b427d]">拍攝完成</p>
+              <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">您的年末四格相片已完成</h2>
+
+              <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+                <button
+                  id="btn-mobile-download"
+                  type="button"
+                  class="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#1b427d] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#143361] active:scale-[0.98]"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>下載相片</span>
+                </button>
+                <button
+                  id="btn-mobile-retake"
+                  type="button"
+                  class="flex h-12 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700 transition-colors hover:border-[#1b427d] hover:text-[#1b427d]"
+                >
+                  重新拍攝
+                </button>
+              </div>
+
+              <div class="mt-6 border-t border-slate-100 pt-5">
+                <h3 class="text-sm font-bold text-slate-900">發 IG 公開限動／貼文參加抽獎</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-bind="raffleNotice"></p>
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#f3f4f6] px-4 py-3">
+                  <span class="text-xs font-semibold text-[#1b427d]" data-bind="igTagHint"></span>
+                  <button
+                    id="btn-mobile-copy-ig"
+                    type="button"
+                    class="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#1b427d] hover:text-[#1b427d]"
+                  >
+                    複製帳號
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- 核心應用程式腳本（單一檔案無建置依賴）                                     -->
+    <!-- ====================================================================== -->
+    <script>
+      'use strict';
+
+      /* ========================================================================
+       * 1. 集中式活動與系統設定（CONFIG）
+       *    日後更換外框 PNG、調整文案、填入 Cloudinary 資訊皆在此處修改即可。
+       * ====================================================================== */
+      const CONFIG = {
+        /**
+         * Cloudinary 雲端圖床設定（使用 Unsigned Upload Preset）
+         * - cloudName: 您的 Cloudinary Cloud Name（機台模式亦可透過設定或網址參數覆寫並存於 localStorage）
+         * - defaultUploadPreset: 預設的 Unsigned Upload Preset（手機模式靜默備份或預設值使用）
+         * - uploadMobilePrint: 布林值，設為 true 且有設定 cloudName 與 defaultUploadPreset 時，
+         *                      學生手機模式拍完也會在背景靜默上傳 4x6 列印版
+         */
+        cloudinary: {
+          cloudName: '',
+          defaultUploadPreset: '',
+          uploadMobilePrint: false,
+        },
+
+        /**
+         * 活動文案設定（台灣繁體中文）
+         */
+        copy: {
+          brand: '吳凡數學 × 吳艾英文',
+          title: '感謝祭 × 聖誕節 拍貼機',
+          subtitle: '2025 年末限定 · 人生四格回憶',
+          igHandles: '@wufan_math @wuai_english',
+          igTagHint: '標記 @wufan_math 與 @wuai_english',
+          raffleNotice:
+            '拍完照公開分享至 Instagram 限時動態或貼文並標記官方帳號，出示畫面給現場工作人員，即可參加年末「感謝祭 × 聖誕節」抽獎乙次！',
+          iosSaveHint: 'iPhone／Safari 用戶若無法直接下載，請長按上方相片選擇「儲存到照片」',
+        },
+
+        /**
+         * 拍攝與流程參數
+         * 注意：連拍張數會自動依據當前外框的 story.slots.length 決定（預設 4 張）
+         */
+        capture: {
+          countdownSeconds: 3, // 每張拍攝前的倒數秒數
+          intervalSeconds: 1.2, // 拍完一張後到下一張倒數的間隔秒數
+          kioskResetSeconds: 60, // 機台領照頁自動返回待機頁的秒數
+          storyJpegQuality: 0.82, // 9:16 限動版 JPG 品質（兼顧清晰度與掃碼秒開，約 300~400KB）
+          printJpegQuality: 0.92, // 4x6 列印版 JPG 品質（高解析度供後續沖印）
+        },
+
+        /**
+         * 外框清單（FRAMES）
+         * - 每款皆同時定義 story（9:16，預設 1080x1920）與 print（4x6，預設 1200x1800）
+         * - overlayUrl 留空字串或載入失敗時，系統會以離屏 Canvas 動態繪製
+         *   「半透明裝飾＋完整透明挖空」的範例 PNG 供測試對位與流程。
+         * - 正式上線時將透明挖空 PNG 放上同網域或支援 CORS 的網址填入 overlayUrl 即可。
+         */
+        FRAMES: [
+          {
+            id: 'classic-navy',
+            name: '冬日深藍',
+            styleTag: '經典 2×2 四格',
+            placeholderTheme: {
+              bg: '#1b427d',
+              fg: '#ffffff',
+              accent: '#d8c39e',
+              line: 'rgba(255,255,255,0.28)',
+              decoColor: 'rgba(216,195,158,0.85)',
+            },
+            story: {
+              width: 1080,
+              height: 1920,
+              overlayUrl: '',
+              slots: [
+                { x: 64, y: 270, w: 458, h: 575 },
+                { x: 558, y: 270, w: 458, h: 575 },
+                { x: 64, y: 882, w: 458, h: 575 },
+                { x: 558, y: 882, w: 458, h: 575 },
+              ],
+            },
+            print: {
+              width: 1200,
+              height: 1800,
+              overlayUrl: '',
+              slots: [
+                { x: 72, y: 215, w: 508, h: 615 },
+                { x: 620, y: 215, w: 508, h: 615 },
+                { x: 72, y: 868, w: 508, h: 615 },
+                { x: 620, y: 868, w: 508, h: 615 },
+              ],
+            },
+          },
+          {
+            id: 'snow-film',
+            name: '雪白膠捲',
+            styleTag: '寬幅四連拍',
+            placeholderTheme: {
+              bg: '#f8fafc',
+              fg: '#1b427d',
+              accent: '#1b427d',
+              line: 'rgba(27,66,125,0.22)',
+              decoColor: 'rgba(27,66,125,0.78)',
+            },
+            story: {
+              width: 1080,
+              height: 1920,
+              overlayUrl: '',
+              slots: [
+                { x: 90, y: 210, w: 900, h: 356 },
+                { x: 90, y: 594, w: 900, h: 356 },
+                { x: 90, y: 978, w: 900, h: 356 },
+                { x: 90, y: 1362, w: 900, h: 356 },
+              ],
+            },
+            print: {
+              width: 1200,
+              height: 1800,
+              overlayUrl: '',
+              slots: [
+                { x: 150, y: 145, w: 900, h: 356 },
+                { x: 150, y: 525, w: 900, h: 356 },
+                { x: 150, y: 905, w: 900, h: 356 },
+                { x: 150, y: 1285, w: 900, h: 356 },
+              ],
+            },
+          },
+          {
+            id: 'xmas-editorial',
+            name: '聖誕暖金',
+            styleTag: '不對稱互動格',
+            placeholderTheme: {
+              bg: '#faf7f1',
+              fg: '#1b427d',
+              accent: '#9f2f2f',
+              line: 'rgba(159,47,47,0.25)',
+              decoColor: 'rgba(159,47,47,0.82)',
+            },
+            story: {
+              width: 1080,
+              height: 1920,
+              overlayUrl: '',
+              slots: [
+                { x: 70, y: 245, w: 940, h: 465 },
+                { x: 70, y: 742, w: 454, h: 520 },
+                { x: 556, y: 742, w: 454, h: 520 },
+                { x: 70, y: 1294, w: 940, h: 376 },
+              ],
+            },
+            print: {
+              width: 1200,
+              height: 1800,
+              overlayUrl: '',
+              slots: [
+                { x: 80, y: 190, w: 1040, h: 455 },
+                { x: 80, y: 676, w: 504, h: 500 },
+                { x: 616, y: 676, w: 504, h: 500 },
+                { x: 80, y: 1208, w: 1040, h: 365 },
+              ],
+            },
+          },
+        ],
+
+        /**
+         * 濾鏡清單（FILTERS）
+         * 同時包含即時預覽用 CSS filter 與不支援 ctx.filter 之瀏覽器（如舊版 iOS Safari）的像素調整參數
+         */
+        FILTERS: [
+          {
+            id: 'original',
+            name: '原圖自然',
+            cssFilter: 'none',
+            fallback: null,
+          },
+          {
+            id: 'bright-beauty',
+            name: '清透提亮美肌',
+            cssFilter: 'brightness(1.09) contrast(0.95) saturate(1.06)',
+            fallback: {
+              brightness: 1.09,
+              contrast: 0.95,
+              saturation: 1.06,
+              sepia: 0,
+              grayscale: 0,
+              softGlow: 'rgba(255, 248, 242, 0.12)',
+            },
+          },
+          {
+            id: 'japanese-film',
+            name: '日系底片柔光',
+            cssFilter: 'brightness(1.05) contrast(0.91) saturate(0.88) sepia(0.13)',
+            fallback: {
+              brightness: 1.05,
+              contrast: 0.91,
+              saturation: 0.88,
+              sepia: 0.13,
+              grayscale: 0,
+              softGlow: 'rgba(245, 236, 220, 0.14)',
+            },
+          },
+          {
+            id: 'editorial-bw',
+            name: '質感黑白',
+            cssFilter: 'grayscale(1) contrast(1.12) brightness(1.03)',
+            fallback: {
+              brightness: 1.03,
+              contrast: 1.12,
+              saturation: 0,
+              sepia: 0,
+              grayscale: 1,
+              softGlow: null,
+            },
+          },
+          {
+            id: 'winter-cool',
+            name: '冬日冷調清新',
+            cssFilter: 'brightness(1.04) contrast(1.04) saturate(0.92) hue-rotate(-6deg)',
+            fallback: {
+              brightness: 1.04,
+              contrast: 1.04,
+              saturation: 0.92,
+              sepia: 0,
+              grayscale: 0,
+              coolShift: true,
+              softGlow: 'rgba(225, 238, 255, 0.08)',
+            },
+          },
+        ],
+      };
+
+      /* ========================================================================
+       * 2. LocalStorage 鍵名與全域執行狀態
+       * ====================================================================== */
+      const STORAGE_KEYS = {
+        cloudName: 'wufan_pb_cloud_name',
+        uploadPreset: 'wufan_pb_upload_preset',
+        cameraDeviceId: 'wufan_pb_camera_device_id',
+        kioskMirror: 'wufan_pb_kiosk_mirror',
+        soundMuted: 'wufan_pb_sound_muted',
+      };
+
+      const appState = {
+        mode: 'mobile', // 'kiosk' | 'mobile' | 'pickup'
+        kioskStage: 'standby', // 'standby' | 'preview' | 'shooting' | 'processing' | 'result'
+        mobileStage: 'capture', // 'capture' | 'shooting' | 'processing' | 'result'
+
+        selectedFrameId: CONFIG.FRAMES[0].id,
+        selectedFilterId: CONFIG.FILTERS[0].id,
+        previewSlotIndex: 0,
+
+        // 相機狀態
+        activeStream: null,
+        selectedDeviceId: localStorage.getItem(STORAGE_KEYS.cameraDeviceId) || '',
+        mobileFacingMode: 'user', // 'user' | 'environment'
+        kioskMirror: localStorage.getItem(STORAGE_KEYS.kioskMirror) !== 'false', // 預設開啟鏡像
+        isMuted: localStorage.getItem(STORAGE_KEYS.soundMuted) === 'true',
+        isMockCamera: false,
+        mockRafId: null,
+
+        // 連拍與成品狀態
+        isShooting: false,
+        capturedShots: [],
+        currentSessionId: '',
+        latestStoryBlob: null,
+        latestPrintBlob: null,
+        latestStoryObjectUrl: '',
+        latestFrameId: '',
+
+        // 機台自動重置計時器
+        kioskResetIntervalId: null,
+        kioskResetRemaining: CONFIG.capture.kioskResetSeconds,
+
+        // 4x6 背景列印上傳追蹤（不受返回待機影響）
+        printUploadActiveCount: 0,
+        lastFailedPrintTask: null,
+        printUploadStatus: 'idle', // 'idle' | 'uploading' | 'done' | 'error'
+
+        // 快取已載入或動態生成的外框圖片
+        overlayCache: new Map(),
+        ctxFilterSupported: null,
+      };
+
+      /* ========================================================================
+       * 3. 工具函式（文案綁定、Toast、剪貼簿、Cloudinary 設定讀取）
+       * ====================================================================== */
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function bindCopyText() {
+        document.querySelectorAll('[data-bind]').forEach((el) => {
+          const key = el.getAttribute('data-bind');
+          if (key && CONFIG.copy[key]) {
+            el.textContent = CONFIG.copy[key];
+          }
+        });
+      }
+
+      let toastTimer = null;
+      function showToast(message, durationMs = 2400) {
+        const toast = $('global-toast');
+        const text = $('global-toast-text');
+        if (!toast || !text) return;
+        text.textContent = message;
+        toast.classList.remove('opacity-0', '-translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', '-translate-y-2');
+        }, durationMs);
+      }
+
+      async function copyTextSafe(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (_) {
+          // 退回傳統複製
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function getEffectiveCloudName() {
+        const stored = (localStorage.getItem(STORAGE_KEYS.cloudName) || '').trim();
+        return stored || (CONFIG.cloudinary.cloudName || '').trim();
+      }
+
+      function getEffectiveUploadPreset() {
+        const stored = (localStorage.getItem(STORAGE_KEYS.uploadPreset) || '').trim();
+        return stored || (CONFIG.cloudinary.defaultUploadPreset || '').trim();
+      }
+
+      function getCurrentFrame() {
+        return CONFIG.FRAMES.find((f) => f.id === appState.selectedFrameId) || CONFIG.FRAMES[0];
+      }
+
+      function getCurrentFilter() {
+        return CONFIG.FILTERS.find((f) => f.id === appState.selectedFilterId) || CONFIG.FILTERS[0];
+      }
+
+      function isCurrentCameraMirrored() {
+        if (appState.mode === 'kiosk') {
+          return appState.kioskMirror;
+        }
+        return appState.mobileFacingMode === 'user';
+      }
+
+      function generateSessionId() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const ts =
+          now.getFullYear() +
+          pad(now.getMonth() + 1) +
+          pad(now.getDate()) +
+          pad(now.getHours()) +
+          pad(now.getMinutes()) +
+          pad(now.getSeconds());
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let rand = '';
+        for (let i = 0; i < 4; i++) {
+          rand += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return `${ts}-${rand}`;
+      }
+
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+
+      /* ========================================================================
+       * 4. Web Audio API 合成提示音與快門聲（無需外部音效檔）
+       * ====================================================================== */
+      const SoundEngine = {
+        ctx: null,
+
+        ensureContext() {
+          if (appState.isMuted) return null;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!this.ctx) {
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+
+        playBeep(isFinal = false) {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(isFinal ? 920 : 660, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + (isFinal ? 0.18 : 0.11));
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + (isFinal ? 0.2 : 0.13));
+        },
+
+        playShutter() {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          // 機械快門短脈衝白噪音
+          const sampleRate = ctx.sampleRate;
+          const length = Math.floor(sampleRate * 0.075);
+          const buffer = ctx.createBuffer(1, length, sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < length; i++) {
+            const env = Math.pow(1 - i / length, 2.2);
+            data[i] = (Math.random() * 2 - 1) * env;
+          }
+
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1800, now);
+          filter.Q.setValueAtTime(0.9, now);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.32, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(now);
+
+          // 搭配清脆低頻機械撞擊聲
+          const clickOsc = ctx.createOscillator();
+          const clickGain = ctx.createGain();
+          clickOsc.type = 'triangle';
+          clickOsc.frequency.setValueAtTime(220, now);
+          clickOsc.frequency.exponentialRampToValueAtTime(65, now + 0.045);
+          clickGain.gain.setValueAtTime(0.22, now);
+          clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          clickOsc.connect(clickGain);
+          clickGain.connect(ctx.destination);
+          clickOsc.start(now);
+          clickOsc.stop(now + 0.055);
+        },
+
+        playCompleteChime() {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          [587.33, 880].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            const t = now + idx * 0.11;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(0.12, t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.3);
+          });
+        },
+      };
+
+      function syncMuteIcons() {
+        const muted = appState.isMuted;
+        const kioskOn = $('icon-kiosk-sound-on');
+        const kioskOff = $('icon-kiosk-sound-off');
+        const mobOn = $('icon-mobile-sound-on');
+        const mobOff = $('icon-mobile-sound-off');
+        if (kioskOn && kioskOff) {
+          kioskOn.classList.toggle('hidden', muted);
+          kioskOff.classList.toggle('hidden', !muted);
+        }
+        if (mobOn && mobOff) {
+          mobOn.classList.toggle('hidden', muted);
+          mobOff.classList.toggle('hidden', !muted);
+        }
+      }
+
+      function toggleMute() {
+        appState.isMuted = !appState.isMuted;
+        localStorage.setItem(STORAGE_KEYS.soundMuted, String(appState.isMuted));
+        syncMuteIcons();
+        if (!appState.isMuted) {
+          SoundEngine.playBeep(false);
+          showToast('已開啟提示音與快門音效');
+        } else {
+          showToast('已靜音');
+        }
+      }
+
+      /* ========================================================================
+       * 5. 動態佔位外框 PNG 生成器（含完整透明挖空與前景對位示意元素）
+       * ====================================================================== */
+      function drawSnowflake(ctx, cx, cy, r, color) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = Math.max(1.8, r * 0.08);
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -r);
+          ctx.stroke();
+          // 細緻分支
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 0.58);
+          ctx.lineTo(-r * 0.22, -r * 0.78);
+          ctx.moveTo(0, -r * 0.58);
+          ctx.lineTo(r * 0.22, -r * 0.78);
+          ctx.stroke();
+          ctx.rotate(Math.PI / 3);
+        }
+        ctx.restore();
+      }
+
+      function drawFourPointStar(ctx, cx, cy, r, color) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.quadraticCurveTo(0, 0, 0, r);
+        ctx.quadraticCurveTo(0, 0, -r, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -r);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function generatePlaceholderOverlayDataUrl(frame, variant) {
+        const spec = frame[variant];
+        const theme = frame.placeholderTheme || {
+          bg: '#1b427d',
+          fg: '#ffffff',
+          accent: '#d8c39e',
+          line: 'rgba(255,255,255,0.28)',
+          decoColor: 'rgba(216,195,158,0.85)',
+        };
+
+        const canvas = document.createElement('canvas');
+        canvas.width = spec.width;
+        canvas.height = spec.height;
+        const ctx = canvas.getContext('2d');
+
+        // 1. 外框底色
+        ctx.fillStyle = theme.bg;
+        ctx.fillRect(0, 0, spec.width, spec.height);
+
+        // 2. 極簡外框細線
+        const pad = Math.round(spec.width * 0.026);
+        ctx.strokeStyle = theme.line;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(pad, pad, spec.width - pad * 2, spec.height - pad * 2);
+
+        // 3. 淡雅聖誕幾何點綴（雪花與四角星）
+        ctx.save();
+        ctx.globalAlpha = 0.28;
+        drawSnowflake(ctx, pad + 56, pad + 56, 28, theme.accent);
+        drawSnowflake(ctx, spec.width - pad - 56, pad + 56, 22, theme.accent);
+        drawFourPointStar(ctx, spec.width - pad - 110, pad + 42, 12, theme.accent);
+        drawSnowflake(ctx, spec.width - pad - 62, spec.height - pad - 62, 32, theme.accent);
+        drawFourPointStar(ctx, pad + 64, spec.height - pad - 68, 14, theme.accent);
+        ctx.restore();
+
+        // 4. 頂部活動字樣與規格標籤
+        const isStory = variant === 'story';
+        const headerY = isStory ? 96 : 74;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = theme.fg;
+        ctx.font = `700 ${isStory ? 44 : 42}px "Plus Jakarta Sans", "Noto Sans TC", sans-serif`;
+        ctx.fillText(CONFIG.copy.brand, spec.width / 2, headerY);
+
+        ctx.fillStyle = theme.accent;
+        ctx.font = `600 ${isStory ? 26 : 24}px "Plus Jakarta Sans", "Noto Sans TC", sans-serif`;
+        ctx.fillText(
+          `感謝祭 × 聖誕節  ·  ${frame.name}（${isStory ? '9:16 限動版' : '4×6 列印版'}）`,
+          spec.width / 2,
+          headerY + (isStory ? 54 : 44)
+        );
+
+        // 5. 底部品牌落款
+        const footerY = spec.height - (isStory ? 84 : 62);
+        ctx.fillStyle = theme.fg;
+        ctx.font = `600 ${isStory ? 28 : 26}px "Plus Jakarta Sans", "Noto Sans TC", sans-serif`;
+        ctx.fillText('WINTER THANKSGIVING & CHRISTMAS · 2025', spec.width / 2, footerY - (isStory ? 34 : 26));
+        ctx.globalAlpha = 0.72;
+        ctx.font = `500 ${isStory ? 22 : 20}px "Plus Jakarta Sans", "Noto Sans TC", sans-serif`;
+        ctx.fillText(CONFIG.copy.igHandles, spec.width / 2, footerY + 8);
+        ctx.globalAlpha = 1;
+
+        // 6. 關鍵：使用 destination-out 挖出 100% 完全透明的照片格洞口
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        spec.slots.forEach((slot) => {
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(slot.x, slot.y, slot.w, slot.h);
+        });
+        ctx.restore();
+
+        // 7. 切回 source-over，補上細緻邊框、格號標記與「半透明前景去背互動示意角」
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        spec.slots.forEach((slot, idx) => {
+          // 格子內側細邊線
+          ctx.strokeStyle = theme.line;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(slot.x, slot.y, slot.w, slot.h);
+
+          // 左上角低調格號
+          const badgeSize = Math.max(36, Math.round(Math.min(slot.w, slot.h) * 0.1));
+          ctx.fillStyle = 'rgba(27, 66, 125, 0.78)';
+          ctx.fillRect(slot.x + 14, slot.y + 14, badgeSize + 14, badgeSize);
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = `700 ${Math.round(badgeSize * 0.52)}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillText(String(idx + 1).padStart(2, '0'), slot.x + 14 + (badgeSize + 14) / 2, slot.y + 14 + badgeSize / 2 + 1);
+
+          // 右下角「半透明聖誕幾何前景示意元素」（讓學生與主辦方可立即測試前景去背對位效果）
+          const decoRadius = Math.round(Math.min(slot.w, slot.h) * 0.14);
+          const decoCx = slot.x + slot.w - decoRadius - 14;
+          const decoCy = slot.y + slot.h - decoRadius - 14;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(slot.x, slot.y, slot.w, slot.h);
+          ctx.clip();
+
+          // 半透明優雅弧形飾片壓在格子邊緣（不遮擋畫面主體）
+          ctx.fillStyle = theme.bg === '#1b427d' ? 'rgba(27, 66, 125, 0.42)' : 'rgba(255, 255, 255, 0.55)';
+          ctx.beginPath();
+          ctx.arc(slot.x + slot.w, slot.y + slot.h, decoRadius * 1.65, Math.PI, Math.PI * 1.5);
+          ctx.lineTo(slot.x + slot.w, slot.y + slot.h);
+          ctx.closePath();
+          ctx.fill();
+
+          drawSnowflake(ctx, decoCx + decoRadius * 0.35, decoCy + decoRadius * 0.35, decoRadius * 0.55, theme.decoColor);
+          ctx.restore();
+        });
+        ctx.restore();
+
+        return canvas.toDataURL('image/png');
+      }
+
+      function loadImageWithCors(url) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = (err) => reject(err);
+          img.src = url;
+        });
+      }
+
+      async function getOverlayAsset(frame, variant) {
+        const cacheKey = `${frame.id}__${variant}`;
+        if (appState.overlayCache.has(cacheKey)) {
+          return appState.overlayCache.get(cacheKey);
+        }
+
+        const spec = frame[variant];
+        if (spec.overlayUrl && spec.overlayUrl.trim() !== '') {
+          try {
+            const img = await loadImageWithCors(spec.overlayUrl.trim());
+            const asset = { img, url: spec.overlayUrl.trim(), isPlaceholder: false };
+            appState.overlayCache.set(cacheKey, asset);
+            return asset;
+          } catch (err) {
+            console.warn(`[Overlay] 無法載入自訂外框 (${spec.overlayUrl})，自動改用動態佔位框：`, err);
+          }
+        }
+
+        const placeholderUrl = generatePlaceholderOverlayDataUrl(frame, variant);
+        const img = await loadImageWithCors(placeholderUrl);
+        const asset = { img, url: placeholderUrl, isPlaceholder: true };
+        appState.overlayCache.set(cacheKey, asset);
+        return asset;
+      }
+
+      /* ========================================================================
+       * 6. iOS Safari ctx.filter 相容偵測與安全像素 Fallback 引擎
+       * ====================================================================== */
+      function detectCanvasFilterSupport() {
+        if (appState.ctxFilterSupported !== null) {
+          return appState.ctxFilterSupported;
+        }
+        try {
+          const testCanvas = document.createElement('canvas');
+          testCanvas.width = 2;
+          testCanvas.height = 2;
+          const tctx = testCanvas.getContext('2d', { willReadFrequently: true });
+          if (!tctx || typeof tctx.filter !== 'string') {
+            appState.ctxFilterSupported = false;
+            return false;
+          }
+          tctx.filter = 'grayscale(1)';
+          tctx.fillStyle = '#ff0000';
+          tctx.fillRect(0, 0, 2, 2);
+          const px = tctx.getImageData(0, 0, 1, 1).data;
+          // 若套用 grayscale(1) 後 R、G、B 相等且非全黑，代表真正支援 ctx.filter
+          const supported = Math.abs(px[0] - px[1]) <= 2 && Math.abs(px[1] - px[2]) <= 2 && px[0] > 20;
+          appState.ctxFilterSupported = supported;
+          return supported;
+        } catch (_) {
+          appState.ctxFilterSupported = false;
+          return false;
+        }
+      }
+
+      function applyPixelFilterFallback(ctx, width, height, filterObj) {
+        if (!filterObj || !filterObj.fallback) return;
+        const f = filterObj.fallback;
+        try {
+          const imageData = ctx.getImageData(0, 0, width, height);
+          const d = imageData.data;
+          const brightness = f.brightness ?? 1;
+          const contrast = f.contrast ?? 1;
+          const sat = f.saturation ?? 1;
+          const sepia = f.sepia ?? 0;
+          const gray = f.grayscale ?? 0;
+          const coolShift = Boolean(f.coolShift);
+
+          for (let i = 0; i < d.length; i += 4) {
+            let r = d[i];
+            let g = d[i + 1];
+            let b = d[i + 2];
+
+            // 亮度調整
+            r *= brightness;
+            g *= brightness;
+            b *= brightness;
+
+            // 對比調整
+            r = (r - 128) * contrast + 128;
+            g = (g - 128) * contrast + 128;
+            b = (b - 128) * contrast + 128;
+
+            // 飽和度 / 灰階
+            const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            const effectiveSat = gray >= 1 ? 0 : sat;
+            r = lum + (r - lum) * effectiveSat;
+            g = lum + (g - lum) * effectiveSat;
+            b = lum + (b - lum) * effectiveSat;
+
+            // 日系微暖棕調（sepia）
+            if (sepia > 0) {
+              const sr = r * 0.393 + g * 0.769 + b * 0.189;
+              const sg = r * 0.349 + g * 0.686 + b * 0.168;
+              const sb = r * 0.272 + g * 0.534 + b * 0.131;
+              r = r * (1 - sepia) + sr * sepia;
+              g = g * (1 - sepia) + sg * sepia;
+              b = b * (1 - sepia) + sb * sepia;
+            }
+
+            // 冬日冷調微調
+            if (coolShift) {
+              r *= 0.96;
+              g *= 0.99;
+              b *= 1.05;
+            }
+
+            d[i] = r < 0 ? 0 : r > 255 ? 255 : r;
+            d[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+            d[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+          }
+
+          ctx.putImageData(imageData, 0, 0);
+
+          // 柔光疊層（美肌 / 日系底片）
+          if (f.softGlow) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'screen';
+            ctx.fillStyle = f.softGlow;
+            ctx.fillRect(0, 0, width, height);
+            ctx.restore();
+          }
+        } catch (err) {
+          console.warn('[Filter Fallback] 像素處理略過：', err);
+        }
+      }
+
+      /* ========================================================================
+       * 7. 攝影機管理（含待機主動 track.stop 防過熱、外接鏡頭列舉、測試模式）
+       * ====================================================================== */
+      function stopMockCamera() {
+        if (appState.mockRafId !== null) {
+          cancelAnimationFrame(appState.mockRafId);
+          appState.mockRafId = null;
+        }
+        appState.isMockCamera = false;
+        const km = $('kiosk-mock-canvas');
+        const mm = $('mobile-mock-canvas');
+        const kv = $('kiosk-video');
+        const mv = $('mobile-video');
+        if (km) km.classList.add('hidden');
+        if (mm) mm.classList.add('hidden');
+        if (kv) kv.classList.remove('hidden');
+        if (mv) mv.classList.remove('hidden');
+      }
+
+      /**
+       * 徹底關閉所有 MediaStream 音視訊軌道，防止外接攝影機長時間預覽過熱
+       */
+      function stopCamera() {
+        stopMockCamera();
+        if (appState.activeStream) {
+          appState.activeStream.getTracks().forEach((track) => {
+            try {
+              track.stop();
+            } catch (_) {}
+          });
+          appState.activeStream = null;
+        }
+        const kv = $('kiosk-video');
+        const mv = $('mobile-video');
+        if (kv) kv.srcObject = null;
+        if (mv) mv.srcObject = null;
+      }
+
+      function getActiveVideoElement() {
+        return appState.mode === 'kiosk' ? $('kiosk-video') : $('mobile-video');
+      }
+
+      function getActiveMockCanvas() {
+        return appState.mode === 'kiosk' ? $('kiosk-mock-canvas') : $('mobile-mock-canvas');
+      }
+
+      function applyPreviewVisualStyles() {
+        const filterObj = getCurrentFilter();
+        const mirrored = isCurrentCameraMirrored();
+        const videoEl = getActiveVideoElement();
+        const mockEl = getActiveMockCanvas();
+
+        const transformVal = mirrored ? 'scaleX(-1)' : 'none';
+        const filterVal = filterObj.cssFilter || 'none';
+
+        if (videoEl) {
+          videoEl.style.transform = transformVal;
+          videoEl.style.filter = filterVal;
+        }
+        if (mockEl) {
+          mockEl.style.transform = transformVal;
+          mockEl.style.filter = filterVal;
+        }
+      }
+
+      async function populateCameraDeviceList() {
+        const select = $('select-kiosk-camera');
+        if (!select || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+        try {
+          const devices = await navigator.mediaDevices.enumerateDevices();
+          const cameras = devices.filter((d) => d.kind === 'videoinput');
+          const savedId = appState.selectedDeviceId;
+
+          select.innerHTML = '';
+          const defaultOpt = document.createElement('option');
+          defaultOpt.value = '';
+          defaultOpt.textContent = '自動選擇預設鏡頭（優先 1080p）';
+          select.appendChild(defaultOpt);
+
+          cameras.forEach((cam, index) => {
+            const opt = document.createElement('option');
+            opt.value = cam.deviceId;
+            opt.textContent = cam.label || `外接／內建攝影機 #${index + 1}`;
+            if (cam.deviceId && cam.deviceId === savedId) {
+              opt.selected = true;
+            }
+            select.appendChild(opt);
+          });
+        } catch (err) {
+          console.warn('[Camera] 無法列舉攝影機清單：', err);
+        }
+      }
+
+      async function startCamera() {
+        stopCamera();
+
+        const errorOverlay = appState.mode === 'kiosk' ? $('kiosk-cam-error') : $('mobile-cam-error');
+        const errorMsgEl = appState.mode === 'kiosk' ? $('kiosk-cam-error-msg') : $('mobile-cam-error-msg');
+        if (errorOverlay) errorOverlay.classList.add('hidden');
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (errorMsgEl) errorMsgEl.textContent = '目前瀏覽器不支援相機存取（需在 HTTPS 環境下使用）';
+          if (errorOverlay) {
+            errorOverlay.classList.remove('hidden');
+            errorOverlay.classList.add('flex');
+          }
+          return false;
+        }
+
+        const videoEl = getActiveVideoElement();
+        let stream = null;
+
+        try {
+          if (appState.mode === 'kiosk') {
+            // 機台模式：優先要求 16:9 1920x1080，若有指定外接鏡頭則帶入 deviceId
+            const primaryConstraints = {
+              audio: false,
+              video: {
+                width: { ideal: 1920 },
+                height: { ideal: 1080 },
+                aspectRatio: { ideal: 16 / 9 },
+              },
+            };
+            if (appState.selectedDeviceId) {
+              primaryConstraints.video.deviceId = { exact: appState.selectedDeviceId };
+            }
+            try {
+              stream = await navigator.mediaDevices.getUserMedia(primaryConstraints);
+            } catch (_) {
+              // 若指定鏡頭或高解析度失敗，平滑降級重試
+              const fallbackConstraints = {
+                audio: false,
+                video: appState.selectedDeviceId
+                  ? { deviceId: { ideal: appState.selectedDeviceId } }
+                  : true,
+              };
+              stream = await navigator.mediaDevices.getUserMedia(fallbackConstraints);
+            }
+          } else {
+            // 學生手機模式：依前後鏡頭請求高畫質串流
+            try {
+              stream = await navigator.mediaDevices.getUserMedia({
+                audio: false,
+                video: {
+                  facingMode: { ideal: appState.mobileFacingMode },
+                  width: { ideal: 1920 },
+                  height: { ideal: 1080 },
+                },
+              });
+            } catch (_) {
+              stream = await navigator.mediaDevices.getUserMedia({
+                audio: false,
+                video: { facingMode: appState.mobileFacingMode },
+              });
+            }
+          }
+
+          appState.activeStream = stream;
+          if (videoEl) {
+            videoEl.srcObject = stream;
+            await videoEl.play().catch(() => {});
+          }
+          applyPreviewVisualStyles();
+          if (appState.mode === 'kiosk') {
+            populateCameraDeviceList();
+          }
+          return true;
+        } catch (err) {
+          console.error('[Camera] 開啟失敗：', err);
+          let friendlyMsg = '無法啟動攝影機，請檢查裝置連線與權限設定';
+          if (err && err.name === 'NotAllowedError') {
+            friendlyMsg = '相機權限已被拒絕，請至瀏覽器網址列允許相機存取後重試';
+          } else if (err && err.name === 'NotFoundError') {
+            friendlyMsg = '找不到可用的攝影機鏡頭，請確認鏡頭是否已接妥';
+          } else if (err && err.name === 'NotReadableError') {
+            friendlyMsg = '攝影機正被其他應用程式佔用，請關閉其他相機軟體後重試';
+          }
+          if (errorMsgEl) errorMsgEl.textContent = friendlyMsg;
+          if (errorOverlay) {
+            errorOverlay.classList.remove('hidden');
+            errorOverlay.classList.add('flex');
+          }
+          return false;
+        }
+      }
+
+      /**
+       * 僅於無實體鏡頭時，由使用者主動點擊啟用的模擬預覽畫面（方便測試完整連拍與合成流程）
+       */
+      function startMockCameraPreview() {
+        stopCamera();
+        appState.isMockCamera = true;
+        const videoEl = getActiveVideoElement();
+        const mockCanvas = getActiveMockCanvas();
+        const errorOverlay = appState.mode === 'kiosk' ? $('kiosk-cam-error') : $('mobile-cam-error');
+        if (errorOverlay) errorOverlay.classList.add('hidden');
+        if (videoEl) videoEl.classList.add('hidden');
+        if (!mockCanvas) return;
+        mockCanvas.classList.remove('hidden');
+        mockCanvas.width = 1280;
+        mockCanvas.height = 720;
+        const ctx = mockCanvas.getContext('2d');
+
+        applyPreviewVisualStyles();
+
+        const renderFrame = (time) => {
+          if (!appState.isMockCamera) return;
+          const t = time * 0.001;
+          const w = mockCanvas.width;
+          const h = mockCanvas.height;
+
+          // 柔和攝影棚灰藍背景
+          const grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, '#dbe4f0');
+          grad.addColorStop(0.5, '#eef2f7');
+          grad.addColorStop(1, '#cfd9e8');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          // 動態幾何光影圓與棚拍參考十字線
+          ctx.fillStyle = 'rgba(27, 66, 125, 0.09)';
+          ctx.beginPath();
+          ctx.arc(w * 0.5 + Math.sin(t * 1.1) * 90, h * 0.45 + Math.cos(t * 0.8) * 30, 175, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 簡易人物輪廓參考
+          ctx.fillStyle = '#334155';
+          ctx.beginPath();
+          ctx.arc(w * 0.5, h * 0.36 + Math.sin(t * 2) * 5, 76, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(w * 0.5, h * 0.72, 165, 190, 0, Math.PI, Math.PI * 2);
+          ctx.fill();
+
+          // 右上角顯示測試時間碼（驗證鏡像方向）
+          ctx.fillStyle = '#1b427d';
+          ctx.font = '600 26px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('模擬預覽鏡頭（測試模式）', w * 0.5, h * 0.88);
+
+          appState.mockRafId = requestAnimationFrame(renderFrame);
+        };
+        appState.mockRafId = requestAnimationFrame(renderFrame);
+        showToast('已啟用模擬測試畫面');
+      }
+
+      /* ========================================================================
+       * 8. 即時預覽裁切比例 & 前景去背對位預覽更新（絕不鏡像外框）
+       * ====================================================================== */
+      function fitViewportBoxSize(viewportBox, slotW, slotH) {
+        if (!viewportBox || !viewportBox.parentElement) return;
+        const parent = viewportBox.parentElement;
+        const style = window.getComputedStyle(parent);
+        const padX = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+        const padY = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+        const availW = Math.max(120, parent.clientWidth - padX);
+        const availH = Math.max(120, parent.clientHeight - padY);
+
+        const targetRatio = slotW / slotH;
+        const availRatio = availW / availH;
+        let finalW;
+        let finalH;
+
+        if (availRatio > targetRatio) {
+          finalH = availH;
+          finalW = Math.round(availH * targetRatio);
+        } else {
+          finalW = availW;
+          finalH = Math.round(availW / targetRatio);
+        }
+
+        viewportBox.style.aspectRatio = `${slotW} / ${slotH}`;
+        viewportBox.style.width = `${finalW}px`;
+        viewportBox.style.height = `${finalH}px`;
+      }
+
+      async function updateLiveViewportAlignment(slotIndex) {
+        const frame = getCurrentFrame();
+        const story = frame.story;
+        const safeIdx = Math.max(0, Math.min(slotIndex, story.slots.length - 1));
+        const slot = story.slots[safeIdx];
+
+        const viewportBox = appState.mode === 'kiosk' ? $('kiosk-viewport-box') : $('mobile-viewport-box');
+        const overlayCropImg = appState.mode === 'kiosk' ? $('kiosk-overlay-crop') : $('mobile-overlay-crop');
+        const shotCounter = appState.mode === 'kiosk' ? $('kiosk-shot-counter') : $('mobile-shot-counter');
+
+        if (viewportBox) {
+          fitViewportBoxSize(viewportBox, slot.w, slot.h);
+        }
+
+        if (shotCounter) {
+          shotCounter.textContent = `第 ${safeIdx + 1} / ${story.slots.length} 格`;
+        }
+
+        if (overlayCropImg) {
+          const asset = await getOverlayAsset(frame, 'story');
+          overlayCropImg.src = asset.url;
+          // 精準將外框 PNG 對應到該格 (x, y, w, h) 並對齊預覽框 100% 尺寸，且絕不鏡像
+          overlayCropImg.style.width = `${(story.width / slot.w) * 100}%`;
+          overlayCropImg.style.height = `${(story.height / slot.h) * 100}%`;
+          overlayCropImg.style.left = `${(-slot.x / slot.w) * 100}%`;
+          overlayCropImg.style.top = `${(-slot.y / slot.h) * 100}%`;
+          overlayCropImg.style.transform = 'none';
+        }
+      }
+
+      /* ========================================================================
+       * 9. 高畫質單張擷取 & 雙尺寸（9:16 + 4×6）離屏 Canvas 合成
+       * ====================================================================== */
+      function captureCurrentShotToCanvas() {
+        const source = appState.isMockCamera ? getActiveMockCanvas() : getActiveVideoElement();
+        if (!source) throw new Error('找不到影像來源');
+
+        const srcW = appState.isMockCamera ? source.width : source.videoWidth || 1280;
+        const srcH = appState.isMockCamera ? source.height : source.videoHeight || 720;
+
+        const shotCanvas = document.createElement('canvas');
+        shotCanvas.width = srcW;
+        shotCanvas.height = srcH;
+        const ctx = shotCanvas.getContext('2d', { willReadFrequently: true });
+
+        const filterObj = getCurrentFilter();
+        const mirrored = isCurrentCameraMirrored();
+        const useNativeFilter = detectCanvasFilterSupport() && filterObj.cssFilter && filterObj.cssFilter !== 'none';
+
+        ctx.save();
+        if (useNativeFilter) {
+          ctx.filter = filterObj.cssFilter;
+        }
+        if (mirrored) {
+          ctx.translate(srcW, 0);
+          ctx.scale(-1, 1);
+        }
+        ctx.drawImage(source, 0, 0, srcW, srcH);
+        ctx.restore();
+
+        // 若為不支援 ctx.filter 的環境（如舊版 iOS Safari），使用安全像素濾鏡 fallback
+        if (!useNativeFilter && filterObj.fallback) {
+          applyPixelFilterFallback(ctx, srcW, srcH, filterObj);
+        }
+
+        return shotCanvas;
+      }
+
+      function drawImageCover(ctx, sourceCanvas, dx, dy, dw, dh) {
+        const srcW = sourceCanvas.width;
+        const srcH = sourceCanvas.height;
+        const srcRatio = srcW / srcH;
+        const dstRatio = dw / dh;
+
+        let sx = 0;
+        let sy = 0;
+        let sw = srcW;
+        let sh = srcH;
+
+        if (srcRatio > dstRatio) {
+          sw = srcH * dstRatio;
+          sx = (srcW - sw) / 2;
+        } else {
+          sh = srcW / dstRatio;
+          sy = (srcH - sh) / 2;
+        }
+
+        ctx.drawImage(sourceCanvas, sx, sy, sw, sh, dx, dy, dw, dh);
+      }
+
+      function canvasToJpegBlob(canvas, quality) {
+        return new Promise((resolve, reject) => {
+          canvas.toBlob(
+            (blob) => {
+              if (blob) resolve(blob);
+              else reject(new Error('Canvas 轉換圖片失敗'));
+            },
+            'image/jpeg',
+            quality
+          );
+        });
+      }
+
+      async function composeVariantBlob(frame, variant, shotCanvases, jpegQuality) {
+        const spec = frame[variant];
+        const canvas = document.createElement('canvas');
+        canvas.width = spec.width;
+        canvas.height = spec.height;
+        const ctx = canvas.getContext('2d');
+
+        // 純白底色避免任何透明度黑邊
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, spec.width, spec.height);
+
+        // 依序繪製每格照片（中央裁切 cover）
+        spec.slots.forEach((slot, idx) => {
+          const shot = shotCanvases[idx] || shotCanvases[shotCanvases.length - 1];
+          if (shot) {
+            drawImageCover(ctx, shot, slot.x, slot.y, slot.w, slot.h);
+          }
+        });
+
+        // 最上層疊加透明挖空外框 PNG（絕不鏡像翻轉）
+        const overlayAsset = await getOverlayAsset(frame, variant);
+        ctx.drawImage(overlayAsset.img, 0, 0, spec.width, spec.height);
+
+        return canvasToJpegBlob(canvas, jpegQuality);
+      }
+
+      /* ========================================================================
+       * 10. Cloudinary 雙軌 Unsigned 上傳流程（優先 9:16、背景靜默 4×6）
+       * ====================================================================== */
+      async function uploadToCloudinary({ blob, filename, cloudName, uploadPreset, tag, sessionId, frameId }) {
+        const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`;
+        const formData = new FormData();
+        formData.append('file', blob, filename);
+        formData.append('upload_preset', uploadPreset);
+        formData.append('tags', tag);
+        formData.append('context', `session=${sessionId}|frame=${frameId}`);
+
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          body: formData,
+        });
+
+        if (!response.ok) {
+          let detail = '';
+          try {
+            const errJson = await response.json();
+            detail = errJson?.error?.message || '';
+          } catch (_) {}
+          throw new Error(detail || `HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        if (!data || !data.secure_url) {
+          throw new Error('上傳回應缺少圖片網址');
+        }
+        return data.secure_url;
+      }
+
+      function updateKioskPrintStatusIndicator(status, customText) {
+        appState.printUploadStatus = status;
+        const btn = $('kiosk-print-status');
+        const dot = $('kiosk-print-dot');
+        const text = $('kiosk-print-text');
+        if (!btn || !dot || !text) return;
+
+        if (status === 'idle') {
+          btn.classList.add('hidden');
+          btn.classList.remove('flex');
+          return;
+        }
+
+        btn.classList.remove('hidden');
+        btn.classList.add('flex');
+
+        dot.className = 'h-2 w-2 rounded-full';
+        if (status === 'uploading') {
+          dot.classList.add('bg-[#1b427d]');
+          text.textContent = customText || '列印檔備份中';
+          btn.title = '正在背景上傳 4×6 列印版';
+        } else if (status === 'done') {
+          dot.classList.add('bg-emerald-600');
+          text.textContent = customText || '列印檔已備份';
+          btn.title = '4×6 列印版已安全備份至雲端';
+        } else if (status === 'error') {
+          dot.classList.add('bg-red-600');
+          text.textContent = customText || '列印備份失敗・點此重試';
+          btn.title = '點此重新上傳失敗的 4×6 列印版';
+        }
+      }
+
+      /**
+       * 背景靜默上傳 4×6 列印版（獨立執行，不因返回待機頁而中斷）
+       */
+      function enqueueBackgroundPrintUpload(task) {
+        const { blob, sessionId, frameId, cloudName, uploadPreset, showIndicator } = task;
+        if (!blob || !cloudName || !uploadPreset) return;
+
+        appState.printUploadActiveCount += 1;
+        if (showIndicator) {
+          updateKioskPrintStatusIndicator('uploading');
+        }
+
+        uploadToCloudinary({
+          blob,
+          filename: `${sessionId}_print.jpg`,
+          cloudName,
+          uploadPreset,
+          tag: 'print',
+          sessionId,
+          frameId,
+        })
+          .then(() => {
+            appState.printUploadActiveCount = Math.max(0, appState.printUploadActiveCount - 1);
+            if (appState.lastFailedPrintTask && appState.lastFailedPrintTask.sessionId === sessionId) {
+              appState.lastFailedPrintTask = null;
+            }
+            if (showIndicator) {
+              if (appState.printUploadActiveCount === 0 && !appState.lastFailedPrintTask) {
+                updateKioskPrintStatusIndicator('done');
+              }
+            }
+          })
+          .catch((err) => {
+            console.warn('[Cloudinary Print] 4×6 背景備份失敗：', err);
+            appState.printUploadActiveCount = Math.max(0, appState.printUploadActiveCount - 1);
+            appState.lastFailedPrintTask = task;
+            if (showIndicator) {
+              updateKioskPrintStatusIndicator('error');
+            }
+          });
+      }
+
+      function buildPickupUrl(secureUrl) {
+        const base = `${window.location.origin}${window.location.pathname}`;
+        return `${base}?view=${encodeURIComponent(secureUrl)}`;
+      }
+
+      function renderQrCode(pickupUrl) {
+        const qrContainer = $('kiosk-qrcode');
+        if (!qrContainer) return;
+        qrContainer.innerHTML = '';
+
+        if (typeof window.QRCode === 'function') {
+          new window.QRCode(qrContainer, {
+            text: pickupUrl,
+            width: 220,
+            height: 220,
+            colorDark: '#1b427d',
+            colorLight: '#ffffff',
+            correctLevel: window.QRCode.CorrectLevel.M,
+          });
+        } else {
+          // 若 qrcode.js CDN 載入受阻時的退回顯示
+          const fallbackDiv = document.createElement('div');
+          fallbackDiv.className = 'flex h-full w-full items-center justify-center p-3 text-center text-xs text-slate-600';
+          fallbackDiv.textContent = 'QRCode 元件尚未載入，請確認網路連線。';
+          qrContainer.appendChild(fallbackDiv);
+        }
+      }
+
+      /* ========================================================================
+       * 11. 連拍控制核心（機台模式 & 手機模式共用）
+       * ====================================================================== */
+      function renderProgressDots(containerId, totalSlots, capturedThumbUrls) {
+        const strip = $(containerId);
+        if (!strip) return;
+        strip.innerHTML = '';
+        for (let i = 0; i < totalSlots; i++) {
+          const item = document.createElement('div');
+          item.className =
+            'h-8 w-8 overflow-hidden rounded-md border transition-all ' +
+            (capturedThumbUrls[i]
+              ? 'border-white bg-black shadow-sm'
+              : 'border-white/30 bg-black/45 flex items-center justify-center text-[11px] font-semibold text-white/75 tabular-nums');
+          if (capturedThumbUrls[i]) {
+            const img = document.createElement('img');
+            img.src = capturedThumbUrls[i];
+            img.alt = `第 ${i + 1} 張縮圖`;
+            img.className = 'h-full w-full object-cover';
+            item.appendChild(img);
+          } else {
+            item.textContent = String(i + 1);
+          }
+          strip.appendChild(item);
+        }
+      }
+
+      function triggerShutterFlash(flashElId) {
+        const flashEl = $(flashElId);
+        if (!flashEl) return;
+        flashEl.classList.remove('animate-flash');
+        void flashEl.offsetWidth;
+        flashEl.classList.add('animate-flash');
+      }
+
+      function setCaptureControlsDisabled(disabled) {
+        const isKiosk = appState.mode === 'kiosk';
+        const ids = isKiosk
+          ? ['btn-kiosk-shoot', 'btn-kiosk-back-standby']
+          : ['btn-mobile-shoot', 'btn-mobile-flip'];
+        ids.forEach((id) => {
+          const el = $(id);
+          if (el) el.disabled = disabled;
+        });
+
+        const frameList = $(isKiosk ? 'kiosk-frame-list' : 'mobile-frame-list');
+        const filterList = $(isKiosk ? 'kiosk-filter-list' : 'mobile-filter-list');
+        const slotTabs = $(isKiosk ? 'kiosk-slot-preview-tabs' : 'mobile-slot-preview-tabs');
+        [frameList, filterList, slotTabs].forEach((container) => {
+          if (!container) return;
+          container.querySelectorAll('button').forEach((btn) => {
+            btn.disabled = disabled;
+          });
+        });
+      }
+
+      async function runBurstCaptureSequence() {
+        if (appState.isShooting) return;
+        if (!appState.activeStream && !appState.isMockCamera) {
+          showToast('請先確認攝影機已開啟');
+          return;
+        }
+
+        // 解鎖 Web Audio
+        SoundEngine.ensureContext();
+
+        const isKiosk = appState.mode === 'kiosk';
+        const frame = getCurrentFrame();
+        const totalShots = frame.story.slots.length;
+
+        appState.isShooting = true;
+        if (isKiosk) appState.kioskStage = 'shooting';
+        else appState.mobileStage = 'shooting';
+
+        setCaptureControlsDisabled(true);
+        appState.capturedShots = [];
+        const thumbUrls = [];
+
+        const stageLabel = $(isKiosk ? 'kiosk-stage-label' : 'mobile-stage-label');
+        const countdownWrap = $(isKiosk ? 'kiosk-countdown-wrap' : 'mobile-countdown-wrap');
+        const countdownNum = $(isKiosk ? 'kiosk-countdown-num' : 'mobile-countdown-num');
+        const progressStripId = isKiosk ? 'kiosk-progress-strip' : 'mobile-progress-strip';
+        const flashId = isKiosk ? 'kiosk-flash' : 'mobile-flash';
+
+        renderProgressDots(progressStripId, totalShots, thumbUrls);
+
+        try {
+          for (let shotIdx = 0; shotIdx < totalShots; shotIdx++) {
+            appState.previewSlotIndex = shotIdx;
+            await updateLiveViewportAlignment(shotIdx);
+            if (stageLabel) {
+              stageLabel.textContent = `準備拍攝第 ${shotIdx + 1} / ${totalShots} 張`;
+            }
+
+            // 3-2-1 倒數
+            const countSec = Math.max(1, Number(CONFIG.capture.countdownSeconds) || 3);
+            if (countdownWrap) {
+              countdownWrap.classList.remove('hidden');
+              countdownWrap.classList.add('flex');
+            }
+
+            for (let sec = countSec; sec >= 1; sec--) {
+              if (countdownNum) {
+                countdownNum.textContent = String(sec);
+                countdownNum.classList.remove('animate-count-pop');
+                void countdownNum.offsetWidth;
+                countdownNum.classList.add('animate-count-pop');
+              }
+              SoundEngine.playBeep(sec === 1);
+              await sleep(950);
+            }
+
+            if (countdownWrap) {
+              countdownWrap.classList.add('hidden');
+              countdownWrap.classList.remove('flex');
+            }
+
+            // 快門閃光與音效
+            SoundEngine.playShutter();
+            triggerShutterFlash(flashId);
+
+            // 擷取高畫質單張畫面暫存於記憶體
+            const shotCanvas = captureCurrentShotToCanvas();
+            appState.capturedShots.push(shotCanvas);
+
+            // 產生微型縮圖回饋進度
+            const miniCanvas = document.createElement('canvas');
+            miniCanvas.width = 96;
+            miniCanvas.height = 96;
+            const mctx = miniCanvas.getContext('2d');
+            drawImageCover(mctx, shotCanvas, 0, 0, 96, 96);
+            thumbUrls.push(miniCanvas.toDataURL('image/jpeg', 0.6));
+            renderProgressDots(progressStripId, totalShots, thumbUrls);
+
+            // 最後一張不需等待間隔
+            if (shotIdx < totalShots - 1) {
+              if (stageLabel) stageLabel.textContent = `已拍第 ${shotIdx + 1} 張，準備下一格...`;
+              await sleep(Math.max(400, (Number(CONFIG.capture.intervalSeconds) || 1.2) * 1000));
+            }
+          }
+
+          // 連拍完成！立即關閉鏡頭以防外接攝影機過熱
+          stopCamera();
+
+          if (isKiosk) {
+            await finishKioskPostProduction(frame);
+          } else {
+            await finishMobilePostProduction(frame);
+          }
+        } catch (err) {
+          console.error('[Capture] 拍攝過程發生錯誤：', err);
+          showToast('拍攝過程發生異常，請重試');
+          appState.isShooting = false;
+          setCaptureControlsDisabled(false);
+          if (isKiosk) appState.kioskStage = 'preview';
+          else appState.mobileStage = 'capture';
+        }
+      }
+
+      /* ========================================================================
+       * 12. 現場機台模式：後製合成、優先上傳 9:16、背景上傳 4×6、領照與自動重置
+       * ====================================================================== */
+      function setKioskPanel(stage) {
+        appState.kioskStage = stage;
+        const panels = {
+          standby: $('kiosk-standby'),
+          preview: $('kiosk-capture'),
+          shooting: $('kiosk-capture'),
+          processing: $('kiosk-processing'),
+          result: $('kiosk-result'),
+        };
+        const uniqueEls = [$('kiosk-standby'), $('kiosk-capture'), $('kiosk-processing'), $('kiosk-result')];
+        uniqueEls.forEach((el) => {
+          if (!el) return;
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        });
+        const target = panels[stage];
+        if (target) {
+          target.classList.remove('hidden');
+          if (stage === 'standby' || stage === 'processing' || stage === 'result') {
+            target.classList.add('flex');
+          }
+        }
+      }
+
+      function clearKioskResetTimer() {
+        if (appState.kioskResetIntervalId !== null) {
+          clearInterval(appState.kioskResetIntervalId);
+          appState.kioskResetIntervalId = null;
+        }
+      }
+
+      function startKioskResetTimer() {
+        clearKioskResetTimer();
+        appState.kioskResetRemaining = Math.max(10, Number(CONFIG.capture.kioskResetSeconds) || 60);
+        const timerEl = $('kiosk-reset-timer');
+        if (timerEl) timerEl.textContent = String(appState.kioskResetRemaining);
+
+        appState.kioskResetIntervalId = setInterval(() => {
+          appState.kioskResetRemaining -= 1;
+          if (timerEl) timerEl.textContent = String(Math.max(0, appState.kioskResetRemaining));
+          if (appState.kioskResetRemaining <= 0) {
+            clearKioskResetTimer();
+            enterKioskStandby();
+          }
+        }, 1000);
+      }
+
+      /**
+       * 返回待機頁（不重新整理頁面、不中斷背景 4x6 上傳、主動關閉所有相機串流防過熱）
+       */
+      function enterKioskStandby() {
+        clearKioskResetTimer();
+        stopCamera();
+        appState.isShooting = false;
+        appState.capturedShots = [];
+        appState.previewSlotIndex = 0;
+        setCaptureControlsDisabled(false);
+        setKioskPanel('standby');
+      }
+
+      async function enterKioskPreview() {
+        clearKioskResetTimer();
+        appState.isShooting = false;
+        appState.previewSlotIndex = 0;
+        setCaptureControlsDisabled(false);
+        setKioskPanel('preview');
+
+        const stageLabel = $('kiosk-stage-label');
+        if (stageLabel) stageLabel.textContent = '請選好外框與濾鏡，準備開始';
+
+        const frame = getCurrentFrame();
+        renderProgressDots('kiosk-progress-strip', frame.story.slots.length, []);
+        renderSlotPreviewTabs('kiosk');
+        await updateLiveViewportAlignment(0);
+        await startCamera();
+      }
+
+      async function uploadKioskStoryAndShowResult() {
+        const cloudName = getEffectiveCloudName();
+        const uploadPreset = getEffectiveUploadPreset();
+        const sessionId = appState.currentSessionId;
+        const frameId = appState.latestFrameId;
+        const storyBlob = appState.latestStoryBlob;
+        const printBlob = appState.latestPrintBlob;
+
+        const qrSuccessEl = $('kiosk-qr-success');
+        const qrFallbackEl = $('kiosk-qr-fallback');
+        const errMsgEl = $('kiosk-upload-error-msg');
+        const statusText = $('kiosk-processing-status');
+
+        if (!cloudName || !uploadPreset) {
+          setKioskPanel('result');
+          if (qrSuccessEl) qrSuccessEl.classList.add('hidden');
+          if (qrFallbackEl) qrFallbackEl.classList.remove('hidden');
+          if (errMsgEl) {
+            errMsgEl.textContent =
+              '尚未設定 Cloudinary Cloud Name 或 Upload Preset。請點擊右上角齒輪圖示填入參數，或先使用下方按鈕進行本機備份下載。';
+          }
+          startKioskResetTimer();
+          return;
+        }
+
+        if (statusText) statusText.textContent = '正在上傳 9:16 限動版並產生專屬領照 QR Code...';
+
+        try {
+          const secureUrl = await uploadToCloudinary({
+            blob: storyBlob,
+            filename: `${sessionId}_story.jpg`,
+            cloudName,
+            uploadPreset,
+            tag: 'story',
+            sessionId,
+            frameId,
+          });
+
+          const pickupUrl = buildPickupUrl(secureUrl);
+          setKioskPanel('result');
+          if (qrFallbackEl) qrFallbackEl.classList.add('hidden');
+          if (qrSuccessEl) qrSuccessEl.classList.remove('hidden');
+          renderQrCode(pickupUrl);
+          SoundEngine.playCompleteChime();
+          startKioskResetTimer();
+
+          // 立即於背景靜默上傳 4×6 列印版（不阻塞學生掃碼，返回待機也不會中斷）
+          enqueueBackgroundPrintUpload({
+            blob: printBlob,
+            sessionId,
+            frameId,
+            cloudName,
+            uploadPreset,
+            showIndicator: true,
+          });
+        } catch (err) {
+          console.error('[Cloudinary Story] 9:16 上傳失敗：', err);
+          setKioskPanel('result');
+          if (qrSuccessEl) qrSuccessEl.classList.add('hidden');
+          if (qrFallbackEl) qrFallbackEl.classList.remove('hidden');
+          if (errMsgEl) {
+            errMsgEl.textContent = `雲端上傳失敗（${err.message || '請確認網路連線'}）。可點擊「重試上傳」或直接下載本機備份。`;
+          }
+          startKioskResetTimer();
+        }
+      }
+
+      async function finishKioskPostProduction(frame) {
+        setKioskPanel('processing');
+        const statusText = $('kiosk-processing-status');
+        if (statusText) statusText.textContent = '正在合成 9:16 限動版與 4×6 高解析列印版...';
+
+        const sessionId = generateSessionId();
+        appState.currentSessionId = sessionId;
+        appState.latestFrameId = frame.id;
+
+        const [storyBlob, printBlob] = await Promise.all([
+          composeVariantBlob(frame, 'story', appState.capturedShots, CONFIG.capture.storyJpegQuality),
+          composeVariantBlob(frame, 'print', appState.capturedShots, CONFIG.capture.printJpegQuality),
+        ]);
+
+        // 釋放原始單張暫存
+        appState.capturedShots = [];
+        appState.isShooting = false;
+        setCaptureControlsDisabled(false);
+
+        if (appState.latestStoryObjectUrl) {
+          URL.revokeObjectURL(appState.latestStoryObjectUrl);
+        }
+        appState.latestStoryBlob = storyBlob;
+        appState.latestPrintBlob = printBlob;
+        appState.latestStoryObjectUrl = URL.createObjectURL(storyBlob);
+
+        const resultImg = $('kiosk-result-img');
+        if (resultImg) resultImg.src = appState.latestStoryObjectUrl;
+
+        await uploadKioskStoryAndShowResult();
+      }
+
+      /* ========================================================================
+       * 13. 學生手機模式：即時合成即刻顯示（可選擇性背景上傳 4×6）
+       * ====================================================================== */
+      function setMobilePanel(stage) {
+        appState.mobileStage = stage;
+        const cap = $('mobile-capture-view');
+        const proc = $('mobile-processing-view');
+        const res = $('mobile-result-view');
+        const flipBtn = $('btn-mobile-flip');
+
+        if (cap) cap.classList.toggle('hidden', stage !== 'capture' && stage !== 'shooting');
+        if (proc) {
+          proc.classList.toggle('hidden', stage !== 'processing');
+          proc.classList.toggle('flex', stage === 'processing');
+        }
+        if (res) res.classList.toggle('hidden', stage !== 'result');
+        if (flipBtn) flipBtn.classList.toggle('hidden', stage === 'result' || stage === 'processing');
+      }
+
+      async function finishMobilePostProduction(frame) {
+        setMobilePanel('processing');
+
+        const sessionId = generateSessionId();
+        appState.currentSessionId = sessionId;
+        appState.latestFrameId = frame.id;
+
+        const cloudName = getEffectiveCloudName();
+        const uploadPreset = getEffectiveUploadPreset();
+        const needMobilePrintUpload = Boolean(CONFIG.cloudinary.uploadMobilePrint && cloudName && uploadPreset);
+
+        const storyBlob = await composeVariantBlob(
+          frame,
+          'story',
+          appState.capturedShots,
+          CONFIG.capture.storyJpegQuality
+        );
+
+        let printBlob = null;
+        if (needMobilePrintUpload) {
+          printBlob = await composeVariantBlob(
+            frame,
+            'print',
+            appState.capturedShots,
+            CONFIG.capture.printJpegQuality
+          );
+        }
+
+        appState.capturedShots = [];
+        appState.isShooting = false;
+        setCaptureControlsDisabled(false);
+
+        if (appState.latestStoryObjectUrl) {
+          URL.revokeObjectURL(appState.latestStoryObjectUrl);
+        }
+        appState.latestStoryBlob = storyBlob;
+        appState.latestPrintBlob = printBlob;
+        appState.latestStoryObjectUrl = URL.createObjectURL(storyBlob);
+
+        const resultImg = $('mobile-result-img');
+        if (resultImg) resultImg.src = appState.latestStoryObjectUrl;
+
+        SoundEngine.playCompleteChime();
+        setMobilePanel('result');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // 僅當 CONFIG.cloudinary.uploadMobilePrint 為 true 且設定完整時，背景靜默上傳 4×6
+        if (needMobilePrintUpload && printBlob) {
+          enqueueBackgroundPrintUpload({
+            blob: printBlob,
+            sessionId,
+            frameId: frame.id,
+            cloudName,
+            uploadPreset,
+            showIndicator: false,
+          });
+        }
+      }
+
+      /* ========================================================================
+       * 14. 外框選擇器、格位對位預覽鈕、濾鏡按鈕渲染
+       * ====================================================================== */
+      async function renderStandbyShowcase() {
+        const container = $('kiosk-standby-showcase');
+        if (!container) return;
+        container.innerHTML = '';
+
+        for (const frame of CONFIG.FRAMES) {
+          const asset = await getOverlayAsset(frame, 'story');
+          const card = document.createElement('div');
+          card.className = 'flex flex-col items-center';
+
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-1.5';
+
+          const img = document.createElement('img');
+          img.src = asset.url;
+          img.alt = frame.name;
+          img.className = 'aspect-[9/16] w-full rounded-lg object-contain';
+          imgWrap.appendChild(img);
+
+          const title = document.createElement('p');
+          title.className = 'mt-2 text-xs font-semibold text-slate-800';
+          title.textContent = frame.name;
+
+          const sub = document.createElement('p');
+          sub.className = 'text-[11px] text-slate-500';
+          sub.textContent = frame.styleTag || `${frame.story.slots.length} 格`;
+
+          card.appendChild(imgWrap);
+          card.appendChild(title);
+          card.appendChild(sub);
+          container.appendChild(card);
+        }
+      }
+
+      async function renderFrameSelectors(targetMode) {
+        const containerId = targetMode === 'kiosk' ? 'kiosk-frame-list' : 'mobile-frame-list';
+        const container = $(containerId);
+        if (!container) return;
+        container.innerHTML = '';
+
+        for (const frame of CONFIG.FRAMES) {
+          const asset = await getOverlayAsset(frame, 'story');
+          const isSelected = frame.id === appState.selectedFrameId;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.frameId = frame.id;
+          btn.className =
+            'group flex flex-col items-center rounded-xl border p-2 text-center transition-all ' +
+            (isSelected
+              ? 'border-[#1b427d] bg-[#eef3fa] ring-1 ring-[#1b427d]'
+              : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50');
+
+          const thumb = document.createElement('img');
+          thumb.src = asset.url;
+          thumb.alt = frame.name;
+          thumb.className = 'aspect-[9/16] w-14 rounded-md border border-slate-200/80 bg-slate-100 object-contain sm:w-16';
+
+          const nameEl = document.createElement('span');
+          nameEl.className =
+            'mt-1.5 whitespace-nowrap text-xs font-semibold ' +
+            (isSelected ? 'text-[#1b427d]' : 'text-slate-700');
+          nameEl.textContent = frame.name;
+
+          btn.appendChild(thumb);
+          btn.appendChild(nameEl);
+
+          btn.addEventListener('click', () => {
+            if (appState.isShooting) return;
+            appState.selectedFrameId = frame.id;
+            appState.previewSlotIndex = 0;
+            updateFrameSelectionUI(targetMode);
+          });
+
+          container.appendChild(btn);
+        }
+
+        updateFrameMetaLabels(targetMode);
+      }
+
+      function updateFrameMetaLabels(targetMode) {
+        const frame = getCurrentFrame();
+        const count = frame.story.slots.length;
+        const metaEl = $(targetMode === 'kiosk' ? 'kiosk-selected-frame-meta' : 'mobile-selected-frame-meta');
+        if (metaEl) metaEl.textContent = `${frame.name} · ${count} 格連拍`;
+
+        const shootLabel = $(targetMode === 'kiosk' ? 'btn-kiosk-shoot-label' : 'btn-mobile-shoot-label');
+        if (shootLabel) {
+          shootLabel.textContent =
+            targetMode === 'kiosk' ? `開始 ${count} 連拍（空白鍵）` : `開始 ${count} 連拍`;
+        }
+      }
+
+      function renderSlotPreviewTabs(targetMode) {
+        const container = $(targetMode === 'kiosk' ? 'kiosk-slot-preview-tabs' : 'mobile-slot-preview-tabs');
+        if (!container) return;
+        const frame = getCurrentFrame();
+        const total = frame.story.slots.length;
+        container.innerHTML = '';
+
+        for (let i = 0; i < total; i++) {
+          const active = i === appState.previewSlotIndex;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'h-8 flex-1 rounded-lg text-xs font-semibold tabular-nums transition-colors ' +
+            (active
+              ? 'bg-white text-[#1b427d] shadow-sm'
+              : 'text-slate-600 hover:text-slate-900');
+          btn.textContent = `第 ${i + 1} 格`;
+          btn.addEventListener('click', () => {
+            if (appState.isShooting) return;
+            appState.previewSlotIndex = i;
+            renderSlotPreviewTabs(targetMode);
+            updateLiveViewportAlignment(i);
+          });
+          container.appendChild(btn);
+        }
+      }
+
+      function updateFrameSelectionUI(targetMode) {
+        const container = $(targetMode === 'kiosk' ? 'kiosk-frame-list' : 'mobile-frame-list');
+        if (container) {
+          container.querySelectorAll('button[data-frame-id]').forEach((btn) => {
+            const selected = btn.dataset.frameId === appState.selectedFrameId;
+            btn.className =
+              'group flex flex-col items-center rounded-xl border p-2 text-center transition-all ' +
+              (selected
+                ? 'border-[#1b427d] bg-[#eef3fa] ring-1 ring-[#1b427d]'
+                : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50');
+            const label = btn.querySelector('span');
+            if (label) {
+              label.className =
+                'mt-1.5 whitespace-nowrap text-xs font-semibold ' +
+                (selected ? 'text-[#1b427d]' : 'text-slate-700');
+            }
+          });
+        }
+        updateFrameMetaLabels(targetMode);
+        renderSlotPreviewTabs(targetMode);
+        const frame = getCurrentFrame();
+        renderProgressDots(targetMode === 'kiosk' ? 'kiosk-progress-strip' : 'mobile-progress-strip', frame.story.slots.length, []);
+        updateLiveViewportAlignment(appState.previewSlotIndex);
+      }
+
+      function renderFilterSelectors(targetMode) {
+        const container = $(targetMode === 'kiosk' ? 'kiosk-filter-list' : 'mobile-filter-list');
+        if (!container) return;
+        container.innerHTML = '';
+
+        CONFIG.FILTERS.forEach((filter) => {
+          const isSelected = filter.id === appState.selectedFilterId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.filterId = filter.id;
+          btn.className =
+            'shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-all ' +
+            (isSelected
+              ? 'border-[#1b427d] bg-[#1b427d] text-white'
+              : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50');
+          btn.textContent = filter.name;
+
+          btn.addEventListener('click', () => {
+            if (appState.isShooting) return;
+            appState.selectedFilterId = filter.id;
+            updateFilterSelectionUI(targetMode);
+            applyPreviewVisualStyles();
+          });
+
+          container.appendChild(btn);
+        });
+      }
+
+      function updateFilterSelectionUI(targetMode) {
+        const container = $(targetMode === 'kiosk' ? 'kiosk-filter-list' : 'mobile-filter-list');
+        if (!container) return;
+        container.querySelectorAll('button[data-filter-id]').forEach((btn) => {
+          const selected = btn.dataset.filterId === appState.selectedFilterId;
+          btn.className =
+            'shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-all ' +
+            (selected
+              ? 'border-[#1b427d] bg-[#1b427d] text-white'
+              : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50');
+        });
+      }
+
+      /* ========================================================================
+       * 15. 內建瀏覽器偵測（LINE / IG / FB）與專屬領照頁安全驗證
+       * ====================================================================== */
+      function detectInAppBrowser() {
+        const ua = navigator.userAgent || '';
+        if (/Line\//i.test(ua)) return 'LINE 內建瀏覽器';
+        if (/Instagram/i.test(ua)) return 'Instagram 內建瀏覽器';
+        if (/FBAN|FBAV|FB_IAB/i.test(ua)) return 'Facebook 內建瀏覽器';
+        return null;
+      }
+
+      /**
+       * 嚴格驗證領照頁圖片網址：
+       * - 僅允許 https://res.cloudinary.com/
+       * - 若已設定 cloudName，僅允許該帳號路徑 /<cloudName>/
+       */
+      function validateCloudinaryViewUrl(rawViewParam) {
+        if (!rawViewParam || typeof rawViewParam !== 'string') {
+          return { valid: false, reason: '缺少相片網址參數。' };
+        }
+        let decoded = rawViewParam;
+        try {
+          decoded = decodeURIComponent(rawViewParam);
+        } catch (_) {
+          return { valid: false, reason: '相片網址編碼格式無效。' };
+        }
+
+        let parsed;
+        try {
+          parsed = new URL(decoded);
+        } catch (_) {
+          return { valid: false, reason: '無效的相片網址格式。' };
+        }
+
+        if (parsed.protocol !== 'https:' || parsed.hostname !== 'res.cloudinary.com') {
+          return { valid: false, reason: '基於安全限制，僅允許載入官方活動相片連結。' };
+        }
+
+        if (parsed.pathname.includes('..')) {
+          return { valid: false, reason: '相片路徑格式異常。' };
+        }
+
+        const expectedCloud = getEffectiveCloudName();
+        if (expectedCloud) {
+          const prefix = `/${expectedCloud}/`;
+          if (!parsed.pathname.startsWith(prefix)) {
+            return { valid: false, reason: '此相片連結不屬於本次活動雲端空間。' };
+          }
+        }
+
+        return { valid: true, url: parsed.toString() };
+      }
+
+      function initPickupMode(rawViewParam) {
+        appState.mode = 'pickup';
+        const section = $('view-pickup');
+        if (section) {
+          section.classList.remove('hidden');
+          section.classList.add('flex');
+        }
+
+        const errCard = $('pickup-error-card');
+        const errMsg = $('pickup-error-msg');
+        const content = $('pickup-content');
+        const loading = $('pickup-loading');
+        const imgEl = $('pickup-image');
+
+        const check = validateCloudinaryViewUrl(rawViewParam);
+        if (!check.valid) {
+          if (errMsg) errMsg.textContent = check.reason;
+          if (errCard) errCard.classList.remove('hidden');
+          return;
+        }
+
+        const validUrl = check.url;
+        if (content) content.classList.remove('hidden');
+
+        if (imgEl) {
+          imgEl.onload = () => {
+            if (loading) loading.classList.add('hidden');
+            imgEl.classList.remove('hidden');
+          };
+          imgEl.onerror = () => {
+            if (content) content.classList.add('hidden');
+            if (errMsg) errMsg.textContent = '相片無法載入或已被移除，請重新掃描現場 QR Code。';
+            if (errCard) errCard.classList.remove('hidden');
+          };
+          imgEl.src = validUrl;
+        }
+
+        const dlBtn = $('btn-pickup-download');
+        const dlLabel = $('btn-pickup-download-label');
+        if (dlBtn) {
+          dlBtn.addEventListener('click', async () => {
+            if (dlLabel) dlLabel.textContent = '準備下載中...';
+            dlBtn.disabled = true;
+            try {
+              const res = await fetch(validUrl, { mode: 'cors' });
+              if (!res.ok) throw new Error('fetch failed');
+              const blob = await res.blob();
+              triggerBlobDownload(blob, `wufan_wuai_xmas_${Date.now()}.jpg`);
+              showToast('已開始下載相片');
+            } catch (_) {
+              // 若瀏覽器阻擋跨網域下載，平滑退回新分頁連結並給予長按提示
+              const fallbackLink = document.createElement('a');
+              fallbackLink.href = validUrl;
+              fallbackLink.target = '_blank';
+              fallbackLink.rel = 'noopener noreferrer';
+              document.body.appendChild(fallbackLink);
+              fallbackLink.click();
+              document.body.removeChild(fallbackLink);
+              showToast('若未自動下載，請長按相片選擇「儲存到照片」', 3500);
+            } finally {
+              if (dlLabel) dlLabel.textContent = '下載相片';
+              dlBtn.disabled = false;
+            }
+          });
+        }
+
+        const copyIgBtn = $('btn-pickup-copy-ig');
+        if (copyIgBtn) {
+          copyIgBtn.addEventListener('click', async () => {
+            const ok = await copyTextSafe(CONFIG.copy.igHandles);
+            showToast(ok ? `已複製 ${CONFIG.copy.igHandles}` : '複製失敗，請手動選取帳號');
+          });
+        }
+      }
+
+      /* ========================================================================
+       * 16. 現場機台模式初始化（Preset 安全隱藏、設定彈窗、鍵盤遠端快門）
+       * ====================================================================== */
+      function sanitizeKioskPresetParams(params) {
+        const urlCloud = params.get('cloud');
+        const urlPreset = params.get('preset');
+        let modified = false;
+
+        if (urlCloud && urlCloud.trim() !== '') {
+          localStorage.setItem(STORAGE_KEYS.cloudName, urlCloud.trim());
+          modified = true;
+        }
+        if (urlPreset && urlPreset.trim() !== '') {
+          localStorage.setItem(STORAGE_KEYS.uploadPreset, urlPreset.trim());
+          modified = true;
+        }
+
+        // 立刻隱藏網址列中的 cloud / preset 參數，僅保留 ?mode=kiosk
+        if (modified || params.has('cloud') || params.has('preset')) {
+          const cleanUrl = `${window.location.pathname}?mode=kiosk`;
+          window.history.replaceState(null, '', cleanUrl);
+          if (modified) {
+            showToast('已安全儲存雲端上傳設定並隱藏網址參數');
+          }
+        }
+      }
+
+      function openKioskSettingsModal() {
+        const modal = $('kiosk-settings-modal');
+        if (!modal) return;
+
+        $('input-cloud-name').value = getEffectiveCloudName();
+        $('input-upload-preset').value = getEffectiveUploadPreset();
+        $('checkbox-kiosk-mirror').checked = appState.kioskMirror;
+        $('checkbox-kiosk-sound').checked = !appState.isMuted;
+
+        populateCameraDeviceList();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeKioskSettingsModal() {
+        const modal = $('kiosk-settings-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function isSettingsModalOpen() {
+        const modal = $('kiosk-settings-modal');
+        return Boolean(modal && !modal.classList.contains('hidden'));
+      }
+
+      async function initKioskMode(params) {
+        appState.mode = 'kiosk';
+        sanitizeKioskPresetParams(params);
+
+        const section = $('view-kiosk');
+        if (section) {
+          section.classList.remove('hidden');
+          section.classList.add('flex');
+        }
+
+        syncMuteIcons();
+        await Promise.all([renderStandbyShowcase(), renderFrameSelectors('kiosk')]);
+        renderFilterSelectors('kiosk');
+        renderSlotPreviewTabs('kiosk');
+        enterKioskStandby();
+
+        // 綁定機台按鈕事件
+        $('btn-kiosk-start').addEventListener('click', () => {
+          SoundEngine.ensureContext();
+          enterKioskPreview();
+        });
+
+        $('btn-kiosk-shoot').addEventListener('click', () => {
+          runBurstCaptureSequence();
+        });
+
+        $('btn-kiosk-back-standby').addEventListener('click', () => {
+          if (appState.isShooting) return;
+          enterKioskStandby();
+        });
+
+        $('btn-kiosk-next').addEventListener('click', () => {
+          enterKioskStandby();
+        });
+
+        $('btn-kiosk-mute').addEventListener('click', toggleMute);
+
+        $('btn-kiosk-retry-cam').addEventListener('click', () => startCamera());
+        $('btn-kiosk-mock-cam').addEventListener('click', () => startMockCameraPreview());
+
+        // 失敗重試上傳與本機雙版備份下載
+        $('btn-kiosk-retry-upload').addEventListener('click', async () => {
+          clearKioskResetTimer();
+          setKioskPanel('processing');
+          await uploadKioskStoryAndShowResult();
+        });
+
+        $('btn-kiosk-dl-story').addEventListener('click', () => {
+          if (appState.latestStoryBlob) {
+            triggerBlobDownload(appState.latestStoryBlob, `${appState.currentSessionId}_story_9x16.jpg`);
+            showToast('已下載 9:16 限動版');
+          }
+        });
+
+        $('btn-kiosk-dl-print').addEventListener('click', () => {
+          if (appState.latestPrintBlob) {
+            triggerBlobDownload(appState.latestPrintBlob, `${appState.currentSessionId}_print_4x6.jpg`);
+            showToast('已下載 4×6 列印版');
+          }
+        });
+
+        // 右下角 4×6 背景備份失敗可點重試
+        $('kiosk-print-status').addEventListener('click', () => {
+          if (appState.printUploadStatus === 'error' && appState.lastFailedPrintTask) {
+            const taskToRetry = appState.lastFailedPrintTask;
+            appState.lastFailedPrintTask = null;
+            enqueueBackgroundPrintUpload(taskToRetry);
+            showToast('正在重新備份 4×6 列印檔...');
+          }
+        });
+
+        // 齒輪設定彈窗事件
+        $('btn-kiosk-settings').addEventListener('click', openKioskSettingsModal);
+        $('btn-settings-close').addEventListener('click', closeKioskSettingsModal);
+        $('btn-settings-cancel').addEventListener('click', closeKioskSettingsModal);
+        $('btn-refresh-devices').addEventListener('click', async () => {
+          await populateCameraDeviceList();
+          showToast('已更新攝影機列表');
+        });
+
+        $('kiosk-settings-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const newCloud = $('input-cloud-name').value.trim();
+          const newPreset = $('input-upload-preset').value.trim();
+          const newDevice = $('select-kiosk-camera').value;
+          const newMirror = $('checkbox-kiosk-mirror').checked;
+          const newSound = $('checkbox-kiosk-sound').checked;
+
+          localStorage.setItem(STORAGE_KEYS.cloudName, newCloud);
+          localStorage.setItem(STORAGE_KEYS.uploadPreset, newPreset);
+          localStorage.setItem(STORAGE_KEYS.cameraDeviceId, newDevice);
+          localStorage.setItem(STORAGE_KEYS.kioskMirror, String(newMirror));
+          localStorage.setItem(STORAGE_KEYS.soundMuted, String(!newSound));
+
+          const deviceChanged = newDevice !== appState.selectedDeviceId;
+          appState.selectedDeviceId = newDevice;
+          appState.kioskMirror = newMirror;
+          appState.isMuted = !newSound;
+
+          syncMuteIcons();
+          applyPreviewVisualStyles();
+          closeKioskSettingsModal();
+          showToast('機台設定已儲存');
+
+          // 若正在預覽畫面且切換了外接鏡頭，立即套用新鏡頭
+          if (deviceChanged && appState.kioskStage === 'preview') {
+            await startCamera();
+          }
+        });
+
+        // 鍵盤與簡報筆／藍牙自拍器遠端快門支援
+        window.addEventListener('keydown', (e) => {
+          if (appState.mode !== 'kiosk') return;
+          if (isSettingsModalOpen()) {
+            if (e.key === 'Escape') closeKioskSettingsModal();
+            return;
+          }
+
+          const tag = (document.activeElement && document.activeElement.tagName) || '';
+          if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+
+          const isTriggerKey =
+            e.code === 'Space' ||
+            e.key === ' ' ||
+            e.key === 'Enter' ||
+            e.key === 'PageDown' ||
+            e.key === 'ArrowRight';
+
+          if (!isTriggerKey) return;
+          e.preventDefault();
+
+          // 倒數連拍與沖洗期間嚴格鎖定按鍵，防止重複觸發
+          if (appState.isShooting || appState.kioskStage === 'shooting' || appState.kioskStage === 'processing') {
+            return;
+          }
+
+          if (appState.kioskStage === 'standby') {
+            SoundEngine.ensureContext();
+            enterKioskPreview();
+          } else if (appState.kioskStage === 'preview') {
+            runBurstCaptureSequence();
+          }
+        });
+      }
+
+      /* ========================================================================
+       * 17. 學生手機模式初始化（含內建瀏覽器防呆與前後鏡頭切換）
+       * ====================================================================== */
+      async function startMobileAppFlow() {
+        const guard = $('view-inapp-guard');
+        if (guard) {
+          guard.classList.add('hidden');
+          guard.classList.remove('flex');
+        }
+
+        const section = $('view-mobile');
+        if (section) {
+          section.classList.remove('hidden');
+          section.classList.add('flex');
+        }
+
+        syncMuteIcons();
+        setMobilePanel('capture');
+        await renderFrameSelectors('mobile');
+        renderFilterSelectors('mobile');
+        renderSlotPreviewTabs('mobile');
+
+        const frame = getCurrentFrame();
+        renderProgressDots('mobile-progress-strip', frame.story.slots.length, []);
+        await updateLiveViewportAlignment(0);
+        await startCamera();
+      }
+
+      function initMobileMode() {
+        appState.mode = 'mobile';
+
+        // 綁定手機模式事件
+        $('btn-mobile-flip').addEventListener('click', async () => {
+          if (appState.isShooting) return;
+          appState.mobileFacingMode = appState.mobileFacingMode === 'user' ? 'environment' : 'user';
+          await startCamera();
+          showToast(appState.mobileFacingMode === 'user' ? '已切換至前鏡頭' : '已切換至後鏡頭');
+        });
+
+        $('btn-mobile-mute').addEventListener('click', toggleMute);
+        $('btn-mobile-shoot').addEventListener('click', () => runBurstCaptureSequence());
+        $('btn-mobile-retry-cam').addEventListener('click', () => startCamera());
+        $('btn-mobile-mock-cam').addEventListener('click', () => startMockCameraPreview());
+
+        $('btn-mobile-download').addEventListener('click', () => {
+          if (appState.latestStoryBlob) {
+            triggerBlobDownload(appState.latestStoryBlob, `wufan_wuai_xmas_${appState.currentSessionId}.jpg`);
+            showToast('已開始下載，iPhone 若未下載請長按相片儲存', 3200);
+          }
+        });
+
+        $('btn-mobile-retake').addEventListener('click', async () => {
+          appState.previewSlotIndex = 0;
+          setMobilePanel('capture');
+          const frame = getCurrentFrame();
+          renderProgressDots('mobile-progress-strip', frame.story.slots.length, []);
+          renderSlotPreviewTabs('mobile');
+          await updateLiveViewportAlignment(0);
+          await startCamera();
+        });
+
+        $('btn-mobile-copy-ig').addEventListener('click', async () => {
+          const ok = await copyTextSafe(CONFIG.copy.igHandles);
+          showToast(ok ? `已複製 ${CONFIG.copy.igHandles}` : '複製失敗，請手動選取帳號');
+        });
+
+        // 內建瀏覽器防呆偵測
+        const inAppName = detectInAppBrowser();
+        if (inAppName) {
+          const guard = $('view-inapp-guard');
+          const nameEl = $('inapp-browser-name');
+          if (nameEl) nameEl.textContent = inAppName;
+          if (guard) {
+            guard.classList.remove('hidden');
+            guard.classList.add('flex');
+          }
+
+          $('btn-inapp-copy').addEventListener('click', async () => {
+            const ok = await copyTextSafe(window.location.href);
+            showToast(ok ? '已複製網址，請貼上至 Safari 或 Chrome 開啟' : '請手動複製網址列連結');
+          });
+
+          $('btn-inapp-bypass').addEventListener('click', () => {
+            startMobileAppFlow();
+          });
+          return;
+        }
+
+        startMobileAppFlow();
+      }
+
+      /* ========================================================================
+       * 18. 應用程式入口：依據網址參數分流三種模式
+       * ====================================================================== */
+      function bootstrapApp() {
+        bindCopyText();
+
+        const params = new URLSearchParams(window.location.search);
+        const viewParam = params.get('view');
+        const modeParam = (params.get('mode') || '').toLowerCase();
+
+        // 確保離開分頁時釋放相機串流，視窗縮放時重新計算對位框尺寸
+        window.addEventListener('beforeunload', () => {
+          stopCamera();
+        });
+        window.addEventListener('resize', () => {
+          if (appState.mode === 'kiosk' && (appState.kioskStage === 'preview' || appState.kioskStage === 'shooting')) {
+            updateLiveViewportAlignment(appState.previewSlotIndex);
+          } else if (appState.mode === 'mobile' && (appState.mobileStage === 'capture' || appState.mobileStage === 'shooting')) {
+            updateLiveViewportAlignment(appState.previewSlotIndex);
+          }
+        });
+
+        if (viewParam !== null) {
+          initPickupMode(viewParam);
+        } else if (modeParam === 'kiosk') {
+          initKioskMode(params);
+        } else {
+          initMobileMode();
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', bootstrapApp);
+    </script>
+  </body>
+</html>
