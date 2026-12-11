@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>吳凡數學 × 吳艾英文 年末拍貼機</title>
+    <title>吳凡數學 年末拍貼機</title>
     <meta
       name="description"
-      content="吳凡數學 × 吳艾英文「感謝祭 × 聖誕節」純前端單檔網頁版拍貼機（人生四格），支援現場機台模式、學生手機模式與專屬領照頁。"
+      content="吳凡數學「感謝祭 × 聖誕節」純前端單檔網頁版拍貼機（人生四格），支援現場機台模式、學生手機模式與專屬領照頁。"
     />
-    <meta property="og:title" content="吳凡數學 × 吳艾英文 年末拍貼機" />
+    <meta property="og:title" content="吳凡數學 年末拍貼機" />
     <meta
       property="og:description"
-      content="吳凡數學 × 吳艾英文「感謝祭 × 聖誕節」純前端單檔網頁版拍貼機（人生四格），留下屬於我們的年末四格回憶。"
+      content="吳凡數學「感謝祭 × 聖誕節」純前端單檔網頁版拍貼機（人生四格），留下屬於我們的年末四格回憶。"
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -253,7 +253,7 @@
               </div>
               <img
                 id="pickup-image"
-                alt="吳凡數學 × 吳艾英文 拍貼機成品照"
+                alt="吳凡數學 拍貼機成品照"
                 referrerpolicy="no-referrer"
                 class="hidden aspect-[9/16] w-full rounded-xl object-contain"
               />
@@ -361,62 +361,48 @@
       <!-- 主內容容器：一頁完整呈現無捲動 -->
       <main class="relative flex flex-1 overflow-y-auto lg:overflow-hidden">
         <!-- (1-A) 待機頁：相機完全關閉防過熱 -->
-        <div id="kiosk-standby" class="mx-auto flex w-full max-w-[1360px] flex-1 items-center px-6 py-6 lg:px-10">
-          <div class="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <!-- 左側品牌主視覺與啟動按鈕 -->
-            <div class="lg:col-span-6">
+        <div id="kiosk-standby" class="mx-auto flex w-full max-w-4xl flex-1 items-center justify-center px-6 py-6 lg:px-10">
+          <div class="w-full rounded-3xl border border-slate-200 bg-white px-8 py-10 shadow-sm sm:px-12 sm:py-12">
+            <div class="mx-auto max-w-2xl text-center">
               <p class="text-sm font-semibold text-[#1b427d]" data-bind="subtitle"></p>
               <h1 class="mt-3 text-balance text-4xl font-bold leading-tight tracking-tight text-slate-900 xl:text-5xl">
                 年末感謝祭 × 聖誕節<br />專屬人生四格拍貼機
               </h1>
-              <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-600" data-bind="raffleNotice"></p>
+              <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-600" data-bind="raffleNotice"></p>
+            </div>
 
-              <!-- 簡潔三步驟流程 -->
-              <div class="mt-7 grid grid-cols-3 gap-4 border-y border-slate-200 py-5">
-                <div>
-                  <span class="tabular-nums text-xs font-bold text-[#1b427d]">01</span>
-                  <p class="mt-1 text-sm font-semibold text-slate-900">挑選外框濾鏡</p>
-                  <p class="mt-0.5 text-xs text-slate-500">即時對位互動合拍</p>
-                </div>
-                <div>
-                  <span class="tabular-nums text-xs font-bold text-[#1b427d]">02</span>
-                  <p class="mt-1 text-sm font-semibold text-slate-900">倒數連續快拍</p>
-                  <p class="mt-0.5 text-xs text-slate-500">3 秒提示一次完成</p>
-                </div>
-                <div>
-                  <span class="tabular-nums text-xs font-bold text-[#1b427d]">03</span>
-                  <p class="mt-1 text-sm font-semibold text-slate-900">掃碼秒領美照</p>
-                  <p class="mt-0.5 text-xs text-slate-500">發限動參加抽獎</p>
-                </div>
+            <!-- 簡潔三步驟流程 -->
+            <div class="mx-auto mt-8 grid max-w-2xl grid-cols-3 gap-6 border-y border-slate-200 py-6 text-center">
+              <div>
+                <span class="tabular-nums text-xs font-bold text-[#1b427d]">01</span>
+                <p class="mt-1 text-sm font-semibold text-slate-900">挑選濾鏡對位</p>
+                <p class="mt-0.5 text-xs text-slate-500">即時對位互動合拍</p>
               </div>
-
-              <div class="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  id="btn-kiosk-start"
-                  type="button"
-                  class="flex h-14 items-center justify-center gap-3 rounded-xl bg-[#1b427d] px-9 text-base font-semibold text-white shadow-sm transition-all hover:bg-[#143361] active:scale-[0.98]"
-                >
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                    <circle cx="12" cy="13" r="4"></circle>
-                  </svg>
-                  <span>開始拍照</span>
-                </button>
-                <span class="text-sm text-slate-500">點擊按鈕，或按空白鍵／Enter／簡報筆開始</span>
+              <div>
+                <span class="tabular-nums text-xs font-bold text-[#1b427d]">02</span>
+                <p class="mt-1 text-sm font-semibold text-slate-900">倒數連續快拍</p>
+                <p class="mt-0.5 text-xs text-slate-500">3 秒提示一次完成</p>
+              </div>
+              <div>
+                <span class="tabular-nums text-xs font-bold text-[#1b427d]">03</span>
+                <p class="mt-1 text-sm font-semibold text-slate-900">掃碼秒領美照</p>
+                <p class="mt-0.5 text-xs text-slate-500">發限動參加抽獎</p>
               </div>
             </div>
 
-            <!-- 右側三款限定外框即時預覽展示 -->
-            <div class="lg:col-span-6">
-              <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <div class="mb-4 flex items-center justify-between">
-                  <h2 class="text-sm font-semibold text-slate-900">本次活動限定外框</h2>
-                  <span class="text-xs text-slate-500">9:16 限動版 · 4×6 典藏版</span>
-                </div>
-                <div id="kiosk-standby-showcase" class="grid grid-cols-3 gap-4">
-                  <!-- 由 JS 動態填入三款外框縮圖 -->
-                </div>
-              </div>
+            <div class="mt-9 flex flex-col items-center justify-center gap-3">
+              <button
+                id="btn-kiosk-start"
+                type="button"
+                class="flex h-14 items-center justify-center gap-3 rounded-xl bg-[#1b427d] px-11 text-base font-semibold text-white shadow-sm transition-all hover:bg-[#143361] active:scale-[0.98]"
+              >
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+                <span>開始拍照</span>
+              </button>
+              <span class="text-sm text-slate-500">點擊按鈕，或按空白鍵／Enter／簡報筆開始</span>
             </div>
           </div>
         </div>
@@ -512,14 +498,11 @@
             <!-- 右側控制面板（佔 4 欄） -->
             <aside class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-4 lg:h-full lg:overflow-y-auto">
               <div class="space-y-5">
-                <!-- 外框選擇 -->
+                <!-- 濾鏡選擇 -->
                 <div>
-                  <div class="mb-2.5 flex items-center justify-between">
-                    <h2 class="text-sm font-bold text-slate-900">1. 選擇外框款式</h2>
-                    <span id="kiosk-selected-frame-meta" class="text-xs text-slate-500">4 格連拍</span>
-                  </div>
-                  <div id="kiosk-frame-list" class="grid grid-cols-3 gap-2.5">
-                    <!-- JS 動態產生外框選擇卡片 -->
+                  <h2 class="mb-2.5 text-sm font-bold text-slate-900">選擇人像濾鏡</h2>
+                  <div id="kiosk-filter-list" class="grid grid-cols-2 gap-2">
+                    <!-- JS 動態產生濾鏡按鈕 -->
                   </div>
                 </div>
 
@@ -531,14 +514,6 @@
                   </div>
                   <div id="kiosk-slot-preview-tabs" class="flex items-center gap-1.5 rounded-xl bg-[#f3f4f6] p-1">
                     <!-- JS 動態產生 1~N 格切換鈕 -->
-                  </div>
-                </div>
-
-                <!-- 濾鏡選擇 -->
-                <div class="border-t border-slate-100 pt-4">
-                  <h2 class="mb-2.5 text-sm font-bold text-slate-900">2. 選擇人像濾鏡</h2>
-                  <div id="kiosk-filter-list" class="grid grid-cols-2 gap-2">
-                    <!-- JS 動態產生濾鏡按鈕 -->
                   </div>
                 </div>
               </div>
@@ -927,20 +902,17 @@
             </div>
           </div>
 
-          <!-- 控制面板（外框 / 對位檢視 / 濾鏡 / 快門） -->
+          <!-- 控制面板（濾鏡 / 對位檢視 / 快門） -->
           <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 lg:col-span-5">
             <div class="mb-4 border-b border-slate-100 pb-3.5">
               <p class="text-xs font-medium text-slate-500" data-bind="subtitle"></p>
               <h1 class="mt-0.5 text-lg font-bold tracking-tight text-slate-900" data-bind="title"></h1>
             </div>
 
-            <!-- 外框選擇 -->
+            <!-- 濾鏡選擇 -->
             <div>
-              <div class="mb-2 flex items-center justify-between">
-                <h2 class="text-xs font-bold text-slate-800">選擇限定外框</h2>
-                <span id="mobile-selected-frame-meta" class="text-xs text-slate-500">4 格連拍</span>
-              </div>
-              <div id="mobile-frame-list" class="grid grid-cols-3 gap-2.5"></div>
+              <h2 class="mb-2 text-xs font-bold text-slate-800">選擇人像濾鏡</h2>
+              <div id="mobile-filter-list" class="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-2 lg:overflow-visible"></div>
             </div>
 
             <!-- 格位對位檢視 -->
@@ -950,12 +922,6 @@
                 <span class="text-[11px] text-slate-400">可預先確認去背互動位置</span>
               </div>
               <div id="mobile-slot-preview-tabs" class="flex items-center gap-1 rounded-xl bg-[#f3f4f6] p-1"></div>
-            </div>
-
-            <!-- 濾鏡選擇 -->
-            <div class="mt-4 border-t border-slate-100 pt-3.5">
-              <h2 class="mb-2 text-xs font-bold text-slate-800">選擇人像濾鏡</h2>
-              <div id="mobile-filter-list" class="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-2 lg:overflow-visible"></div>
             </div>
 
             <!-- 開始拍攝 CTA -->
@@ -1069,8 +1035,8 @@
          *                      學生手機模式拍完也會在背景靜默上傳 4x6 列印版
          */
         cloudinary: {
-          cloudName: '',
-          defaultUploadPreset: '',
+          cloudName: 'fsorw5dt',
+          defaultUploadPreset: 'wufan_931221',
           uploadMobilePrint: false,
         },
 
@@ -1078,11 +1044,11 @@
          * 活動文案設定（台灣繁體中文）
          */
         copy: {
-          brand: '吳凡數學 × 吳艾英文',
+          brand: '吳凡數學',
           title: '感謝祭 × 聖誕節 拍貼機',
           subtitle: '2025 年末限定 · 人生四格回憶',
-          igHandles: '@wufan_math @wuai_english',
-          igTagHint: '標記 @wufan_math 與 @wuai_english',
+          igHandles: '@wufan_math',
+          igTagHint: '標記 @wufan_math',
           raffleNotice:
             '拍完照公開分享至 Instagram 限時動態或貼文並標記官方帳號，出示畫面給現場工作人員，即可參加年末「感謝祭 × 聖誕節」抽獎乙次！',
           iosSaveHint: 'iPhone／Safari 用戶若無法直接下載，請長按上方相片選擇「儲存到照片」',
@@ -1101,8 +1067,8 @@
         },
 
         /**
-         * 外框清單（FRAMES）
-         * - 每款皆同時定義 story（9:16，預設 1080x1920）與 print（4x6，預設 1200x1800）
+         * 活動外框設定（FRAMES，單一款式）
+         * - 同時定義 story（9:16，預設 1080x1920）與 print（4x6，預設 1200x1800）
          * - overlayUrl 留空字串或載入失敗時，系統會以離屏 Canvas 動態繪製
          *   「半透明裝飾＋完整透明挖空」的範例 PNG 供測試對位與流程。
          * - 正式上線時將透明挖空 PNG 放上同網域或支援 CORS 的網址填入 overlayUrl 即可。
@@ -1139,74 +1105,6 @@
                 { x: 620, y: 215, w: 508, h: 615 },
                 { x: 72, y: 868, w: 508, h: 615 },
                 { x: 620, y: 868, w: 508, h: 615 },
-              ],
-            },
-          },
-          {
-            id: 'snow-film',
-            name: '雪白膠捲',
-            styleTag: '寬幅四連拍',
-            placeholderTheme: {
-              bg: '#f8fafc',
-              fg: '#1b427d',
-              accent: '#1b427d',
-              line: 'rgba(27,66,125,0.22)',
-              decoColor: 'rgba(27,66,125,0.78)',
-            },
-            story: {
-              width: 1080,
-              height: 1920,
-              overlayUrl: '',
-              slots: [
-                { x: 90, y: 210, w: 900, h: 356 },
-                { x: 90, y: 594, w: 900, h: 356 },
-                { x: 90, y: 978, w: 900, h: 356 },
-                { x: 90, y: 1362, w: 900, h: 356 },
-              ],
-            },
-            print: {
-              width: 1200,
-              height: 1800,
-              overlayUrl: '',
-              slots: [
-                { x: 150, y: 145, w: 900, h: 356 },
-                { x: 150, y: 525, w: 900, h: 356 },
-                { x: 150, y: 905, w: 900, h: 356 },
-                { x: 150, y: 1285, w: 900, h: 356 },
-              ],
-            },
-          },
-          {
-            id: 'xmas-editorial',
-            name: '聖誕暖金',
-            styleTag: '不對稱互動格',
-            placeholderTheme: {
-              bg: '#faf7f1',
-              fg: '#1b427d',
-              accent: '#9f2f2f',
-              line: 'rgba(159,47,47,0.25)',
-              decoColor: 'rgba(159,47,47,0.82)',
-            },
-            story: {
-              width: 1080,
-              height: 1920,
-              overlayUrl: '',
-              slots: [
-                { x: 70, y: 245, w: 940, h: 465 },
-                { x: 70, y: 742, w: 454, h: 520 },
-                { x: 556, y: 742, w: 454, h: 520 },
-                { x: 70, y: 1294, w: 940, h: 376 },
-              ],
-            },
-            print: {
-              width: 1200,
-              height: 1800,
-              overlayUrl: '',
-              slots: [
-                { x: 80, y: 190, w: 1040, h: 455 },
-                { x: 80, y: 676, w: 504, h: 500 },
-                { x: 616, y: 676, w: 504, h: 500 },
-                { x: 80, y: 1208, w: 1040, h: 365 },
               ],
             },
           },
@@ -2455,10 +2353,9 @@
           if (el) el.disabled = disabled;
         });
 
-        const frameList = $(isKiosk ? 'kiosk-frame-list' : 'mobile-frame-list');
         const filterList = $(isKiosk ? 'kiosk-filter-list' : 'mobile-filter-list');
         const slotTabs = $(isKiosk ? 'kiosk-slot-preview-tabs' : 'mobile-slot-preview-tabs');
-        [frameList, filterList, slotTabs].forEach((container) => {
+        [filterList, slotTabs].forEach((container) => {
           if (!container) return;
           container.querySelectorAll('button').forEach((btn) => {
             btn.disabled = disabled;
@@ -2640,7 +2537,7 @@
         setKioskPanel('preview');
 
         const stageLabel = $('kiosk-stage-label');
-        if (stageLabel) stageLabel.textContent = '請選好外框與濾鏡，準備開始';
+        if (stageLabel) stageLabel.textContent = '請選好濾鏡並對準畫面，準備開始';
 
         const frame = getCurrentFrame();
         renderProgressDots('kiosk-progress-strip', frame.story.slots.length, []);
@@ -2827,94 +2724,11 @@
       }
 
       /* ========================================================================
-       * 14. 外框選擇器、格位對位預覽鈕、濾鏡按鈕渲染
+       * 14. 格位對位預覽鈕與濾鏡按鈕渲染
        * ====================================================================== */
-      async function renderStandbyShowcase() {
-        const container = $('kiosk-standby-showcase');
-        if (!container) return;
-        container.innerHTML = '';
-
-        for (const frame of CONFIG.FRAMES) {
-          const asset = await getOverlayAsset(frame, 'story');
-          const card = document.createElement('div');
-          card.className = 'flex flex-col items-center';
-
-          const imgWrap = document.createElement('div');
-          imgWrap.className = 'w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-1.5';
-
-          const img = document.createElement('img');
-          img.src = asset.url;
-          img.alt = frame.name;
-          img.className = 'aspect-[9/16] w-full rounded-lg object-contain';
-          imgWrap.appendChild(img);
-
-          const title = document.createElement('p');
-          title.className = 'mt-2 text-xs font-semibold text-slate-800';
-          title.textContent = frame.name;
-
-          const sub = document.createElement('p');
-          sub.className = 'text-[11px] text-slate-500';
-          sub.textContent = frame.styleTag || `${frame.story.slots.length} 格`;
-
-          card.appendChild(imgWrap);
-          card.appendChild(title);
-          card.appendChild(sub);
-          container.appendChild(card);
-        }
-      }
-
-      async function renderFrameSelectors(targetMode) {
-        const containerId = targetMode === 'kiosk' ? 'kiosk-frame-list' : 'mobile-frame-list';
-        const container = $(containerId);
-        if (!container) return;
-        container.innerHTML = '';
-
-        for (const frame of CONFIG.FRAMES) {
-          const asset = await getOverlayAsset(frame, 'story');
-          const isSelected = frame.id === appState.selectedFrameId;
-
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.dataset.frameId = frame.id;
-          btn.className =
-            'group flex flex-col items-center rounded-xl border p-2 text-center transition-all ' +
-            (isSelected
-              ? 'border-[#1b427d] bg-[#eef3fa] ring-1 ring-[#1b427d]'
-              : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50');
-
-          const thumb = document.createElement('img');
-          thumb.src = asset.url;
-          thumb.alt = frame.name;
-          thumb.className = 'aspect-[9/16] w-14 rounded-md border border-slate-200/80 bg-slate-100 object-contain sm:w-16';
-
-          const nameEl = document.createElement('span');
-          nameEl.className =
-            'mt-1.5 whitespace-nowrap text-xs font-semibold ' +
-            (isSelected ? 'text-[#1b427d]' : 'text-slate-700');
-          nameEl.textContent = frame.name;
-
-          btn.appendChild(thumb);
-          btn.appendChild(nameEl);
-
-          btn.addEventListener('click', () => {
-            if (appState.isShooting) return;
-            appState.selectedFrameId = frame.id;
-            appState.previewSlotIndex = 0;
-            updateFrameSelectionUI(targetMode);
-          });
-
-          container.appendChild(btn);
-        }
-
-        updateFrameMetaLabels(targetMode);
-      }
-
-      function updateFrameMetaLabels(targetMode) {
+      function updateShootButtonLabel(targetMode) {
         const frame = getCurrentFrame();
         const count = frame.story.slots.length;
-        const metaEl = $(targetMode === 'kiosk' ? 'kiosk-selected-frame-meta' : 'mobile-selected-frame-meta');
-        if (metaEl) metaEl.textContent = `${frame.name} · ${count} 格連拍`;
-
         const shootLabel = $(targetMode === 'kiosk' ? 'btn-kiosk-shoot-label' : 'btn-mobile-shoot-label');
         if (shootLabel) {
           shootLabel.textContent =
@@ -2947,31 +2761,6 @@
           });
           container.appendChild(btn);
         }
-      }
-
-      function updateFrameSelectionUI(targetMode) {
-        const container = $(targetMode === 'kiosk' ? 'kiosk-frame-list' : 'mobile-frame-list');
-        if (container) {
-          container.querySelectorAll('button[data-frame-id]').forEach((btn) => {
-            const selected = btn.dataset.frameId === appState.selectedFrameId;
-            btn.className =
-              'group flex flex-col items-center rounded-xl border p-2 text-center transition-all ' +
-              (selected
-                ? 'border-[#1b427d] bg-[#eef3fa] ring-1 ring-[#1b427d]'
-                : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50');
-            const label = btn.querySelector('span');
-            if (label) {
-              label.className =
-                'mt-1.5 whitespace-nowrap text-xs font-semibold ' +
-                (selected ? 'text-[#1b427d]' : 'text-slate-700');
-            }
-          });
-        }
-        updateFrameMetaLabels(targetMode);
-        renderSlotPreviewTabs(targetMode);
-        const frame = getCurrentFrame();
-        renderProgressDots(targetMode === 'kiosk' ? 'kiosk-progress-strip' : 'mobile-progress-strip', frame.story.slots.length, []);
-        updateLiveViewportAlignment(appState.previewSlotIndex);
       }
 
       function renderFilterSelectors(targetMode) {
@@ -3115,7 +2904,7 @@
               const res = await fetch(validUrl, { mode: 'cors' });
               if (!res.ok) throw new Error('fetch failed');
               const blob = await res.blob();
-              triggerBlobDownload(blob, `wufan_wuai_xmas_${Date.now()}.jpg`);
+              triggerBlobDownload(blob, `wufan_xmas_${Date.now()}.jpg`);
               showToast('已開始下載相片');
             } catch (_) {
               // 若瀏覽器阻擋跨網域下載，平滑退回新分頁連結並給予長按提示
@@ -3207,7 +2996,7 @@
         }
 
         syncMuteIcons();
-        await Promise.all([renderStandbyShowcase(), renderFrameSelectors('kiosk')]);
+        updateShootButtonLabel('kiosk');
         renderFilterSelectors('kiosk');
         renderSlotPreviewTabs('kiosk');
         enterKioskStandby();
@@ -3359,7 +3148,7 @@
 
         syncMuteIcons();
         setMobilePanel('capture');
-        await renderFrameSelectors('mobile');
+        updateShootButtonLabel('mobile');
         renderFilterSelectors('mobile');
         renderSlotPreviewTabs('mobile');
 
@@ -3387,7 +3176,7 @@
 
         $('btn-mobile-download').addEventListener('click', () => {
           if (appState.latestStoryBlob) {
-            triggerBlobDownload(appState.latestStoryBlob, `wufan_wuai_xmas_${appState.currentSessionId}.jpg`);
+            triggerBlobDownload(appState.latestStoryBlob, `wufan_xmas_${appState.currentSessionId}.jpg`);
             showToast('已開始下載，iPhone 若未下載請長按相片儲存', 3200);
           }
         });
