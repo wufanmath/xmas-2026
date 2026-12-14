@@ -696,22 +696,6 @@
                 <!-- 即時白平衡／調色預覽輸出 Canvas（WebGL 優先，不支援時自動退回 2D Canvas） -->
                 <canvas id="kiosk-gl-canvas" class="hidden h-full w-full object-cover"></canvas>
 
-                <!-- 前景去背對位預覽圖層（絕不鏡像，精準裁切至當前格座標） -->
-                <img
-                  id="kiosk-overlay-crop"
-                  alt=""
-                  aria-hidden="true"
-                  class="pointer-events-none absolute max-w-none select-none"
-                />
-
-                <!-- 觀景窗四角輔助對焦線 -->
-                <div aria-hidden="true" class="pointer-events-none absolute inset-3 z-10">
-                  <span class="absolute left-0 top-0 h-4 w-4 border-l-2 border-t-2 border-[#fbf6ec]/60"></span>
-                  <span class="absolute right-0 top-0 h-4 w-4 border-r-2 border-t-2 border-[#fbf6ec]/60"></span>
-                  <span class="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-[#fbf6ec]/60"></span>
-                  <span class="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-[#fbf6ec]/60"></span>
-                </div>
-
                 <!-- A4 白紙校正取樣方框與 3 秒倒數覆蓋層 -->
                 <div
                   id="kiosk-wb-overlay"
@@ -1122,11 +1106,78 @@
               <label class="flex cursor-pointer items-center justify-between rounded-xl border border-[#e1d2ba] bg-white px-3.5 py-2.5">
                 <div class="pr-2">
                   <span class="block text-xs font-bold text-[#241413]">套用 .cube 風格調色（My-Look.cube）</span>
-                  <span id="wb-lut-status" class="block text-[11px] text-[#69524f]">於白平衡校正後套用 3D LUT（不影響外框 PNG）</span>
+                  <span id="wb-lut-status" class="block text-[11px] text-[#69524f]">於白平衡與美肌後套用 3D LUT（不影響外框 PNG）</span>
                 </div>
                 <input id="checkbox-wb-lut" type="checkbox" class="h-4 w-4 shrink-0 accent-[#15843b]" />
               </label>
             </div>
+          </div>
+
+          <!-- 區塊 A2：自然磨皮（保邊雙邊濾波）與膚色提亮美白（純 WebGL GLSL） -->
+          <div class="rounded-2xl border border-[#d4c0a3] bg-[#f3e9d7]/65 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex h-2.5 w-2.5 rounded-full bg-[#df2f36]"></span>
+                <h3 class="text-sm font-black text-[#241413]">自然磨皮與膚色提亮（WebGL）</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <span
+                  id="beauty-status-badge"
+                  class="rounded-md border border-[#d4c0a3] bg-[#fbf6ec] px-2 py-0.5 text-[10px] font-bold text-[#69524f]"
+                >
+                  WebGL 待機
+                </span>
+                <button
+                  id="btn-beauty-reset"
+                  type="button"
+                  class="text-[11px] font-bold text-[#6e1110] hover:underline"
+                >
+                  恢復預設
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-3 space-y-3">
+              <!-- 磨皮強度 -->
+              <div>
+                <div class="mb-1 flex items-center justify-between text-xs">
+                  <label for="slider-beauty-smooth" class="font-bold text-[#241413]">磨皮強度（自然保邊）</label>
+                  <span id="val-beauty-smooth" class="tabular-nums font-bold text-[#6e1110]">35%</span>
+                </div>
+                <input
+                  id="slider-beauty-smooth"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="35"
+                  class="wb-slider w-full"
+                  style="background: linear-gradient(90deg, #e5dccb 0%, #f0c2b2 55%, #e28f7f 100%);"
+                />
+              </div>
+
+              <!-- 美白提亮 -->
+              <div>
+                <div class="mb-1 flex items-center justify-between text-xs">
+                  <label for="slider-beauty-whiten" class="font-bold text-[#241413]">美白提亮（膚色柔亮）</label>
+                  <span id="val-beauty-whiten" class="tabular-nums font-bold text-[#6e1110]">25%</span>
+                </div>
+                <input
+                  id="slider-beauty-whiten"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="25"
+                  class="wb-slider w-full"
+                  style="background: linear-gradient(90deg, #e5dccb 0%, #f8e5d8 55%, #fff7f2 100%);"
+                />
+              </div>
+            </div>
+
+            <p class="mt-2.5 text-[11px] leading-relaxed text-[#69524f]">
+              透過 YCbCr 軟邊界膚色遮罩僅修飾皮膚，維持頭髮、五官與衣物銳利；不依賴人臉偵測，多人超廣角合照皆均勻生效（不影響最上層外框 PNG）。
+            </p>
           </div>
 
           <!-- 區塊 B：Cloudinary 雲端上傳與攝影機裝置設定 -->
@@ -1376,16 +1427,27 @@
 
         /**
          * 選配 3D LUT（.cube）設定：
-         * 若機台設定勾選「套用 .cube 風格調色」，將於白平衡校正後、softGlow 柔光前套用
+         * 若機台設定勾選「套用 .cube 風格調色」，將於白平衡與膚色美肌後、softGlow 柔光前套用
          */
         lut: {
           url: './My-Look.cube',
           label: 'My-Look.cube',
         },
+
+        /**
+         * 自然磨皮與膚色提亮設定（純 WebGL GLSL，不依賴人臉偵測）
+         * - defaultSmooth / defaultWhiten: 機台預設強度（0~100%）
+         * - mobileBeautyScale: 預留手機模式縮放係數（預設 0.5，自動減半避免與手機原生美肌疊加失真）
+         */
+        beauty: {
+          defaultSmooth: 35,
+          defaultWhiten: 25,
+        },
+        mobileBeautyScale: 0.5,
       };
 
       /* ========================================================================
-       * 2. LocalStorage 鍵名、機台白平衡預設值與全域執行狀態
+       * 2. LocalStorage 鍵名、機台白平衡與美肌預設值與全域執行狀態
        * ====================================================================== */
       const STORAGE_KEYS = {
         cloudName: 'wufan_pb_cloud_name',
@@ -1394,6 +1456,7 @@
         kioskMirror: 'wufan_pb_kiosk_mirror',
         soundMuted: 'wufan_pb_sound_muted',
         kioskWhiteBalance: 'wufan_pb_kiosk_wb_v1',
+        kioskBeauty: 'wufan_pb_kiosk_beauty_v1',
       };
 
       const WB_GAIN_MIN = 0.7;
@@ -1451,6 +1514,32 @@
         }
       }
 
+      const DEFAULT_KIOSK_BEAUTY = {
+        smooth: CONFIG.beauty.defaultSmooth, // 磨皮強度 0 ~ 100（預設 35%）
+        whiten: CONFIG.beauty.defaultWhiten, // 美白提亮 0 ~ 100（預設 25%）
+      };
+
+      function loadKioskBeautyFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.kioskBeauty);
+          if (!raw) return { ...DEFAULT_KIOSK_BEAUTY };
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return { ...DEFAULT_KIOSK_BEAUTY };
+          return {
+            smooth: Math.round(clampNumber(parsed.smooth ?? DEFAULT_KIOSK_BEAUTY.smooth, 0, 100)),
+            whiten: Math.round(clampNumber(parsed.whiten ?? DEFAULT_KIOSK_BEAUTY.whiten, 0, 100)),
+          };
+        } catch (_) {
+          return { ...DEFAULT_KIOSK_BEAUTY };
+        }
+      }
+
+      function saveKioskBeautyToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.kioskBeauty, JSON.stringify(appState.kioskBeauty));
+        } catch (_) {}
+      }
+
       function saveKioskWhiteBalanceToStorage() {
         try {
           localStorage.setItem(STORAGE_KEYS.kioskWhiteBalance, JSON.stringify(appState.kioskWB));
@@ -1474,8 +1563,9 @@
         isMockCamera: false,
         mockRafId: null,
 
-        // 機台專用白平衡與 .cube LUT 狀態（手機模式絕不讀取或套用）
+        // 機台專用白平衡、自然磨皮美白與 .cube LUT 狀態
         kioskWB: { ...DEFAULT_KIOSK_WB },
+        kioskBeauty: { ...DEFAULT_KIOSK_BEAUTY },
         isCalibratingWB: false,
         wbCalibCancelToken: 0,
         activeLut: null,       // { size, data: Float32Array, rgba: Uint8Array, title }
@@ -2315,11 +2405,19 @@
         const glow = parseRgbaColor(f && f.softGlow ? f.softGlow : null);
         const useLut = Boolean(appState.mode === 'kiosk' && wb.lutEnabled && appState.activeLut);
 
+        // 計算自然磨皮與膚色提亮參數（機台為 1.0，手機模式預留自動套用 CONFIG.mobileBeautyScale 減半倍率）
+        const beautyScale = appState.mode === 'kiosk' ? 1.0 : clampNumber(CONFIG.mobileBeautyScale ?? 0.5, 0, 1);
+        const beauty = appState.kioskBeauty || DEFAULT_KIOSK_BEAUTY;
+        const skinSmooth = clampNumber((beauty.smooth / 100) * beautyScale, 0, 1);
+        const skinWhiten = clampNumber((beauty.whiten / 100) * beautyScale, 0, 1);
+
         return {
           wbMulR,
           wbMulG,
           wbMulB,
           wbOffset,
+          skinSmooth,
+          skinWhiten,
           useLut,
           brightness: f && f.brightness !== undefined ? f.brightness : 1.0,
           contrast: f && f.contrast !== undefined ? f.contrast : 1.0,
@@ -2438,7 +2536,9 @@
       }
 
       /**
-       * 機台即時預覽渲染引擎（WebGL 優先，不支援時自動降級為 2D Canvas 或 CSS 近似顯示）
+       * 機台即時預覽與高畫質單張拍攝 WebGL 渲染引擎
+       * - 嚴格管線順序：原始畫面 → 白平衡校正 → 膚色磨皮（保邊雙邊濾波）＋自然美白 → .cube LUT → 濾鏡色調 → softGlow 柔光
+       * - 不支援 WebGL 時安全跳過磨皮並自動降級為 2D Canvas 或 CSS 近似顯示，不報錯
        */
       const KioskLiveColorEngine = (() => {
         let mode = 'idle'; // 'idle' | 'webgl' | 'canvas2d' | 'css'
@@ -2452,6 +2552,16 @@
         let lutSizeUploaded = 0;
         let uniforms = {};
         let lastFrameTime = 0;
+
+        // 離屏高畫質 WebGL 拍攝處理器（供 story 9:16 與 print 4x6 拍攝共用完全一致的 GLSL 管線）
+        let offCanvas = null;
+        let offGl = null;
+        let offProg = null;
+        let offTex = null;
+        let offLutTex = null;
+        let offLutSizeUploaded = 0;
+        let offUniforms = {};
+        let offWebglFailed = false;
 
         const VERT_SRC = `
           attribute vec2 a_pos;
@@ -2473,6 +2583,11 @@
           uniform vec3 u_wbMul;
           uniform float u_wbOffset;
 
+          // 自然磨皮與膚色提亮參數（依解析度自動縮放的採樣步距）
+          uniform vec2 u_sampleStep;
+          uniform float u_skinSmooth;
+          uniform float u_skinWhiten;
+
           uniform float u_brightness;
           uniform float u_contrast;
           uniform float u_saturation;
@@ -2482,6 +2597,133 @@
 
           uniform vec3 u_glowColor;
           uniform float u_glowAlpha;
+
+          // Stage 1 + 2：取樣原始像素並套用白平衡校正
+          vec3 sampleWB(vec2 uv) {
+            vec3 raw = texture2D(u_videoTex, clamp(uv, 0.0, 1.0)).rgb;
+            return clamp(raw * u_wbMul + vec3(u_wbOffset), 0.0, 1.0);
+          }
+
+          // YCbCr 軟邊界膚色遮罩（僅鎖定皮膚，保留頭髮、眉毛、眼睛、衣物與背景銳利度）
+          float computeSkinMask(vec3 rgb) {
+            float Y  =  0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b;
+            float Cb = -0.168736 * rgb.r - 0.331264 * rgb.g + 0.500000 * rgb.b + 0.5;
+            float Cr =  0.500000 * rgb.r - 0.418688 * rgb.g - 0.081312 * rgb.b + 0.5;
+
+            // 寬容但精準的亞洲／多人合照膚色區間（含柔和 smoothstep 過渡，無生硬邊界）
+            float cbMask = smoothstep(0.285, 0.335, Cb) * (1.0 - smoothstep(0.465, 0.515, Cb));
+            float crMask = smoothstep(0.510, 0.545, Cr) * (1.0 - smoothstep(0.655, 0.715, Cr));
+            // 排除深黑毛髮／眼珠與過曝死白背景
+            float yMask  = smoothstep(0.14, 0.24, Y) * (1.0 - smoothstep(0.94, 0.995, Y));
+            // 膚色紅通道微高於綠、藍通道，有效排除灰白／藍綠衣物與背景
+            float rgMask = smoothstep(-0.01, 0.04, rgb.r - rgb.g) * smoothstep(0.01, 0.075, rgb.r - rgb.b);
+
+            float mask = clamp(cbMask * crMask * yMask * rgMask, 0.0, 1.0);
+            return smoothstep(0.06, 0.86, mask);
+          }
+
+          // 輕量 13-tap 保邊雙邊濾波（同心雙環取樣：兼顧自然膚質與流暢效能）
+          vec3 applyBilateralSkinSmooth(vec2 uv, vec3 centerCol, float skinMask) {
+            float sigmaR2 = mix(0.005, 0.018, u_skinSmooth);
+            float invSigmaR2 = 1.0 / sigmaR2;
+
+            vec3 sum = centerCol;
+            float wSum = 1.0;
+
+            vec2 s1 = u_sampleStep;
+            vec2 s2 = u_sampleStep * 2.15;
+            vec2 sd = u_sampleStep * 1.52;
+
+            // 內環 4 點（空間權重 0.85）
+            vec3 c1 = sampleWB(uv + vec2( s1.x, 0.0));
+            vec3 d1 = c1 - centerCol;
+            float w1 = 0.85 * exp(-dot(d1, d1) * invSigmaR2);
+            sum += c1 * w1; wSum += w1;
+
+            vec3 c2 = sampleWB(uv + vec2(-s1.x, 0.0));
+            vec3 d2 = c2 - centerCol;
+            float w2 = 0.85 * exp(-dot(d2, d2) * invSigmaR2);
+            sum += c2 * w2; wSum += w2;
+
+            vec3 c3 = sampleWB(uv + vec2(0.0,  s1.y));
+            vec3 d3 = c3 - centerCol;
+            float w3 = 0.85 * exp(-dot(d3, d3) * invSigmaR2);
+            sum += c3 * w3; wSum += w3;
+
+            vec3 c4 = sampleWB(uv + vec2(0.0, -s1.y));
+            vec3 d4 = c4 - centerCol;
+            float w4 = 0.85 * exp(-dot(d4, d4) * invSigmaR2);
+            sum += c4 * w4; wSum += w4;
+
+            // 外環 8 點（空間權重 0.55，涵蓋十字與對角共 13 點）
+            vec3 c5 = sampleWB(uv + vec2( s2.x, 0.0));
+            vec3 d5 = c5 - centerCol;
+            float w5 = 0.55 * exp(-dot(d5, d5) * invSigmaR2);
+            sum += c5 * w5; wSum += w5;
+
+            vec3 c6 = sampleWB(uv + vec2(-s2.x, 0.0));
+            vec3 d6 = c6 - centerCol;
+            float w6 = 0.55 * exp(-dot(d6, d6) * invSigmaR2);
+            sum += c6 * w6; wSum += w6;
+
+            vec3 c7 = sampleWB(uv + vec2(0.0,  s2.y));
+            vec3 d7 = c7 - centerCol;
+            float w7 = 0.55 * exp(-dot(d7, d7) * invSigmaR2);
+            sum += c7 * w7; wSum += w7;
+
+            vec3 c8 = sampleWB(uv + vec2(0.0, -s2.y));
+            vec3 d8 = c8 - centerCol;
+            float w8 = 0.55 * exp(-dot(d8, d8) * invSigmaR2);
+            sum += c8 * w8; wSum += w8;
+
+            vec3 c9 = sampleWB(uv + vec2( sd.x,  sd.y));
+            vec3 d9 = c9 - centerCol;
+            float w9 = 0.55 * exp(-dot(d9, d9) * invSigmaR2);
+            sum += c9 * w9; wSum += w9;
+
+            vec3 c10 = sampleWB(uv + vec2(-sd.x,  sd.y));
+            vec3 d10 = c10 - centerCol;
+            float w10 = 0.55 * exp(-dot(d10, d10) * invSigmaR2);
+            sum += c10 * w10; wSum += w10;
+
+            vec3 c11 = sampleWB(uv + vec2( sd.x, -sd.y));
+            vec3 d11 = c11 - centerCol;
+            float w11 = 0.55 * exp(-dot(d11, d11) * invSigmaR2);
+            sum += c11 * w11; wSum += w11;
+
+            vec3 c12 = sampleWB(uv + vec2(-sd.x, -sd.y));
+            vec3 d12 = c12 - centerCol;
+            float w12 = 0.55 * exp(-dot(d12, d12) * invSigmaR2);
+            sum += c12 * w12; wSum += w12;
+
+            vec3 smoothed = sum / max(wSum, 0.0001);
+
+            // 保留極微量自然肌理微對比，避免塑膠感，最高混合上限 0.78
+            float blend = clamp(skinMask * u_skinSmooth * 0.78, 0.0, 0.78);
+            vec3 result = mix(centerCol, smoothed, blend);
+            vec3 microDetail = centerCol - smoothed;
+            result = clamp(result + microDetail * (0.12 * blend), 0.0, 1.0);
+            return result;
+          }
+
+          // 自然膚色提亮美白（柔和中間調曲線抬升＋保護高光不死白＋極輕微去濁黃）
+          vec3 applyNaturalSkinWhiten(vec3 col, float skinMask) {
+            float eff = clamp(u_skinWhiten * skinMask, 0.0, 1.0);
+            if (eff <= 0.001) return col;
+
+            // 中間調拋物線柔亮：在 0.5 亮度附近提升最明顯，接近 0 或 1 自動收斂不爆白
+            vec3 midCurve = col * (1.0 - col);
+            vec3 lifted = col + midCurve * (eff * 0.56);
+
+            // 極輕微降低濁黃感並帶出透亮粉嫩氣色（高光處自動保護）
+            float lum = dot(lifted, vec3(0.299, 0.587, 0.114));
+            float hlGuard = 1.0 - smoothstep(0.74, 0.98, lum);
+            float deYellow = eff * 0.042 * hlGuard;
+            lifted.b += deYellow * 0.72;
+            lifted.r += deYellow * 0.18;
+
+            return clamp(lifted, 0.0, 1.0);
+          }
 
           vec3 applyLut3D(vec3 rgb) {
             float size = u_lutSize;
@@ -2524,18 +2766,28 @@
           }
 
           void main() {
-            // Stage 1: 原始畫面
-            vec3 col = texture2D(u_videoTex, v_uv).rgb;
+            // Stage 1 & 2: 原始畫面 → 白平衡校正（RGB 增益＋色溫／色調／亮度）
+            vec3 col = sampleWB(v_uv);
 
-            // Stage 2: 白平衡校正（RGB 增益＋色溫／色調／亮度）
-            col = clamp(col * u_wbMul + vec3(u_wbOffset), 0.0, 1.0);
+            // Stage 3: 軟邊界膚色遮罩 → 保邊磨皮（13-tap 雙邊濾波）＋自然提亮美白
+            if (u_skinSmooth > 0.001 || u_skinWhiten > 0.001) {
+              float skinMask = computeSkinMask(col);
+              if (skinMask > 0.01) {
+                if (u_skinSmooth > 0.001) {
+                  col = applyBilateralSkinSmooth(v_uv, col, skinMask);
+                }
+                if (u_skinWhiten > 0.001) {
+                  col = applyNaturalSkinWhiten(col, skinMask);
+                }
+              }
+            }
 
-            // Stage 3: （若有啟用）.cube 3D LUT
+            // Stage 4: （若有啟用）.cube 3D LUT
             if (u_lutEnabled > 0.5 && u_lutSize > 1.5) {
               col = applyLut3D(col);
             }
 
-            // Stage 4: 所選濾鏡色調參數
+            // Stage 5: 所選濾鏡色調參數
             col *= u_brightness;
             col = (col - 0.5) * u_contrast + 0.5;
             float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
@@ -2556,7 +2808,7 @@
             }
             col = clamp(col, 0.0, 1.0);
 
-            // Stage 5: softGlow 柔光（Screen 混色）
+            // Stage 6: softGlow 柔光（Screen 混色；外框 PNG 於最後才疊加，完全不受影響）
             if (u_glowAlpha > 0.001) {
               vec3 glowContrib = u_glowColor * u_glowAlpha;
               col = 1.0 - (1.0 - col) * (1.0 - glowContrib);
@@ -2568,11 +2820,25 @@
 
         function updateBadge() {
           const badge = $('wb-renderer-badge');
-          if (!badge) return;
-          if (mode === 'webgl') badge.textContent = '預覽管線：WebGL 加速';
-          else if (mode === 'canvas2d') badge.textContent = '預覽管線：Canvas 2D';
-          else if (mode === 'css') badge.textContent = '預覽管線：CSS 近似';
-          else badge.textContent = '預覽管線：待機';
+          if (badge) {
+            if (mode === 'webgl') badge.textContent = '預覽管線：WebGL 加速';
+            else if (mode === 'canvas2d') badge.textContent = '預覽管線：Canvas 2D';
+            else if (mode === 'css') badge.textContent = '預覽管線：CSS 近似';
+            else badge.textContent = '預覽管線：待機';
+          }
+          const beautyBadge = $('beauty-status-badge');
+          if (beautyBadge) {
+            if (mode === 'webgl') {
+              beautyBadge.textContent = 'WebGL 啟用中';
+              beautyBadge.className = 'rounded-md border border-[#15843b]/30 bg-[#e6f4ea] px-2 py-0.5 text-[10px] font-bold text-[#15843b]';
+            } else if (mode === 'canvas2d' || mode === 'css') {
+              beautyBadge.textContent = '裝置不支援 WebGL（自動略過）';
+              beautyBadge.className = 'rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800';
+            } else {
+              beautyBadge.textContent = 'WebGL 待機';
+              beautyBadge.className = 'rounded-md border border-[#d4c0a3] bg-[#fbf6ec] px-2 py-0.5 text-[10px] font-bold text-[#69524f]';
+            }
+          }
         }
 
         function compileShader(glCtx, type, src) {
@@ -2587,6 +2853,118 @@
           return sh;
         }
 
+        function setupWebGLPipeline(glCtx) {
+          const vs = compileShader(glCtx, glCtx.VERTEX_SHADER, VERT_SRC);
+          const fs = compileShader(glCtx, glCtx.FRAGMENT_SHADER, FRAG_SRC);
+          if (!vs || !fs) return null;
+
+          const prog = glCtx.createProgram();
+          glCtx.attachShader(prog, vs);
+          glCtx.attachShader(prog, fs);
+          glCtx.linkProgram(prog);
+          if (!glCtx.getProgramParameter(prog, glCtx.LINK_STATUS)) {
+            console.warn('[WebGL] Program 連結失敗：', glCtx.getProgramInfoLog(prog));
+            return null;
+          }
+
+          glCtx.useProgram(prog);
+
+          const buf = glCtx.createBuffer();
+          glCtx.bindBuffer(glCtx.ARRAY_BUFFER, buf);
+          glCtx.bufferData(glCtx.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), glCtx.STATIC_DRAW);
+          const posLoc = glCtx.getAttribLocation(prog, 'a_pos');
+          glCtx.enableVertexAttribArray(posLoc);
+          glCtx.vertexAttribPointer(posLoc, 2, glCtx.FLOAT, false, 0, 0);
+
+          const vTex = glCtx.createTexture();
+          glCtx.activeTexture(glCtx.TEXTURE0);
+          glCtx.bindTexture(glCtx.TEXTURE_2D, vTex);
+          glCtx.texParameteri(glCtx.TEXTURE_2D, glCtx.TEXTURE_WRAP_S, glCtx.CLAMP_TO_EDGE);
+          glCtx.texParameteri(glCtx.TEXTURE_2D, glCtx.TEXTURE_WRAP_T, glCtx.CLAMP_TO_EDGE);
+          glCtx.texParameteri(glCtx.TEXTURE_2D, glCtx.TEXTURE_MIN_FILTER, glCtx.LINEAR);
+          glCtx.texParameteri(glCtx.TEXTURE_2D, glCtx.TEXTURE_MAG_FILTER, glCtx.LINEAR);
+
+          const lTex = glCtx.createTexture();
+          glCtx.activeTexture(glCtx.TEXTURE1);
+          glCtx.bindTexture(glCtx.TEXTURE_2D, lTex);
+          glCtx.texParameteri(glCtx.TEXTURE_2D, glCtx.TEXTURE_WRAP_S, glCtx.CLAMP_TO_EDGE);
+          glCtx.texParameteri(glCtx.TEXTURE_2D, glCtx.TEXTURE_WRAP_T, glCtx.CLAMP_TO_EDGE);
+          glCtx.texParameteri(glCtx.TEXTURE_2D, glCtx.TEXTURE_MIN_FILTER, glCtx.NEAREST);
+          glCtx.texParameteri(glCtx.TEXTURE_2D, glCtx.TEXTURE_MAG_FILTER, glCtx.NEAREST);
+          glCtx.texImage2D(glCtx.TEXTURE_2D, 0, glCtx.RGBA, 1, 1, 0, glCtx.RGBA, glCtx.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+
+          const uLocs = {
+            u_videoTex: glCtx.getUniformLocation(prog, 'u_videoTex'),
+            u_lutTex: glCtx.getUniformLocation(prog, 'u_lutTex'),
+            u_lutEnabled: glCtx.getUniformLocation(prog, 'u_lutEnabled'),
+            u_lutSize: glCtx.getUniformLocation(prog, 'u_lutSize'),
+            u_wbMul: glCtx.getUniformLocation(prog, 'u_wbMul'),
+            u_wbOffset: glCtx.getUniformLocation(prog, 'u_wbOffset'),
+            u_sampleStep: glCtx.getUniformLocation(prog, 'u_sampleStep'),
+            u_skinSmooth: glCtx.getUniformLocation(prog, 'u_skinSmooth'),
+            u_skinWhiten: glCtx.getUniformLocation(prog, 'u_skinWhiten'),
+            u_brightness: glCtx.getUniformLocation(prog, 'u_brightness'),
+            u_contrast: glCtx.getUniformLocation(prog, 'u_contrast'),
+            u_saturation: glCtx.getUniformLocation(prog, 'u_saturation'),
+            u_sepia: glCtx.getUniformLocation(prog, 'u_sepia'),
+            u_grayscale: glCtx.getUniformLocation(prog, 'u_grayscale'),
+            u_coolShift: glCtx.getUniformLocation(prog, 'u_coolShift'),
+            u_glowColor: glCtx.getUniformLocation(prog, 'u_glowColor'),
+            u_glowAlpha: glCtx.getUniformLocation(prog, 'u_glowAlpha'),
+          };
+
+          glCtx.uniform1i(uLocs.u_videoTex, 0);
+          glCtx.uniform1i(uLocs.u_lutTex, 1);
+
+          return { prog, vTex, lTex, uLocs };
+        }
+
+        function uploadLutToContext(glCtx, lTex, lut) {
+          if (!glCtx || !lTex || !lut) return 0;
+          try {
+            glCtx.activeTexture(glCtx.TEXTURE1);
+            glCtx.bindTexture(glCtx.TEXTURE_2D, lTex);
+            glCtx.pixelStorei(glCtx.UNPACK_ALIGNMENT, 1);
+            glCtx.texImage2D(
+              glCtx.TEXTURE_2D,
+              0,
+              glCtx.RGBA,
+              lut.size * lut.size,
+              lut.size,
+              0,
+              glCtx.RGBA,
+              glCtx.UNSIGNED_BYTE,
+              lut.rgba
+            );
+            return lut.size;
+          } catch (err) {
+            console.warn('[WebGL LUT] 紋理上傳失敗：', err);
+            return 0;
+          }
+        }
+
+        function bindCommonUniforms(glCtx, uLocs, p, width, height, uploadedLutSize) {
+          // 依影像短邊等比縮放取樣步距，確保即時預覽（~720p）與最終輸出（1080p+）磨皮半徑一致
+          const minDim = Math.max(1, Math.min(width, height));
+          const stepPx = clampNumber((minDim / 720) * 1.45, 0.9, 4.5);
+
+          glCtx.uniform3f(uLocs.u_wbMul, p.wbMulR, p.wbMulG, p.wbMulB);
+          glCtx.uniform1f(uLocs.u_wbOffset, p.wbOffset);
+          glCtx.uniform2f(uLocs.u_sampleStep, stepPx / width, stepPx / height);
+          glCtx.uniform1f(uLocs.u_skinSmooth, p.skinSmooth);
+          glCtx.uniform1f(uLocs.u_skinWhiten, p.skinWhiten);
+          glCtx.uniform1f(uLocs.u_lutEnabled, p.useLut && uploadedLutSize > 1 ? 1.0 : 0.0);
+          glCtx.uniform1f(uLocs.u_lutSize, uploadedLutSize || 0.0);
+          glCtx.uniform1f(uLocs.u_brightness, p.brightness);
+          glCtx.uniform1f(uLocs.u_contrast, p.contrast);
+          glCtx.uniform1f(uLocs.u_saturation, p.saturation);
+          glCtx.uniform1f(uLocs.u_sepia, p.sepia);
+          glCtx.uniform1f(uLocs.u_grayscale, p.grayscale);
+          glCtx.uniform1f(uLocs.u_coolShift, p.coolShift ? 1.0 : 0.0);
+          glCtx.uniform3f(uLocs.u_glowColor, p.glow.r, p.glow.g, p.glow.b);
+          glCtx.uniform1f(uLocs.u_glowAlpha, p.glow.a);
+        }
+
         function initContextIfNeeded() {
           canvas = $('kiosk-gl-canvas');
           if (!canvas) return 'css';
@@ -2597,88 +2975,38 @@
             const glOpts = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false };
             const glCtx = canvas.getContext('webgl', glOpts) || canvas.getContext('experimental-webgl', glOpts);
             if (glCtx) {
-              const vs = compileShader(glCtx, glCtx.VERTEX_SHADER, VERT_SRC);
-              const fs = compileShader(glCtx, glCtx.FRAGMENT_SHADER, FRAG_SRC);
-              if (vs && fs) {
-                const prog = glCtx.createProgram();
-                glCtx.attachShader(prog, vs);
-                glCtx.attachShader(prog, fs);
-                glCtx.linkProgram(prog);
-                if (glCtx.getProgramParameter(prog, glCtx.LINK_STATUS)) {
-                  gl = glCtx;
-                  program = prog;
-                  gl.useProgram(program);
+              const pipe = setupWebGLPipeline(glCtx);
+              if (pipe) {
+                gl = glCtx;
+                program = pipe.prog;
+                videoTex = pipe.vTex;
+                lutTex = pipe.lTex;
+                uniforms = pipe.uLocs;
 
-                  const buf = gl.createBuffer();
-                  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-                  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-                  const posLoc = gl.getAttribLocation(program, 'a_pos');
-                  gl.enableVertexAttribArray(posLoc);
-                  gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+                canvas.addEventListener(
+                  'webglcontextlost',
+                  (ev) => {
+                    ev.preventDefault();
+                    gl = null;
+                    mode = 'css';
+                    setElementVisibilityForMode('css');
+                    updateBadge();
+                    applyPreviewVisualStyles();
+                  },
+                  false
+                );
 
-                  videoTex = gl.createTexture();
-                  gl.activeTexture(gl.TEXTURE0);
-                  gl.bindTexture(gl.TEXTURE_2D, videoTex);
-                  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-                  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-                  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-                  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-
-                  lutTex = gl.createTexture();
-                  gl.activeTexture(gl.TEXTURE1);
-                  gl.bindTexture(gl.TEXTURE_2D, lutTex);
-                  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-                  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-                  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-                  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-                  // 初始 1x1 佔位紋理避免 WebGL 警告
-                  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
-
-                  uniforms = {
-                    u_videoTex: gl.getUniformLocation(program, 'u_videoTex'),
-                    u_lutTex: gl.getUniformLocation(program, 'u_lutTex'),
-                    u_lutEnabled: gl.getUniformLocation(program, 'u_lutEnabled'),
-                    u_lutSize: gl.getUniformLocation(program, 'u_lutSize'),
-                    u_wbMul: gl.getUniformLocation(program, 'u_wbMul'),
-                    u_wbOffset: gl.getUniformLocation(program, 'u_wbOffset'),
-                    u_brightness: gl.getUniformLocation(program, 'u_brightness'),
-                    u_contrast: gl.getUniformLocation(program, 'u_contrast'),
-                    u_saturation: gl.getUniformLocation(program, 'u_saturation'),
-                    u_sepia: gl.getUniformLocation(program, 'u_sepia'),
-                    u_grayscale: gl.getUniformLocation(program, 'u_grayscale'),
-                    u_coolShift: gl.getUniformLocation(program, 'u_coolShift'),
-                    u_glowColor: gl.getUniformLocation(program, 'u_glowColor'),
-                    u_glowAlpha: gl.getUniformLocation(program, 'u_glowAlpha'),
-                  };
-
-                  gl.uniform1i(uniforms.u_videoTex, 0);
-                  gl.uniform1i(uniforms.u_lutTex, 1);
-
-                  canvas.addEventListener(
-                    'webglcontextlost',
-                    (ev) => {
-                      ev.preventDefault();
-                      gl = null;
-                      mode = 'css';
-                      setElementVisibilityForMode('css');
-                      updateBadge();
-                      applyPreviewVisualStyles();
-                    },
-                    false
-                  );
-
-                  mode = 'webgl';
-                  if (appState.activeLut) uploadLutTexture(appState.activeLut);
-                  updateBadge();
-                  return 'webgl';
-                }
+                mode = 'webgl';
+                if (appState.activeLut) uploadLutTexture(appState.activeLut);
+                updateBadge();
+                return 'webgl';
               }
             }
           } catch (err) {
             console.warn('[WebGL] 無法建立 WebGL 環境，改用 2D Canvas 降級預覽：', err);
           }
 
-          // 退回 2D Canvas
+          // 退回 2D Canvas（自動安全跳過 WebGL 磨皮，保留白平衡與濾鏡）
           try {
             ctx2d = canvas.getContext('2d', { willReadFrequently: true });
             if (ctx2d) {
@@ -2693,26 +3021,89 @@
           return 'css';
         }
 
-        function uploadLutTexture(lut) {
-          if (!gl || !lutTex || !lut) return;
+        function initOffscreenWebGLIfNeeded() {
+          if (offWebglFailed) return false;
+          if (offGl && !offGl.isContextLost() && offProg) return true;
           try {
-            gl.activeTexture(gl.TEXTURE1);
-            gl.bindTexture(gl.TEXTURE_2D, lutTex);
-            gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-            gl.texImage2D(
-              gl.TEXTURE_2D,
-              0,
-              gl.RGBA,
-              lut.size * lut.size,
-              lut.size,
-              0,
-              gl.RGBA,
-              gl.UNSIGNED_BYTE,
-              lut.rgba
-            );
-            lutSizeUploaded = lut.size;
+            offCanvas = document.createElement('canvas');
+            const glOpts = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true };
+            const glCtx = offCanvas.getContext('webgl', glOpts) || offCanvas.getContext('experimental-webgl', glOpts);
+            if (!glCtx) {
+              offWebglFailed = true;
+              return false;
+            }
+            const pipe = setupWebGLPipeline(glCtx);
+            if (!pipe) {
+              offWebglFailed = true;
+              return false;
+            }
+            offGl = glCtx;
+            offProg = pipe.prog;
+            offTex = pipe.vTex;
+            offLutTex = pipe.lTex;
+            offUniforms = pipe.uLocs;
+            offLutSizeUploaded = 0;
+            if (appState.activeLut) {
+              offLutSizeUploaded = uploadLutToContext(offGl, offLutTex, appState.activeLut);
+            }
+            return true;
           } catch (err) {
-            console.warn('[WebGL LUT] 紋理上傳失敗：', err);
+            console.warn('[WebGL Capture] 離屏 WebGL 初始化失敗，將安全跳過磨皮並改用 CPU 管線：', err);
+            offWebglFailed = true;
+            return false;
+          }
+        }
+
+        /**
+         * 使用與即時預覽完全相同的 WebGL GLSL 管線處理最終高畫質拍攝影格
+         * - 成功時直接覆寫 targetCanvas 並回傳 true
+         * - 若裝置不支援 WebGL 則安全回傳 false，由呼叫端退回 CPU 管線（安全略過磨皮）
+         */
+        function applyPipelineToCanvasWebGL(targetCanvas, filterObj, gwOverride) {
+          if (!targetCanvas || targetCanvas.width < 2 || targetCanvas.height < 2) return false;
+          if (!initOffscreenWebGLIfNeeded()) return false;
+
+          const width = targetCanvas.width;
+          const height = targetCanvas.height;
+          const p = computeKioskColorParams(filterObj, gwOverride);
+
+          try {
+            if (offCanvas.width !== width || offCanvas.height !== height) {
+              offCanvas.width = width;
+              offCanvas.height = height;
+            }
+            offGl.viewport(0, 0, width, height);
+            offGl.useProgram(offProg);
+
+            offGl.activeTexture(offGl.TEXTURE0);
+            offGl.bindTexture(offGl.TEXTURE_2D, offTex);
+            offGl.texImage2D(offGl.TEXTURE_2D, 0, offGl.RGBA, offGl.RGBA, offGl.UNSIGNED_BYTE, targetCanvas);
+
+            if (p.useLut && appState.activeLut && offLutSizeUploaded !== appState.activeLut.size) {
+              offLutSizeUploaded = uploadLutToContext(offGl, offLutTex, appState.activeLut);
+            }
+
+            bindCommonUniforms(offGl, offUniforms, p, width, height, offLutSizeUploaded);
+            offGl.drawArrays(offGl.TRIANGLE_STRIP, 0, 4);
+            offGl.finish();
+
+            const outCtx = targetCanvas.getContext('2d');
+            if (!outCtx) return false;
+            outCtx.clearRect(0, 0, width, height);
+            outCtx.drawImage(offCanvas, 0, 0, width, height);
+            return true;
+          } catch (err) {
+            console.warn('[WebGL Capture] 高畫質影格渲染失敗，退回 CPU 管線：', err);
+            return false;
+          }
+        }
+
+        function uploadLutTexture(lut) {
+          if (gl && lutTex && lut) {
+            lutSizeUploaded = uploadLutToContext(gl, lutTex, lut);
+          }
+          if (offGl && offLutTex && lut) {
+            offLutSizeUploaded = uploadLutToContext(offGl, offLutTex, lut);
           }
         }
 
@@ -2793,19 +3184,7 @@
                 uploadLutTexture(appState.activeLut);
               }
 
-              gl.uniform3f(uniforms.u_wbMul, p.wbMulR, p.wbMulG, p.wbMulB);
-              gl.uniform1f(uniforms.u_wbOffset, p.wbOffset);
-              gl.uniform1f(uniforms.u_lutEnabled, p.useLut && lutSizeUploaded > 1 ? 1.0 : 0.0);
-              gl.uniform1f(uniforms.u_lutSize, lutSizeUploaded || 0.0);
-              gl.uniform1f(uniforms.u_brightness, p.brightness);
-              gl.uniform1f(uniforms.u_contrast, p.contrast);
-              gl.uniform1f(uniforms.u_saturation, p.saturation);
-              gl.uniform1f(uniforms.u_sepia, p.sepia);
-              gl.uniform1f(uniforms.u_grayscale, p.grayscale);
-              gl.uniform1f(uniforms.u_coolShift, p.coolShift ? 1.0 : 0.0);
-              gl.uniform3f(uniforms.u_glowColor, p.glow.r, p.glow.g, p.glow.b);
-              gl.uniform1f(uniforms.u_glowAlpha, p.glow.a);
-
+              bindCommonUniforms(gl, uniforms, p, targetW, targetH, lutSizeUploaded);
               gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
             } catch (err) {
               console.warn('[WebGL] 影格繪製失敗，切換為 CSS 近似預覽：', err);
@@ -2856,8 +3235,14 @@
             setElementVisibilityForMode('css');
             const badge = $('wb-renderer-badge');
             if (badge) badge.textContent = '預覽管線：待機';
+            const beautyBadge = $('beauty-status-badge');
+            if (beautyBadge) {
+              beautyBadge.textContent = 'WebGL 待機';
+              beautyBadge.className = 'rounded-md border border-[#d4c0a3] bg-[#fbf6ec] px-2 py-0.5 text-[10px] font-bold text-[#69524f]';
+            }
           },
           uploadLutTexture,
+          applyPipelineToCanvasWebGL,
           getMode() {
             return mode;
           },
@@ -3191,9 +3576,8 @@
         const safeIdx = Math.max(0, Math.min(slotIndex, story.slots.length - 1));
         const slot = story.slots[safeIdx];
 
-        const viewportBox = appState.mode === 'kiosk' ? $('kiosk-viewport-box') : $('mobile-viewport-box');
-        const overlayCropImg = appState.mode === 'kiosk' ? $('kiosk-overlay-crop') : $('mobile-overlay-crop');
-        const shotCounter = appState.mode === 'kiosk' ? $('kiosk-shot-counter') : $('mobile-shot-counter');
+        const viewportBox = $('kiosk-viewport-box');
+        const shotCounter = $('kiosk-shot-counter');
 
         if (viewportBox) {
           fitViewportBoxSize(viewportBox, slot.w, slot.h);
@@ -3201,17 +3585,6 @@
 
         if (shotCounter) {
           shotCounter.textContent = `第 ${safeIdx + 1} / ${story.slots.length} 格`;
-        }
-
-        if (overlayCropImg) {
-          const asset = await getOverlayAsset(frame, 'story');
-          overlayCropImg.src = asset.url;
-          // 精準將外框 PNG 對應到該格 (x, y, w, h) 並對齊預覽框 100% 尺寸，且絕不鏡像
-          overlayCropImg.style.width = `${(story.width / slot.w) * 100}%`;
-          overlayCropImg.style.height = `${(story.height / slot.h) * 100}%`;
-          overlayCropImg.style.left = `${(-slot.x / slot.w) * 100}%`;
-          overlayCropImg.style.top = `${(-slot.y / slot.h) * 100}%`;
-          overlayCropImg.style.transform = 'none';
         }
       }
 
@@ -3233,8 +3606,8 @@
         const filterObj = getCurrentFilter();
         const mirrored = isCurrentCameraMirrored();
 
-        // 現場機台模式：統一採用「原始畫面 → 白平衡校正（RGB增益＋色溫／色調／亮度）→ .cube LUT → 濾鏡色調 → softGlow 柔光」管線
-        // （最上層外框 PNG 於 composeVariantBlob 最後才疊加，完全不受影響）
+        // 現場機台模式：統一採用「原始畫面 → 白平衡校正 → 膚色磨皮與自然美白（WebGL）→ .cube LUT → 濾鏡色調 → softGlow 柔光」管線
+        // （若裝置不支援 WebGL，自動安全略過磨皮並退回 CPU 管線；最上層外框 PNG 於 composeVariantBlob 最後才疊加，完全不受影響）
         if (appState.mode === 'kiosk') {
           ctx.save();
           if (mirrored) {
@@ -3248,7 +3621,11 @@
             appState.kioskWB.enabled && appState.kioskWB.autoGrayWorld
               ? estimateGrayWorldGainsFromSource(shotCanvas, true)
               : null;
-          applyKioskColorPipelineToCanvas(shotCanvas, filterObj, freshGw);
+
+          const webglApplied = KioskLiveColorEngine.applyPipelineToCanvasWebGL(shotCanvas, filterObj, freshGw);
+          if (!webglApplied) {
+            applyKioskColorPipelineToCanvas(shotCanvas, filterObj, freshGw);
+          }
           return shotCanvas;
         }
 
@@ -4210,6 +4587,16 @@
         if (valTint) valTint.textContent = formatSignedNumber(wb.tint);
         if (valBright) valBright.textContent = formatSignedNumber(wb.brightness);
 
+        const beauty = appState.kioskBeauty || DEFAULT_KIOSK_BEAUTY;
+        const slSmooth = $('slider-beauty-smooth');
+        const slWhiten = $('slider-beauty-whiten');
+        const valSmooth = $('val-beauty-smooth');
+        const valWhiten = $('val-beauty-whiten');
+        if (slSmooth) slSmooth.value = String(beauty.smooth);
+        if (slWhiten) slWhiten.value = String(beauty.whiten);
+        if (valSmooth) valSmooth.textContent = `${beauty.smooth}%`;
+        if (valWhiten) valWhiten.textContent = `${beauty.whiten}%`;
+
         syncLutStatusLabel();
       }
 
@@ -4472,8 +4859,9 @@
 
       async function initKioskMode(params) {
         appState.mode = 'kiosk';
-        // 僅在現場機台模式載入 localStorage 白平衡校正（手機模式絕不套用）
+        // 載入 localStorage 白平衡校正與自然磨皮美白設定
         appState.kioskWB = loadKioskWhiteBalanceFromStorage();
+        appState.kioskBeauty = loadKioskBeautyFromStorage();
         if (appState.kioskWB.lutEnabled) {
           ensureCubeLutLoaded();
         }
@@ -4633,6 +5021,25 @@
           }
         });
 
+        $('slider-beauty-smooth').addEventListener('input', (e) => {
+          appState.kioskBeauty.smooth = Math.round(clampNumber(e.target.value, 0, 100));
+          $('val-beauty-smooth').textContent = `${appState.kioskBeauty.smooth}%`;
+          saveKioskBeautyToStorage();
+        });
+
+        $('slider-beauty-whiten').addEventListener('input', (e) => {
+          appState.kioskBeauty.whiten = Math.round(clampNumber(e.target.value, 0, 100));
+          $('val-beauty-whiten').textContent = `${appState.kioskBeauty.whiten}%`;
+          saveKioskBeautyToStorage();
+        });
+
+        $('btn-beauty-reset').addEventListener('click', () => {
+          appState.kioskBeauty = { ...DEFAULT_KIOSK_BEAUTY };
+          saveKioskBeautyToStorage();
+          syncKioskWhiteBalanceUI();
+          showToast(`已恢復預設美肌（磨皮 ${DEFAULT_KIOSK_BEAUTY.smooth}%・提亮 ${DEFAULT_KIOSK_BEAUTY.whiten}%）`);
+        });
+
         $('kiosk-settings-form').addEventListener('submit', async (e) => {
           e.preventDefault();
           const newCloud = $('input-cloud-name').value.trim();
@@ -4647,6 +5054,7 @@
           localStorage.setItem(STORAGE_KEYS.kioskMirror, String(newMirror));
           localStorage.setItem(STORAGE_KEYS.soundMuted, String(!newSound));
           saveKioskWhiteBalanceToStorage();
+          saveKioskBeautyToStorage();
 
           const deviceChanged = newDevice !== appState.selectedDeviceId;
           appState.selectedDeviceId = newDevice;
