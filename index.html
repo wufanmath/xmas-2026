@@ -16,11 +16,11 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Fonts: Plus Jakarta Sans (numerals/Latin) + Noto Sans TC (Traditional Chinese) -->
+    <!-- Fonts: Fraunces (festive retro display serif) + Plus Jakarta Sans + Noto Sans TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -31,16 +31,37 @@
         theme: {
           extend: {
             colors: {
-              brand: {
-                DEFAULT: '#1b427d',
-                hover: '#143361',
-                soft: '#eef3fa',
-                border: '#d5e0f0',
+              velvet: {
+                DEFAULT: '#6e1110',
+                deep: '#4e0a09',
+                dark: '#2b0808',
               },
-              surface: '#f3f4f6',
+              cream: {
+                DEFAULT: '#fbf6ec',
+                warm: '#f3e9d7',
+                border: '#e1d2ba',
+              },
+              holly: {
+                DEFAULT: '#15843b',
+                dark: '#0f652c',
+                soft: '#e6f4ea',
+              },
+              berry: {
+                DEFAULT: '#e03138',
+                dark: '#b61d24',
+              },
+              gold: {
+                DEFAULT: '#d7a44b',
+                soft: '#f5e6c4',
+              },
+              ink: {
+                DEFAULT: '#241413',
+                muted: '#69524f',
+              },
             },
             fontFamily: {
               sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+              display: ['"Fraunces"', '"Noto Sans TC"', 'Georgia', 'serif'],
             },
           },
         },
@@ -52,19 +73,161 @@
 
     <style>
       :root {
-        --brand: #1b427d;
-        --brand-hover: #143361;
-        --surface: #f3f4f6;
+        --velvet: #6e1110;
+        --velvet-deep: #4c0908;
+        --cream: #fbf6ec;
+        --cream-warm: #f2e8d5;
+        --holly: #15843b;
+        --berry: #e03138;
+        --gold: #d7a44b;
+        --ink: #241413;
       }
 
       html,
       body {
-        background-color: var(--surface);
-        color: #111827;
+        background-color: var(--velvet);
+        color: var(--ink);
         font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         touch-action: manipulation;
+      }
+
+      /* 復古聖誕絲絨拍貼機外殼紋理（呼應 frame-1080x1620.png 深紅筆觸質感） */
+      .booth-backdrop {
+        background-color: #6c1110;
+        background-image:
+          radial-gradient(ellipse at 50% 0%, rgba(164, 34, 30, 0.42) 0%, rgba(76, 9, 8, 0.72) 100%),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+      }
+
+      /* 聖誕禮盒斜紋細邊條（拍貼機頂部燈箱裝飾線） */
+      .xmas-ribbon {
+        height: 6px;
+        background: repeating-linear-gradient(
+          -45deg,
+          #d92d35 0px,
+          #d92d35 12px,
+          #fbf6ec 12px,
+          #fbf6ec 20px,
+          #15843b 20px,
+          #15843b 32px,
+          #fbf6ec 32px,
+          #fbf6ec 40px
+        );
+      }
+
+      /* 實體暖白相紙卡片與拍貼機立體厚影 */
+      .booth-paper {
+        background-color: #fbf6ec;
+        border: 2px solid #2f1211;
+        box-shadow: 0 7px 0 rgba(36, 7, 7, 0.45);
+      }
+
+      /* 實體機台觀景窗外殼（仿韓式人生四格拍貼機螢幕） */
+      .booth-monitor {
+        background: linear-gradient(180deg, #211212 0%, #150b0b 100%);
+        border: 3px solid #3d1615;
+        box-shadow:
+          inset 0 0 0 1px rgba(251, 246, 236, 0.12),
+          0 10px 28px rgba(24, 3, 3, 0.5);
+      }
+
+      /* 呼應原框 Merry Christmas 的立體貼紙字體效果 */
+      .xmas-sticker {
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        -webkit-text-stroke: 4px #ffffff;
+        paint-order: stroke fill;
+        filter: drop-shadow(0 3px 0 #1f0a0a);
+      }
+
+      /* 實體按壓感快門按鈕 */
+      .shutter-btn {
+        background-color: #df2f36;
+        border: 2px solid #2b0c0c;
+        box-shadow: 0 4px 0 #6e1013;
+        transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+      }
+      .shutter-btn:hover:not(:disabled) {
+        background-color: #c9252c;
+      }
+      .shutter-btn:active:not(:disabled) {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #6e1013;
+      }
+
+      /* 聖誕綠次要實體按鈕 */
+      .holly-btn {
+        background-color: #15843b;
+        border: 2px solid #16331e;
+        box-shadow: 0 4px 0 #0b4a20;
+        transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+      }
+      .holly-btn:hover:not(:disabled) {
+        background-color: #116f31;
+      }
+      .holly-btn:active:not(:disabled) {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #0b4a20;
+      }
+
+      /* 拍貼票券虛線分隔 */
+      .ticket-dashed {
+        border-top: 1.5px dashed #d4c0a3;
+      }
+
+      /* 低調聖誕飄雪背景粒子 */
+      @keyframes snowDrift {
+        0% {
+          transform: translate3d(0, -10vh, 0);
+          opacity: 0;
+        }
+        12% {
+          opacity: 0.45;
+        }
+        88% {
+          opacity: 0.45;
+        }
+        100% {
+          transform: translate3d(24px, 105vh, 0);
+          opacity: 0;
+        }
+      }
+
+      .snow-dot {
+        position: fixed;
+        top: -12px;
+        border-radius: 9999px;
+        background-color: #fbf6ec;
+        pointer-events: none;
+        z-index: 0;
+        animation: snowDrift linear infinite;
+      }
+
+      /* 出紙口沖洗動畫 */
+      @keyframes photoDispense {
+        0% {
+          transform: translateY(-72%);
+          opacity: 0.3;
+        }
+        50% {
+          transform: translateY(0%);
+          opacity: 1;
+        }
+        85% {
+          transform: translateY(0%);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(14%);
+          opacity: 0.25;
+        }
+      }
+
+      .animate-dispense {
+        animation: photoDispense 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
       }
 
       .tabular-nums {
@@ -95,7 +258,7 @@
       @keyframes countPop {
         0% {
           opacity: 0;
-          transform: scale(1.22);
+          transform: scale(1.24);
         }
         20% {
           opacity: 1;
@@ -131,7 +294,9 @@
       @media (prefers-reduced-motion: reduce) {
         .animate-flash,
         .animate-count-pop,
-        .animate-develop-bar {
+        .animate-develop-bar,
+        .animate-dispense,
+        .snow-dot {
           animation: none !important;
         }
       }
@@ -147,7 +312,17 @@
     </style>
   </head>
 
-  <body class="min-h-screen bg-[#f3f4f6] text-slate-900 selection:bg-[#1b427d]/15 selection:text-[#1b427d]">
+  <body class="booth-backdrop min-h-screen text-[#241413] selection:bg-[#df2f36]/20 selection:text-[#6e1110]">
+    <!-- 背景微飄雪裝飾（純氛圍、不干擾點擊） -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+      <span class="snow-dot" style="left: 8%; width: 5px; height: 5px; animation-duration: 14s; animation-delay: -2s;"></span>
+      <span class="snow-dot" style="left: 22%; width: 7px; height: 7px; animation-duration: 18s; animation-delay: -9s;"></span>
+      <span class="snow-dot" style="left: 38%; width: 4px; height: 4px; animation-duration: 15s; animation-delay: -4s;"></span>
+      <span class="snow-dot" style="left: 58%; width: 6px; height: 6px; animation-duration: 19s; animation-delay: -11s;"></span>
+      <span class="snow-dot" style="left: 76%; width: 5px; height: 5px; animation-duration: 16s; animation-delay: -6s;"></span>
+      <span class="snow-dot" style="left: 91%; width: 6px; height: 6px; animation-duration: 21s; animation-delay: -14s;"></span>
+    </div>
+
     <!-- ====================================================================== -->
     <!-- 全域輕量提示訊息 Toast                                                   -->
     <!-- ====================================================================== -->
@@ -159,58 +334,61 @@
     >
       <div
         id="global-toast-text"
-        class="rounded-xl border border-slate-200 bg-slate-900 px-4 py-2.5 text-sm font-medium text-white shadow-lg"
+        class="rounded-xl border-2 border-[#d7a44b] bg-[#241110] px-4 py-2.5 text-sm font-semibold text-[#fbf6ec] shadow-xl"
       ></div>
     </div>
 
     <!-- ====================================================================== -->
     <!-- 模式 0：LINE / IG / FB 內建瀏覽器防呆引導頁                                -->
     <!-- ====================================================================== -->
-    <section id="view-inapp-guard" class="hidden min-h-screen flex-col items-center justify-center px-5 py-10">
-      <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-        <div class="mb-6 border-b border-slate-100 pb-5">
-          <p class="text-xs font-semibold tracking-wide text-[#1b427d]" data-bind="brand"></p>
-          <h1 class="mt-1.5 text-xl font-bold tracking-tight text-slate-900">請使用外部瀏覽器開啟拍貼機</h1>
-          <p class="mt-2 text-sm leading-relaxed text-slate-600">
-            偵測到您目前使用 <span id="inapp-browser-name" class="font-semibold text-slate-900">應用程式內建瀏覽器</span>，可能無法正常啟用相機或下載相片。
-          </p>
-        </div>
-
-        <div class="space-y-4 text-sm text-slate-700">
-          <div class="rounded-xl bg-[#f3f4f6] p-4">
-            <p class="font-semibold text-slate-900">iPhone / iPad 用戶</p>
-            <p class="mt-1 leading-relaxed text-slate-600">
-              點選畫面右下角或右上角「⋯」選單，選擇「以 Safari 開啟」或「在預設瀏覽器中開啟」。
+    <section id="view-inapp-guard" class="relative z-10 hidden min-h-screen flex-col items-center justify-center px-5 py-10">
+      <div class="booth-paper w-full max-w-md overflow-hidden rounded-3xl">
+        <div class="xmas-ribbon"></div>
+        <div class="p-7">
+          <div class="mb-5 border-b border-dashed border-[#d4c0a3] pb-5 text-center">
+            <p class="text-xs font-bold tracking-widest text-[#15843b]" data-bind="brand"></p>
+            <h1 class="mt-1.5 text-xl font-black tracking-tight text-[#241413]">請改用外部瀏覽器開啟拍貼機</h1>
+            <p class="mt-2 text-sm leading-relaxed text-[#69524f]">
+              偵測到您目前使用 <span id="inapp-browser-name" class="font-bold text-[#6e1110]">應用程式內建瀏覽器</span>，可能無法正常啟用相機或下載相片。
             </p>
           </div>
-          <div class="rounded-xl bg-[#f3f4f6] p-4">
-            <p class="font-semibold text-slate-900">Android 手機用戶</p>
-            <p class="mt-1 leading-relaxed text-slate-600">
-              點選畫面右上角「⋮」選單，選擇「在 Chrome 中開啟」或「以其他瀏覽器開啟」。
-            </p>
+
+          <div class="space-y-3 text-sm text-[#241413]">
+            <div class="rounded-2xl border border-[#e1d2ba] bg-[#f3e9d7]/70 p-4">
+              <p class="font-bold text-[#6e1110]">iPhone / iPad 用戶</p>
+              <p class="mt-1 leading-relaxed text-[#5c4542]">
+                點選畫面右下角或右上角「⋯」選單，選擇「以 Safari 開啟」或「在預設瀏覽器中開啟」。
+              </p>
+            </div>
+            <div class="rounded-2xl border border-[#e1d2ba] bg-[#f3e9d7]/70 p-4">
+              <p class="font-bold text-[#15843b]">Android 手機用戶</p>
+              <p class="mt-1 leading-relaxed text-[#5c4542]">
+                點選畫面右上角「⋮」選單，選擇「在 Chrome 中開啟」或「以其他瀏覽器開啟」。
+              </p>
+            </div>
           </div>
-        </div>
 
-        <div class="mt-6 space-y-3">
-          <button
-            id="btn-inapp-copy"
-            type="button"
-            class="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1b427d] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#143361] active:scale-[0.99]"
-          >
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span>一鍵複製網址</span>
-          </button>
+          <div class="mt-6 space-y-3">
+            <button
+              id="btn-inapp-copy"
+              type="button"
+              class="shutter-btn flex h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold text-white"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>一鍵複製網址</span>
+            </button>
 
-          <button
-            id="btn-inapp-bypass"
-            type="button"
-            class="flex h-11 w-full items-center justify-center rounded-xl text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
-          >
-            我已切換或仍想在此嘗試開啟
-          </button>
+            <button
+              id="btn-inapp-bypass"
+              type="button"
+              class="flex h-11 w-full items-center justify-center rounded-xl text-xs font-semibold text-[#69524f] transition-colors hover:bg-[#f3e9d7] hover:text-[#241413]"
+            >
+              我已切換或仍想在此嘗試開啟
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -218,38 +396,46 @@
     <!-- ====================================================================== -->
     <!-- 模式 3：專屬領照頁 (?view=編碼後的 Cloudinary 圖片網址)                    -->
     <!-- ====================================================================== -->
-    <section id="view-pickup" class="hidden min-h-screen flex-col">
-      <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+    <section id="view-pickup" class="relative z-10 hidden min-h-screen flex-col">
+      <div class="xmas-ribbon"></div>
+      <header class="sticky top-0 z-20 border-b border-[#fbf6ec]/15 bg-[#5a0d0c]/90 backdrop-blur-md">
         <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
-          <span class="truncate text-base font-bold tracking-tight text-[#1b427d]" data-bind="brand"></span>
-          <span class="shrink-0 text-xs font-medium text-slate-500">專屬領照頁</span>
+          <div class="flex min-w-0 items-center gap-2.5">
+            <svg class="h-5 w-5 shrink-0 text-[#d7a44b]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.4 6.2L21 9l-5 4.2L17.6 20 12 16.4 6.4 20 8 13.2 3 9l6.6-.8L12 2z" />
+            </svg>
+            <span class="truncate text-base font-bold tracking-tight text-[#fbf6ec]" data-bind="brand"></span>
+          </div>
+          <span class="shrink-0 font-display text-xs font-bold tracking-wide text-[#f5e6c4]">Photo Pickup</span>
         </div>
       </header>
 
       <main class="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-6 sm:px-6 sm:py-10">
         <!-- 驗證失敗或載入錯誤卡片 -->
-        <div id="pickup-error-card" class="mx-auto hidden w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 text-center shadow-sm">
-          <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+        <div id="pickup-error-card" class="booth-paper mx-auto hidden w-full max-w-md rounded-3xl p-7 text-center">
+          <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#f3e9d7] text-[#6e1110]">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="12" y1="8" x2="12" y2="12"></line>
               <line x1="12" y1="16" x2="12.01" y2="16"></line>
             </svg>
           </div>
-          <h1 class="text-lg font-bold text-slate-900">無法顯示相片</h1>
-          <p id="pickup-error-msg" class="mt-2 text-sm leading-relaxed text-slate-600">
+          <h1 class="text-lg font-black text-[#241413]">無法顯示相片</h1>
+          <p id="pickup-error-msg" class="mt-2 text-sm leading-relaxed text-[#69524f]">
             此領照連結格式無效或已過期，請重新掃描現場機台 QR Code。
           </p>
         </div>
 
         <!-- 正常領照內容 -->
-        <div id="pickup-content" class="hidden grid-cols-1 items-start gap-6 lg:grid lg:grid-cols-12 lg:gap-10">
-          <!-- 左側：9:16 成品圖展示 -->
+        <div id="pickup-content" class="hidden grid-cols-1 items-center gap-7 lg:grid lg:grid-cols-12 lg:gap-10">
+          <!-- 左側：9:16 成品相紙展示 -->
           <div class="flex flex-col items-center lg:col-span-6">
-            <div class="relative w-full max-w-[360px] overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-              <div id="pickup-loading" class="flex aspect-[9/16] w-full flex-col items-center justify-center rounded-xl bg-slate-100 text-slate-500">
-                <div class="h-7 w-7 animate-spin rounded-full border-2 border-slate-300 border-t-[#1b427d]"></div>
-                <p class="mt-3 text-xs font-medium">相片載入中...</p>
+            <div class="relative w-full max-w-[360px] rounded-2xl border-2 border-[#2f1211] bg-[#fbf6ec] p-3.5 shadow-[0_14px_34px_rgba(24,3,3,0.48)]">
+              <!-- 上方和紙膠帶裝飾 -->
+              <div aria-hidden="true" class="pointer-events-none absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-1 rounded-sm border border-[#d7a44b]/50 bg-[#f5e6c4]/90 shadow-sm"></div>
+              <div id="pickup-loading" class="flex aspect-[9/16] w-full flex-col items-center justify-center rounded-xl bg-[#f3e9d7] text-[#69524f]">
+                <div class="h-7 w-7 animate-spin rounded-full border-2 border-[#d4c0a3] border-t-[#6e1110]"></div>
+                <p class="mt-3 text-xs font-semibold">相片沖洗載入中...</p>
               </div>
               <img
                 id="pickup-image"
@@ -258,45 +444,51 @@
                 class="hidden aspect-[9/16] w-full rounded-xl object-contain"
               />
             </div>
-            <p class="mt-3 text-center text-xs font-medium text-slate-600">
+            <p class="mt-3.5 text-center text-xs font-semibold text-[#f5e6c4]">
               長按上方相片即可直接儲存至手機相簿
             </p>
           </div>
 
-          <!-- 右側：下載與抽獎說明 -->
+          <!-- 右側：聖誕取照票券卡 -->
           <div class="mt-6 flex flex-col gap-5 lg:col-span-6 lg:mt-0">
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
-              <p class="text-xs font-medium text-slate-500" data-bind="subtitle"></p>
-              <h1 class="mt-1.5 text-2xl font-bold tracking-tight text-slate-900" data-bind="title"></h1>
-
-              <div class="mt-6 space-y-3">
-                <button
-                  id="btn-pickup-download"
-                  type="button"
-                  class="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1b427d] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#143361] active:scale-[0.99]"
-                >
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                  </svg>
-                  <span id="btn-pickup-download-label">下載相片</span>
-                </button>
-                <p class="text-xs leading-relaxed text-slate-500" data-bind="iosSaveHint"></p>
+            <div class="booth-paper overflow-hidden rounded-3xl">
+              <div class="border-b border-[#e1d2ba] bg-[#f3e9d7]/80 px-6 py-4">
+                <p class="font-display text-sm font-extrabold tracking-wide text-[#15843b]">MERRY CHRISTMAS · PHOTO RECEIPT</p>
+                <p class="mt-0.5 text-xs font-medium text-[#69524f]" data-bind="subtitle"></p>
               </div>
 
-              <div class="mt-6 border-t border-slate-100 pt-6">
-                <h2 class="text-sm font-bold text-slate-900">年末感謝祭抽獎參加方式</h2>
-                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-bind="raffleNotice"></p>
-                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#f3f4f6] px-4 py-3">
-                  <span class="text-xs font-semibold text-[#1b427d]" data-bind="igTagHint"></span>
+              <div class="p-6 sm:p-7">
+                <h1 class="text-2xl font-black tracking-tight text-[#241413]" data-bind="title"></h1>
+
+                <div class="mt-5 space-y-3">
                   <button
-                    id="btn-pickup-copy-ig"
+                    id="btn-pickup-download"
                     type="button"
-                    class="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#1b427d] hover:text-[#1b427d]"
+                    class="shutter-btn flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-bold text-white"
                   >
-                    複製帳號
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span id="btn-pickup-download-label">下載高畫質相片</span>
                   </button>
+                  <p class="text-xs leading-relaxed text-[#69524f]" data-bind="iosSaveHint"></p>
+                </div>
+
+                <div class="ticket-dashed mt-6 pt-6">
+                  <h2 class="text-sm font-black text-[#6e1110]">年末聖誕感謝祭抽獎方式</h2>
+                  <p class="mt-2 text-sm leading-relaxed text-[#4f3a37]" data-bind="raffleNotice"></p>
+                  <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#e1d2ba] bg-[#f3e9d7] px-4 py-3">
+                    <span class="text-xs font-bold text-[#15843b]" data-bind="igTagHint"></span>
+                    <button
+                      id="btn-pickup-copy-ig"
+                      type="button"
+                      class="shrink-0 rounded-xl border border-[#2f1211]/20 bg-[#fbf6ec] px-3 py-1.5 text-xs font-bold text-[#241413] transition-colors hover:border-[#15843b] hover:text-[#15843b]"
+                    >
+                      複製帳號
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -308,14 +500,18 @@
     <!-- ====================================================================== -->
     <!-- 模式 1：現場機台模式 (?mode=kiosk)                                       -->
     <!-- ====================================================================== -->
-    <section id="view-kiosk" class="hidden h-[100dvh] w-full flex-col overflow-hidden bg-[#f3f4f6]">
-      <!-- 極簡頂部列 -->
-      <header class="z-20 shrink-0 border-b border-slate-200 bg-white">
+    <section id="view-kiosk" class="relative z-10 hidden h-[100dvh] w-full flex-col overflow-hidden">
+      <!-- 頂部聖誕緞帶與機台燈箱列 -->
+      <div class="xmas-ribbon shrink-0"></div>
+      <header class="z-20 shrink-0 border-b border-[#fbf6ec]/15 bg-[#530b0a]/90 backdrop-blur-md">
         <div class="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-6 px-5 lg:px-8">
           <div class="flex min-w-0 items-center gap-3">
-            <span class="whitespace-nowrap text-base font-bold tracking-tight text-[#1b427d]" data-bind="brand"></span>
-            <span class="hidden text-slate-300 sm:inline" aria-hidden="true">·</span>
-            <span class="hidden truncate text-sm font-medium text-slate-600 sm:inline" data-bind="title"></span>
+            <svg class="h-5 w-5 shrink-0 text-[#d7a44b]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.4 6.2L21 9l-5 4.2L17.6 20 12 16.4 6.4 20 8 13.2 3 9l6.6-.8L12 2z" />
+            </svg>
+            <span class="whitespace-nowrap text-base font-black tracking-tight text-[#fbf6ec]" data-bind="brand"></span>
+            <span class="hidden text-[#d7a44b]/60 sm:inline" aria-hidden="true">·</span>
+            <span class="hidden truncate text-sm font-semibold text-[#f5e6c4]/90 sm:inline" data-bind="title"></span>
           </div>
 
           <div class="flex shrink-0 items-center gap-2">
@@ -325,14 +521,14 @@
               type="button"
               title="切換提示音與快門音效"
               aria-label="切換音效"
-              class="flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+              class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#fbf6ec]/15 bg-[#fbf6ec]/10 text-[#fbf6ec] transition-colors hover:bg-[#fbf6ec]/20"
             >
-              <svg id="icon-kiosk-sound-on" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <svg id="icon-kiosk-sound-on" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                 <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
               </svg>
-              <svg id="icon-kiosk-sound-off" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <svg id="icon-kiosk-sound-off" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                 <line x1="23" y1="9" x2="17" y2="15"></line>
                 <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -345,9 +541,9 @@
               type="button"
               title="機台設定"
               aria-label="開啟機台設定"
-              class="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-800"
+              class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#fbf6ec]/15 bg-[#fbf6ec]/10 text-[#f5e6c4]/80 transition-colors hover:bg-[#fbf6ec]/20 hover:text-white"
             >
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="3"></circle>
                 <path
                   d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
@@ -360,49 +556,89 @@
 
       <!-- 主內容容器：一頁完整呈現無捲動 -->
       <main class="relative flex flex-1 overflow-y-auto lg:overflow-hidden">
-        <!-- (1-A) 待機頁：相機完全關閉防過熱 -->
-        <div id="kiosk-standby" class="mx-auto flex w-full max-w-4xl flex-1 items-center justify-center px-6 py-6 lg:px-10">
-          <div class="w-full rounded-3xl border border-slate-200 bg-white px-8 py-10 shadow-sm sm:px-12 sm:py-12">
-            <div class="mx-auto max-w-2xl text-center">
-              <p class="text-sm font-semibold text-[#1b427d]" data-bind="subtitle"></p>
-              <h1 class="mt-3 text-balance text-4xl font-bold leading-tight tracking-tight text-slate-900 xl:text-5xl">
-                年末感謝祭 × 聖誕節<br />專屬人生四格拍貼機
-              </h1>
-              <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-600" data-bind="raffleNotice"></p>
-            </div>
+        <!-- (1-A) 待機頁：復古聖誕實體拍貼機封面（相機完全關閉防過熱） -->
+        <div id="kiosk-standby" class="mx-auto flex w-full max-w-5xl flex-1 items-center justify-center px-6 py-5 lg:px-10">
+          <div class="booth-paper relative w-full overflow-hidden rounded-[2rem]">
+            <!-- 內框暖金細線 -->
+            <div class="grid grid-cols-1 items-center gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:gap-10">
+              <!-- 左側：聖誕貼紙招牌與啟動快門 -->
+              <div class="text-center lg:col-span-7 lg:text-left">
+                <p class="text-xs font-bold tracking-widest text-[#15843b]" data-bind="subtitle"></p>
 
-            <!-- 簡潔三步驟流程 -->
-            <div class="mx-auto mt-8 grid max-w-2xl grid-cols-3 gap-6 border-y border-slate-200 py-6 text-center">
-              <div>
-                <span class="tabular-nums text-xs font-bold text-[#1b427d]">01</span>
-                <p class="mt-1 text-sm font-semibold text-slate-900">挑選濾鏡對位</p>
-                <p class="mt-0.5 text-xs text-slate-500">即時對位互動合拍</p>
-              </div>
-              <div>
-                <span class="tabular-nums text-xs font-bold text-[#1b427d]">02</span>
-                <p class="mt-1 text-sm font-semibold text-slate-900">倒數連續快拍</p>
-                <p class="mt-0.5 text-xs text-slate-500">3 秒提示一次完成</p>
-              </div>
-              <div>
-                <span class="tabular-nums text-xs font-bold text-[#1b427d]">03</span>
-                <p class="mt-1 text-sm font-semibold text-slate-900">掃碼秒領美照</p>
-                <p class="mt-0.5 text-xs text-slate-500">發限動參加抽獎</p>
-              </div>
-            </div>
+                <!-- 呼應實際拍貼框的 Merry Christmas 立體貼紙字樣 -->
+                <div class="mt-2 select-none" aria-hidden="true">
+                  <span class="xmas-sticker text-4xl sm:text-5xl">
+                    <span class="text-[#e6343d]">M</span><span class="text-[#15843b]">e</span><span class="text-[#e6343d]">r</span><span class="text-[#15843b]">r</span><span class="text-[#e6343d]">y</span>
+                    <span class="ml-1.5 text-[#15843b]">C</span><span class="text-[#e6343d]">h</span><span class="text-[#15843b]">r</span><span class="text-[#e6343d]">i</span><span class="text-[#15843b]">s</span><span class="text-[#e6343d]">t</span><span class="text-[#15843b]">m</span><span class="text-[#e6343d]">a</span><span class="text-[#15843b]">s</span>
+                  </span>
+                </div>
 
-            <div class="mt-9 flex flex-col items-center justify-center gap-3">
-              <button
-                id="btn-kiosk-start"
-                type="button"
-                class="flex h-14 items-center justify-center gap-3 rounded-xl bg-[#1b427d] px-11 text-base font-semibold text-white shadow-sm transition-all hover:bg-[#143361] active:scale-[0.98]"
-              >
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                  <circle cx="12" cy="13" r="4"></circle>
-                </svg>
-                <span>開始拍照</span>
-              </button>
-              <span class="text-sm text-slate-500">點擊按鈕，或按空白鍵／Enter／簡報筆開始</span>
+                <h1 class="mt-2 text-balance text-3xl font-black leading-tight tracking-tight text-[#241413] xl:text-4xl">
+                  吳凡數學・年末人生四格拍貼機
+                </h1>
+                <p class="mt-3 max-w-xl text-sm leading-relaxed text-[#5c4542] sm:text-base" data-bind="raffleNotice"></p>
+
+                <!-- 三步驟拍貼流程條 -->
+                <div class="ticket-dashed mt-6 grid grid-cols-3 gap-4 border-b border-dashed border-[#d4c0a3] py-5 text-center lg:text-left">
+                  <div>
+                    <span class="font-display tabular-nums text-sm font-black text-[#df2f36]">01</span>
+                    <p class="mt-0.5 text-sm font-bold text-[#241413]">選濾鏡對位</p>
+                    <p class="mt-0.5 text-xs text-[#69524f]">即時美肌與合拍</p>
+                  </div>
+                  <div>
+                    <span class="font-display tabular-nums text-sm font-black text-[#15843b]">02</span>
+                    <p class="mt-0.5 text-sm font-bold text-[#241413]">倒數四連拍</p>
+                    <p class="mt-0.5 text-xs text-[#69524f]">3 秒提示一次完成</p>
+                  </div>
+                  <div>
+                    <span class="font-display tabular-nums text-sm font-black text-[#b88224]">03</span>
+                    <p class="mt-0.5 text-sm font-bold text-[#241413]">掃碼領美照</p>
+                    <p class="mt-0.5 text-xs text-[#69524f]">發限動抽聖誕禮</p>
+                  </div>
+                </div>
+
+                <div class="mt-7 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
+                  <button
+                    id="btn-kiosk-start"
+                    type="button"
+                    class="shutter-btn flex h-14 items-center justify-center gap-3 rounded-2xl px-10 text-base font-black text-white"
+                  >
+                    <span class="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white/90 bg-white/15">
+                      <span class="h-2.5 w-2.5 rounded-full bg-white"></span>
+                    </span>
+                    <span>開始拍照</span>
+                  </button>
+                  <span class="text-xs font-semibold text-[#69524f]">點擊按鈕，或按空白鍵／Enter／簡報筆開始</span>
+                </div>
+              </div>
+
+              <!-- 右側：實體拍貼機樣張展示（直接呈現您的聖誕拍貼框實物感） -->
+              <div class="hidden items-center justify-center lg:col-span-5 lg:flex">
+                <div class="relative">
+                  <!-- 和紙膠帶 -->
+                  <div aria-hidden="true" class="absolute -top-3.5 left-1/2 z-20 h-7 w-24 -translate-x-1/2 rotate-2 rounded-sm border border-[#d7a44b]/60 bg-[#f5e6c4]/95 shadow-sm"></div>
+                  <div class="relative w-[250px] -rotate-2 overflow-hidden rounded-xl border-2 border-[#2f1211] bg-[#f3e9d7] p-2 shadow-[0_14px_26px_rgba(36,7,7,0.3)]">
+                    <!-- 樣張底色模擬相紙格，上層直接覆蓋您設計的聖誕框 -->
+                    <div class="relative aspect-[2/3] w-full overflow-hidden rounded-lg bg-[#e9dcc9]">
+                      <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-4 px-5 pb-7 pt-14 opacity-55">
+                        <div class="rounded-sm bg-[#d6c2a8]"></div>
+                        <div class="rounded-sm bg-[#ccb59a]"></div>
+                        <div class="rounded-sm bg-[#ccb59a]"></div>
+                        <div class="rounded-sm bg-[#d6c2a8]"></div>
+                      </div>
+                      <img
+                        src="./frame-1080x1620.png"
+                        alt="本次活動聖誕限定拍貼框"
+                        class="relative z-10 h-full w-full object-contain"
+                      />
+                    </div>
+                  </div>
+                  <!-- 右下角復古票章標記 -->
+                  <div class="absolute -bottom-3 -right-4 z-20 rotate-6 rounded-xl border-2 border-[#2f1211] bg-[#15843b] px-3 py-1.5 text-center shadow-[0_3px_0_#2f1211]">
+                    <p class="font-display text-[11px] font-black tracking-wide text-[#fbf6ec]">4 CUTS · 2025</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -410,23 +646,23 @@
         <!-- (1-B) 機台預覽與連拍工作區 -->
         <div id="kiosk-capture" class="mx-auto hidden w-full max-w-[1440px] flex-1 p-4 lg:p-6">
           <div class="grid h-full grid-cols-1 gap-5 lg:grid-cols-12">
-            <!-- 左側大型拍攝舞台（佔 8 欄） -->
-            <div class="relative flex min-h-[380px] flex-col items-center justify-center overflow-hidden rounded-2xl bg-slate-900 p-4 lg:col-span-8 lg:h-full">
-              <!-- 上方拍攝進度資訊列 -->
-              <div class="pointer-events-none absolute left-4 right-4 top-4 z-20 flex items-center justify-between">
-                <div id="kiosk-stage-label" class="rounded-lg bg-black/55 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+            <!-- 左側大型實體拍貼機螢幕（佔 8 欄） -->
+            <div class="booth-monitor relative flex min-h-[380px] flex-col items-center justify-center overflow-hidden rounded-3xl p-4 lg:col-span-8 lg:h-full">
+              <!-- 上方機台取景器資訊列 -->
+              <div class="pointer-events-none absolute left-5 right-5 top-4 z-20 flex items-center justify-between">
+                <div id="kiosk-stage-label" class="rounded-lg border border-[#fbf6ec]/15 bg-[#1b0c0c]/80 px-3 py-1.5 text-xs font-bold text-[#fbf6ec] backdrop-blur-sm">
                   預覽對位中
                 </div>
-                <div id="kiosk-shot-counter" class="tabular-nums rounded-lg bg-black/55 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+                <div id="kiosk-shot-counter" class="tabular-nums rounded-lg border border-[#d7a44b]/40 bg-[#1b0c0c]/80 px-3 py-1.5 text-xs font-bold text-[#f5e6c4] backdrop-blur-sm">
                   第 1 / 4 格
                 </div>
               </div>
 
-              <!-- 動態對齊當前外框格子比例的視窗框 -->
-              <div class="flex h-full w-full items-center justify-center py-8">
+              <!-- 動態對齊當前外框格子比例的觀景窗 -->
+              <div class="flex h-full w-full items-center justify-center py-9">
                 <div
                   id="kiosk-viewport-box"
-                  class="relative overflow-hidden rounded-xl bg-black shadow-2xl ring-1 ring-white/15 transition-[aspect-ratio] duration-200"
+                  class="relative overflow-hidden rounded-xl bg-black shadow-2xl ring-2 ring-[#f5e6c4]/30 transition-[aspect-ratio] duration-200"
                   style="aspect-ratio: 460 / 560; max-height: 100%; max-width: 100%; height: 100%;"
                 >
                   <video
@@ -447,14 +683,22 @@
                     class="pointer-events-none absolute max-w-none select-none"
                   />
 
+                  <!-- 觀景窗四角輔助對焦線 -->
+                  <div aria-hidden="true" class="pointer-events-none absolute inset-3 z-10">
+                    <span class="absolute left-0 top-0 h-4 w-4 border-l-2 border-t-2 border-[#fbf6ec]/60"></span>
+                    <span class="absolute right-0 top-0 h-4 w-4 border-r-2 border-t-2 border-[#fbf6ec]/60"></span>
+                    <span class="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-[#fbf6ec]/60"></span>
+                    <span class="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-[#fbf6ec]/60"></span>
+                  </div>
+
                   <!-- 倒數大數字 -->
                   <div
                     id="kiosk-countdown-wrap"
-                    class="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center bg-black/25"
+                    class="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center bg-[#240909]/35"
                   >
                     <span
                       id="kiosk-countdown-num"
-                      class="tabular-nums text-[7rem] font-bold leading-none text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)] lg:text-[9rem]"
+                      class="font-display tabular-nums text-[7.5rem] font-black leading-none text-[#fbf6ec] drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)] lg:text-[9.5rem]"
                     >
                       3
                     </span>
@@ -465,29 +709,29 @@
                 </div>
               </div>
 
-              <!-- 底部已拍縮圖進度條（連拍期間顯示） -->
-              <div id="kiosk-progress-strip" class="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
+              <!-- 底部底片縮圖進度條（連拍期間即時顯示已拍畫面） -->
+              <div id="kiosk-progress-strip" class="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-xl border border-[#fbf6ec]/15 bg-[#1a0b0b]/85 px-3 py-1.5 backdrop-blur-sm">
                 <!-- 由 JS 動態生成對應格數的縮圖槽 -->
               </div>
 
               <!-- 相機錯誤覆蓋層 -->
-              <div id="kiosk-cam-error" class="absolute inset-0 z-30 hidden flex-col items-center justify-center bg-slate-900/95 p-6 text-center">
-                <p id="kiosk-cam-error-msg" class="max-w-md text-base font-semibold text-white">無法存取攝影機</p>
-                <p class="mt-2 max-w-md text-sm text-slate-300">
+              <div id="kiosk-cam-error" class="absolute inset-0 z-30 hidden flex-col items-center justify-center bg-[#1e0b0b]/95 p-6 text-center">
+                <p id="kiosk-cam-error-msg" class="max-w-md text-base font-bold text-[#fbf6ec]">無法存取攝影機</p>
+                <p class="mt-2 max-w-md text-sm text-[#e1d2ba]">
                   請確認瀏覽器已允許相機權限，並檢查外接鏡頭（如 Insta360 X4 Webcam 模式）是否已正確連接。
                 </p>
                 <div class="mt-6 flex flex-wrap justify-center gap-3">
                   <button
                     id="btn-kiosk-retry-cam"
                     type="button"
-                    class="h-11 rounded-xl bg-white px-5 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-100"
+                    class="shutter-btn h-11 rounded-xl px-5 text-sm font-bold text-white"
                   >
                     重新偵測鏡頭
                   </button>
                   <button
                     id="btn-kiosk-mock-cam"
                     type="button"
-                    class="h-11 rounded-xl border border-white/25 px-5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+                    class="h-11 rounded-xl border border-[#f5e6c4]/35 px-5 text-sm font-semibold text-[#fbf6ec] transition-colors hover:bg-white/10"
                   >
                     無鏡頭時啟用模擬預覽
                   </button>
@@ -495,46 +739,50 @@
               </div>
             </div>
 
-            <!-- 右側控制面板（佔 4 欄） -->
-            <aside class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-4 lg:h-full lg:overflow-y-auto">
+            <!-- 右側拍貼機暖白控制檯（佔 4 欄） -->
+            <aside class="booth-paper flex flex-col justify-between rounded-3xl p-5 lg:col-span-4 lg:h-full lg:overflow-y-auto">
               <div class="space-y-5">
-                <!-- 濾鏡選擇 -->
+                <div class="border-b border-dashed border-[#d4c0a3] pb-3.5">
+                  <p class="font-display text-xs font-extrabold tracking-widest text-[#15843b]">PHOTO BOOTH CONSOLE</p>
+                  <p class="mt-0.5 text-sm font-bold text-[#241413]">調整濾鏡並確認對位，準備四連拍</p>
+                </div>
+
+                <!-- 濾鏡選擇（復古底片色票按鈕） -->
                 <div>
-                  <h2 class="mb-2.5 text-sm font-bold text-slate-900">選擇人像濾鏡</h2>
-                  <div id="kiosk-filter-list" class="grid grid-cols-2 gap-2">
+                  <h2 class="mb-2.5 text-sm font-black text-[#241413]">人像底片濾鏡</h2>
+                  <div id="kiosk-filter-list" class="grid grid-cols-2 gap-2.5">
                     <!-- JS 動態產生濾鏡按鈕 -->
                   </div>
                 </div>
 
-                <!-- 格位對位檢視切換 -->
-                <div class="border-t border-slate-100 pt-4">
+                <!-- 格位對位檢視切換（膠捲格號條） -->
+                <div class="ticket-dashed pt-4">
                   <div class="mb-2 flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-700">檢視各格前景去背對位</span>
-                    <span class="text-xs text-slate-400">開拍後自動切換</span>
+                    <span class="text-xs font-bold text-[#241413]">預覽各格前景對位</span>
+                    <span class="text-xs text-[#69524f]">開拍自動切換</span>
                   </div>
-                  <div id="kiosk-slot-preview-tabs" class="flex items-center gap-1.5 rounded-xl bg-[#f3f4f6] p-1">
+                  <div id="kiosk-slot-preview-tabs" class="flex items-center gap-1.5 rounded-2xl border border-[#e1d2ba] bg-[#f3e9d7] p-1.5">
                     <!-- JS 動態產生 1~N 格切換鈕 -->
                   </div>
                 </div>
               </div>
 
-              <!-- 底部操作按鈕區 -->
-              <div class="mt-5 space-y-2.5 border-t border-slate-100 pt-4">
+              <!-- 底部實體快門操作區 -->
+              <div class="ticket-dashed mt-5 space-y-2.5 pt-4">
                 <button
                   id="btn-kiosk-shoot"
                   type="button"
-                  class="flex h-14 w-full items-center justify-center gap-2.5 rounded-xl bg-[#1b427d] px-5 text-base font-semibold text-white transition-all hover:bg-[#143361] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                  class="shutter-btn flex h-14 w-full items-center justify-center gap-2.5 rounded-2xl px-5 text-base font-black text-white disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
-                  </svg>
+                  <span class="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white/90 bg-white/15">
+                    <span class="h-2.5 w-2.5 rounded-full bg-white"></span>
+                  </span>
                   <span id="btn-kiosk-shoot-label">開始四連拍（空白鍵）</span>
                 </button>
                 <button
                   id="btn-kiosk-back-standby"
                   type="button"
-                  class="flex h-11 w-full items-center justify-center rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:opacity-40"
+                  class="flex h-11 w-full items-center justify-center rounded-xl border border-[#d4c0a3] bg-[#f3e9d7]/60 text-sm font-bold text-[#5c4542] transition-colors hover:bg-[#f3e9d7] hover:text-[#241413] disabled:opacity-40"
                 >
                   返回待機頁
                 </button>
@@ -543,20 +791,26 @@
           </div>
         </div>
 
-        <!-- (1-C) 機台相片沖洗中過場頁 -->
+        <!-- (1-C) 機台相片出紙沖洗中過場頁 -->
         <div id="kiosk-processing" class="mx-auto hidden w-full max-w-md flex-1 items-center justify-center p-6">
-          <div class="w-full rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-            <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef3fa] text-[#1b427d]">
-              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
+          <div class="booth-paper w-full rounded-3xl p-8 text-center">
+            <!-- 仿實體拍貼機出紙槽動畫 -->
+            <div class="mx-auto mb-5 w-36">
+              <div class="h-3.5 w-full rounded-full border-2 border-[#2f1211] bg-[#241110]"></div>
+              <div class="mx-auto -mt-1.5 h-24 w-24 overflow-hidden rounded-b-xl border-x-2 border-b-2 border-[#e1d2ba] bg-[#f3e9d7] pt-1">
+                <div class="animate-dispense mx-auto grid w-16 grid-cols-2 gap-1 rounded-sm border border-[#2f1211]/40 bg-[#6e1110] p-1.5 shadow-sm">
+                  <div class="h-7 rounded-[2px] bg-[#fbf6ec]"></div>
+                  <div class="h-7 rounded-[2px] bg-[#fbf6ec]"></div>
+                  <div class="h-7 rounded-[2px] bg-[#fbf6ec]"></div>
+                  <div class="h-7 rounded-[2px] bg-[#fbf6ec]"></div>
+                </div>
+              </div>
             </div>
-            <h2 class="text-xl font-bold tracking-tight text-slate-900">相片沖洗中</h2>
-            <p id="kiosk-processing-status" class="mt-2 text-sm text-slate-600">正在合成專屬四格相片與產生領照 QR Code...</p>
-            <div class="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-              <div class="animate-develop-bar h-full w-2/5 rounded-full bg-[#1b427d]"></div>
+            <p class="font-display text-xs font-black tracking-widest text-[#15843b]">DEVELOPING FILM</p>
+            <h2 class="mt-1 text-xl font-black tracking-tight text-[#241413]">相片沖洗出紙中</h2>
+            <p id="kiosk-processing-status" class="mt-2 text-sm text-[#69524f]">正在合成專屬四格相片與產生領照 QR Code...</p>
+            <div class="mt-5 h-2 w-full overflow-hidden rounded-full border border-[#d4c0a3] bg-[#f3e9d7]">
+              <div class="animate-develop-bar h-full w-2/5 rounded-full bg-[#df2f36]"></div>
             </div>
           </div>
         </div>
@@ -564,91 +818,99 @@
         <!-- (1-D) 機台成品領照頁（雙欄一頁呈現無捲動） -->
         <div id="kiosk-result" class="mx-auto hidden w-full max-w-[1280px] flex-1 items-center px-6 py-5 lg:px-10">
           <div class="grid h-full max-h-[calc(100dvh-6rem)] w-full grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
-            <!-- 左側：9:16 成品圖展示 -->
+            <!-- 左側：9:16 剛沖洗好的成品相紙展示 -->
             <div class="flex h-full items-center justify-center lg:col-span-6">
-              <div class="flex h-full max-h-[calc(100dvh-8rem)] items-center justify-center rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+              <div class="relative flex h-full max-h-[calc(100dvh-8.5rem)] items-center justify-center rounded-2xl border-2 border-[#2f1211] bg-[#fbf6ec] p-3.5 shadow-[0_14px_34px_rgba(24,3,3,0.48)]">
+                <div aria-hidden="true" class="pointer-events-none absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-1 rounded-sm border border-[#d7a44b]/60 bg-[#f5e6c4]/95 shadow-sm"></div>
                 <img
                   id="kiosk-result-img"
                   alt="拍攝完成 9:16 成品照"
-                  class="h-full max-h-[calc(100dvh-10rem)] w-auto rounded-xl object-contain"
+                  class="h-full max-h-[calc(100dvh-10.5rem)] w-auto rounded-xl object-contain"
                 />
               </div>
             </div>
 
-            <!-- 右側：QR Code 領照與抽獎提示 -->
+            <!-- 右側：聖誕取照票券與 QR Code -->
             <div class="flex flex-col justify-center lg:col-span-6">
-              <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:p-7">
-                <!-- 成功上傳並產生 QR Code 區塊 -->
-                <div id="kiosk-qr-success" class="hidden">
-                  <div class="flex flex-col items-center gap-6 sm:flex-row sm:items-center">
-                    <div class="shrink-0 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
-                      <div id="kiosk-qrcode" class="h-[196px] w-[196px]"></div>
-                    </div>
-                    <div class="min-w-0 flex-1 text-center sm:text-left">
-                      <p class="text-xs font-semibold text-[#1b427d]">拍攝完成</p>
-                      <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">手機掃碼立即領照</h2>
-                      <p class="mt-2 text-sm leading-relaxed text-slate-600">
-                        請打開手機相機掃描左側 QR Code，即可儲存 9:16 高畫質限定相片。
-                      </p>
+              <div class="booth-paper overflow-hidden rounded-3xl">
+                <div class="border-b border-[#e1d2ba] bg-[#f3e9d7]/80 px-6 py-3.5 flex items-center justify-between">
+                  <span class="font-display text-xs font-extrabold tracking-widest text-[#15843b]">PHOTO READY · 2025</span>
+                  <span class="text-xs font-bold text-[#6e1110]">聖誕限定四格</span>
+                </div>
+
+                <div class="p-6 lg:p-7">
+                  <!-- 成功上傳並產生 QR Code 區塊 -->
+                  <div id="kiosk-qr-success" class="hidden">
+                    <div class="flex flex-col items-center gap-6 sm:flex-row sm:items-center">
+                      <div class="shrink-0 rounded-2xl border-2 border-[#2f1211] bg-white p-3 shadow-[0_4px_0_rgba(36,7,7,0.18)]">
+                        <div id="kiosk-qrcode" class="h-[192px] w-[192px]"></div>
+                      </div>
+                      <div class="min-w-0 flex-1 text-center sm:text-left">
+                        <p class="text-xs font-black tracking-wide text-[#15843b]">相片已完成！</p>
+                        <h2 class="mt-1 text-2xl font-black tracking-tight text-[#241413]">手機掃碼立即領照</h2>
+                        <p class="mt-2 text-sm leading-relaxed text-[#5c4542]">
+                          請打開手機相機掃描左側 QR Code，即可儲存 9:16 高畫質限定相片。
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <!-- 上傳失敗或尚未設定 Cloudinary 容錯區塊 -->
-                <div id="kiosk-qr-fallback" class="hidden">
-                  <p class="text-xs font-semibold text-amber-700">雲端同步提示</p>
-                  <h2 class="mt-1 text-xl font-bold text-slate-900">暫時無法產生雲端 QR Code</h2>
-                  <p id="kiosk-upload-error-msg" class="mt-2 text-sm leading-relaxed text-slate-600">
-                    網路連線中斷或尚未設定 Cloudinary 參數，您可重試上傳或先從本機備份下載相片。
-                  </p>
-                  <div class="mt-4 flex flex-wrap gap-2.5">
+                  <!-- 上傳失敗或尚未設定 Cloudinary 容錯區塊 -->
+                  <div id="kiosk-qr-fallback" class="hidden">
+                    <p class="text-xs font-bold text-[#b85a14]">雲端同步提示</p>
+                    <h2 class="mt-1 text-xl font-black text-[#241413]">暫時無法產生雲端 QR Code</h2>
+                    <p id="kiosk-upload-error-msg" class="mt-2 text-sm leading-relaxed text-[#5c4542]">
+                      網路連線中斷或尚未設定 Cloudinary 參數，您可重試上傳或先從本機備份下載相片。
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2.5">
+                      <button
+                        id="btn-kiosk-retry-upload"
+                        type="button"
+                        class="shutter-btn h-11 rounded-xl px-4 text-sm font-bold text-white"
+                      >
+                        重試上傳
+                      </button>
+                      <button
+                        id="btn-kiosk-dl-story"
+                        type="button"
+                        class="h-11 rounded-xl border border-[#2f1211]/25 bg-[#f3e9d7] px-4 text-sm font-bold text-[#241413] transition-colors hover:border-[#6e1110] hover:text-[#6e1110]"
+                      >
+                        本機備份 9:16
+                      </button>
+                      <button
+                        id="btn-kiosk-dl-print"
+                        type="button"
+                        class="h-11 rounded-xl border border-[#2f1211]/25 bg-[#f3e9d7] px-4 text-sm font-bold text-[#241413] transition-colors hover:border-[#6e1110] hover:text-[#6e1110]"
+                      >
+                        本機備份 4×6
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- 抽獎說明 -->
+                  <div class="ticket-dashed mt-6 pt-5">
+                    <p class="text-xs font-black text-[#6e1110]">IG 公開分享抽獎說明</p>
+                    <p class="mt-1.5 text-sm leading-relaxed text-[#4f3a37]" data-bind="raffleNotice"></p>
+                    <p class="mt-2 text-xs font-bold text-[#15843b]" data-bind="igTagHint"></p>
+                  </div>
+
+                  <!-- 自動重置倒數與下一位按鈕 -->
+                  <div class="ticket-dashed mt-6 flex flex-col gap-3 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    <p class="tabular-nums text-sm font-medium text-[#69524f]">
+                      <span id="kiosk-reset-timer" class="font-black text-[#6e1110]">60</span> 秒後自動返回待機頁
+                    </p>
                     <button
-                      id="btn-kiosk-retry-upload"
+                      id="btn-kiosk-next"
                       type="button"
-                      class="h-11 rounded-xl bg-[#1b427d] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#143361]"
+                      class="holly-btn flex h-12 items-center justify-center gap-2 rounded-2xl px-6 text-sm font-black text-white"
                     >
-                      重試上傳
-                    </button>
-                    <button
-                      id="btn-kiosk-dl-story"
-                      type="button"
-                      class="h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:border-[#1b427d] hover:text-[#1b427d]"
-                    >
-                      本機備份 9:16
-                    </button>
-                    <button
-                      id="btn-kiosk-dl-print"
-                      type="button"
-                      class="h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:border-[#1b427d] hover:text-[#1b427d]"
-                    >
-                      本機備份 4×6
+                      <span>下一位拍攝</span>
+                      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
                     </button>
                   </div>
-                </div>
-
-                <!-- 抽獎說明 -->
-                <div class="mt-6 border-t border-slate-100 pt-5">
-                  <p class="text-xs font-bold text-slate-900">IG 公開分享抽獎說明</p>
-                  <p class="mt-1.5 text-sm leading-relaxed text-slate-600" data-bind="raffleNotice"></p>
-                  <p class="mt-2 text-xs font-semibold text-[#1b427d]" data-bind="igTagHint"></p>
-                </div>
-
-                <!-- 自動重置倒數與下一位按鈕 -->
-                <div class="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                  <p class="tabular-nums text-sm text-slate-500">
-                    <span id="kiosk-reset-timer" class="font-bold text-slate-900">60</span> 秒後自動返回待機頁
-                  </p>
-                  <button
-                    id="btn-kiosk-next"
-                    type="button"
-                    class="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#1b427d] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#143361] active:scale-[0.98]"
-                  >
-                    <span>下一位拍攝</span>
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                  </button>
                 </div>
               </div>
             </div>
@@ -660,9 +922,9 @@
       <button
         id="kiosk-print-status"
         type="button"
-        class="fixed bottom-3 right-4 z-30 hidden items-center gap-1.5 rounded-lg bg-white/90 px-2.5 py-1 text-[11px] font-medium text-slate-500 shadow-sm ring-1 ring-slate-200/80 backdrop-blur-sm transition-colors hover:text-slate-900"
+        class="fixed bottom-3 right-4 z-30 hidden items-center gap-1.5 rounded-lg border border-[#fbf6ec]/20 bg-[#240b0b]/85 px-2.5 py-1 text-[11px] font-semibold text-[#f5e6c4] shadow-sm backdrop-blur-sm transition-colors hover:text-white"
       >
-        <span id="kiosk-print-dot" class="h-2 w-2 rounded-full bg-slate-400"></span>
+        <span id="kiosk-print-dot" class="h-2 w-2 rounded-full bg-[#d7a44b]"></span>
         <span id="kiosk-print-text">列印檔備份中</span>
       </button>
     </section>
@@ -675,16 +937,16 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="kiosk-settings-title"
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 p-4 backdrop-blur-sm"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1e0707]/65 p-4 backdrop-blur-sm"
     >
-      <div class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-          <h2 id="kiosk-settings-title" class="text-base font-bold text-slate-900">現場機台設定</h2>
+      <div class="booth-paper w-full max-w-lg rounded-3xl p-6">
+        <div class="flex items-center justify-between border-b border-dashed border-[#d4c0a3] pb-4">
+          <h2 id="kiosk-settings-title" class="text-base font-black text-[#241413]">現場機台設定</h2>
           <button
             id="btn-settings-close"
             type="button"
             aria-label="關閉設定"
-            class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+            class="flex h-9 w-9 items-center justify-center rounded-xl text-[#69524f] transition-colors hover:bg-[#f3e9d7] hover:text-[#241413]"
           >
             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -696,74 +958,74 @@
         <form id="kiosk-settings-form" class="mt-5 space-y-4">
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label for="input-cloud-name" class="block text-xs font-semibold text-slate-700">Cloudinary Cloud Name</label>
+              <label for="input-cloud-name" class="block text-xs font-bold text-[#241413]">Cloudinary Cloud Name</label>
               <input
                 id="input-cloud-name"
                 type="text"
-                placeholder="例如：wufan-events"
+                placeholder="例如：fsorw5dt"
                 autocomplete="off"
-                class="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition-colors focus:border-[#1b427d]"
+                class="mt-1.5 h-11 w-full rounded-xl border border-[#d4c0a3] bg-white px-3.5 text-sm text-[#241413] outline-none transition-colors focus:border-[#6e1110]"
               />
             </div>
             <div>
-              <label for="input-upload-preset" class="block text-xs font-semibold text-slate-700">Unsigned Upload Preset</label>
+              <label for="input-upload-preset" class="block text-xs font-bold text-[#241413]">Unsigned Upload Preset</label>
               <input
                 id="input-upload-preset"
                 type="text"
-                placeholder="例如：xmas_photobooth"
+                placeholder="例如：wufan_931221"
                 autocomplete="off"
-                class="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition-colors focus:border-[#1b427d]"
+                class="mt-1.5 h-11 w-full rounded-xl border border-[#d4c0a3] bg-white px-3.5 text-sm text-[#241413] outline-none transition-colors focus:border-[#6e1110]"
               />
             </div>
           </div>
 
           <div>
             <div class="flex items-center justify-between">
-              <label for="select-kiosk-camera" class="block text-xs font-semibold text-slate-700">攝影機鏡頭裝置</label>
+              <label for="select-kiosk-camera" class="block text-xs font-bold text-[#241413]">攝影機鏡頭裝置</label>
               <button
                 id="btn-refresh-devices"
                 type="button"
-                class="text-xs font-medium text-[#1b427d] hover:underline"
+                class="text-xs font-bold text-[#15843b] hover:underline"
               >
                 重新偵測鏡頭
               </button>
             </div>
             <select
               id="select-kiosk-camera"
-              class="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition-colors focus:border-[#1b427d]"
+              class="mt-1.5 h-11 w-full rounded-xl border border-[#d4c0a3] bg-white px-3 text-sm text-[#241413] outline-none transition-colors focus:border-[#6e1110]"
             >
               <option value="">自動選擇預設鏡頭（優先 1080p）</option>
             </select>
           </div>
 
           <div class="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
-            <label class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 px-4 py-3">
-              <span class="text-sm font-medium text-slate-800">左右鏡像預覽與拍照</span>
-              <input id="checkbox-kiosk-mirror" type="checkbox" class="h-4 w-4 accent-[#1b427d]" />
+            <label class="flex cursor-pointer items-center justify-between rounded-xl border border-[#e1d2ba] bg-[#f3e9d7]/60 px-4 py-3">
+              <span class="text-sm font-semibold text-[#241413]">左右鏡像預覽與拍照</span>
+              <input id="checkbox-kiosk-mirror" type="checkbox" class="h-4 w-4 accent-[#15843b]" />
             </label>
-            <label class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 px-4 py-3">
-              <span class="text-sm font-medium text-slate-800">倒數與快門音效</span>
-              <input id="checkbox-kiosk-sound" type="checkbox" class="h-4 w-4 accent-[#1b427d]" />
+            <label class="flex cursor-pointer items-center justify-between rounded-xl border border-[#e1d2ba] bg-[#f3e9d7]/60 px-4 py-3">
+              <span class="text-sm font-semibold text-[#241413]">倒數與快門音效</span>
+              <input id="checkbox-kiosk-sound" type="checkbox" class="h-4 w-4 accent-[#15843b]" />
             </label>
           </div>
 
-          <p class="text-xs leading-relaxed text-slate-500">
+          <p class="text-xs leading-relaxed text-[#69524f]">
             設定值將安全儲存於本機瀏覽器（localStorage）。也可透過網址附加
-            <code class="rounded bg-slate-100 px-1 py-0.5 text-[11px] text-slate-700">&amp;cloud=...&amp;preset=...</code>
+            <code class="rounded bg-[#f3e9d7] px-1 py-0.5 text-[11px] text-[#6e1110]">&amp;cloud=...&amp;preset=...</code>
             自動寫入並立即隱藏參數。
           </p>
 
-          <div class="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <div class="flex items-center justify-end gap-2.5 border-t border-dashed border-[#d4c0a3] pt-4">
             <button
               id="btn-settings-cancel"
               type="button"
-              class="h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50"
+              class="h-11 rounded-xl border border-[#d4c0a3] bg-[#f3e9d7]/60 px-4 text-sm font-bold text-[#5c4542] transition-colors hover:bg-[#f3e9d7]"
             >
               取消
             </button>
             <button
               type="submit"
-              class="h-11 rounded-xl bg-[#1b427d] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#143361]"
+              class="holly-btn h-11 rounded-xl px-5 text-sm font-bold text-white"
             >
               儲存設定
             </button>
@@ -775,21 +1037,26 @@
     <!-- ====================================================================== -->
     <!-- 模式 2：學生手機模式（無 mode 與 view 參數）                              -->
     <!-- ====================================================================== -->
-    <section id="view-mobile" class="hidden min-h-screen flex-col bg-[#f3f4f6]">
-      <!-- 頂部極簡品牌列（高 52px，符合行動裝置頂欄比例） -->
-      <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+    <section id="view-mobile" class="relative z-10 hidden min-h-screen flex-col">
+      <!-- 頂部聖誕緞帶與拍貼機招牌列（高 52px，符合行動裝置頂欄比例） -->
+      <div class="xmas-ribbon shrink-0"></div>
+      <header class="sticky top-0 z-30 border-b border-[#fbf6ec]/15 bg-[#530b0a]/92 backdrop-blur-md">
         <div class="mx-auto flex h-[52px] max-w-5xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
-          <div class="min-w-0">
-            <p class="truncate text-sm font-bold tracking-tight text-[#1b427d] sm:text-base" data-bind="brand"></p>
+          <div class="flex min-w-0 items-center gap-2">
+            <svg class="h-4 w-4 shrink-0 text-[#d7a44b]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.4 6.2L21 9l-5 4.2L17.6 20 12 16.4 6.4 20 8 13.2 3 9l6.6-.8L12 2z" />
+            </svg>
+            <p class="truncate text-sm font-black tracking-tight text-[#fbf6ec] sm:text-base" data-bind="brand"></p>
+            <span class="hidden font-display text-xs font-bold text-[#f5e6c4]/85 sm:inline">· Merry Christmas Booth</span>
           </div>
           <div class="flex shrink-0 items-center gap-1.5">
             <button
               id="btn-mobile-flip"
               type="button"
               aria-label="切換前後鏡頭"
-              class="flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-[#1b427d] hover:text-[#1b427d]"
+              class="flex h-10 items-center gap-1.5 rounded-xl border border-[#fbf6ec]/20 bg-[#fbf6ec]/10 px-3 text-xs font-bold text-[#fbf6ec] transition-colors hover:bg-[#fbf6ec]/20"
             >
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M17 2l4 4-4 4"></path>
                 <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
                 <path d="M7 22l-4-4 4-4"></path>
@@ -801,13 +1068,13 @@
               id="btn-mobile-mute"
               type="button"
               aria-label="切換音效"
-              class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:border-[#1b427d] hover:text-[#1b427d]"
+              class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#fbf6ec]/20 bg-[#fbf6ec]/10 text-[#fbf6ec] transition-colors hover:bg-[#fbf6ec]/20"
             >
-              <svg id="icon-mobile-sound-on" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <svg id="icon-mobile-sound-on" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
               </svg>
-              <svg id="icon-mobile-sound-off" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <svg id="icon-mobile-sound-off" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                 <line x1="23" y1="9" x2="17" y2="15"></line>
                 <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -817,25 +1084,25 @@
         </div>
       </header>
 
-      <!-- (2-A) 手機拍攝與預覽畫面（桌面寬螢幕自動雙欄展開） -->
+      <!-- (2-A) 手機拍攝與預覽畫面（桌面寬螢幕自動雙欄展開成完整拍貼機工作台） -->
       <main id="mobile-capture-view" class="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-4 sm:px-6 sm:py-6">
         <div class="grid flex-1 grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
-          <!-- 相機預覽舞台 -->
+          <!-- 拍貼機實體觀景螢幕 -->
           <div class="lg:col-span-7">
-            <div class="relative flex min-h-[340px] flex-col items-center justify-center overflow-hidden rounded-2xl bg-slate-900 p-3.5 sm:min-h-[480px] sm:p-5">
-              <div class="pointer-events-none absolute left-3.5 right-3.5 top-3.5 z-20 flex items-center justify-between">
-                <span id="mobile-stage-label" class="rounded-lg bg-black/55 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+            <div class="booth-monitor relative flex min-h-[340px] flex-col items-center justify-center overflow-hidden rounded-3xl p-3.5 sm:min-h-[500px] sm:p-5">
+              <div class="pointer-events-none absolute left-4 right-4 top-3.5 z-20 flex items-center justify-between">
+                <span id="mobile-stage-label" class="rounded-lg border border-[#fbf6ec]/15 bg-[#1b0c0c]/80 px-2.5 py-1 text-xs font-bold text-[#fbf6ec] backdrop-blur-sm">
                   準備拍攝
                 </span>
-                <span id="mobile-shot-counter" class="tabular-nums rounded-lg bg-black/55 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                <span id="mobile-shot-counter" class="tabular-nums rounded-lg border border-[#d7a44b]/40 bg-[#1b0c0c]/80 px-2.5 py-1 text-xs font-bold text-[#f5e6c4] backdrop-blur-sm">
                   第 1 / 4 格
                 </span>
               </div>
 
-              <div class="flex h-[52vh] max-h-[520px] w-full items-center justify-center py-6 sm:h-[540px]">
+              <div class="flex h-[52vh] max-h-[520px] w-full items-center justify-center py-7 sm:h-[540px]">
                 <div
                   id="mobile-viewport-box"
-                  class="relative overflow-hidden rounded-xl bg-black shadow-2xl ring-1 ring-white/15 transition-[aspect-ratio] duration-200"
+                  class="relative overflow-hidden rounded-xl bg-black shadow-2xl ring-2 ring-[#f5e6c4]/30 transition-[aspect-ratio] duration-200"
                   style="aspect-ratio: 460 / 560; max-height: 100%; max-width: 100%; height: 100%;"
                 >
                   <video
@@ -855,14 +1122,22 @@
                     class="pointer-events-none absolute max-w-none select-none"
                   />
 
+                  <!-- 觀景窗四角輔助對焦線 -->
+                  <div aria-hidden="true" class="pointer-events-none absolute inset-2.5 z-10">
+                    <span class="absolute left-0 top-0 h-3.5 w-3.5 border-l-2 border-t-2 border-[#fbf6ec]/60"></span>
+                    <span class="absolute right-0 top-0 h-3.5 w-3.5 border-r-2 border-t-2 border-[#fbf6ec]/60"></span>
+                    <span class="absolute bottom-0 left-0 h-3.5 w-3.5 border-b-2 border-l-2 border-[#fbf6ec]/60"></span>
+                    <span class="absolute bottom-0 right-0 h-3.5 w-3.5 border-b-2 border-r-2 border-[#fbf6ec]/60"></span>
+                  </div>
+
                   <!-- 倒數大數字 -->
                   <div
                     id="mobile-countdown-wrap"
-                    class="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center bg-black/25"
+                    class="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center bg-[#240909]/35"
                   >
                     <span
                       id="mobile-countdown-num"
-                      class="tabular-nums text-[5.5rem] font-bold leading-none text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.55)] sm:text-[7rem]"
+                      class="font-display tabular-nums text-[5.5rem] font-black leading-none text-[#fbf6ec] drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)] sm:text-[7.5rem]"
                     >
                       3
                     </span>
@@ -873,27 +1148,33 @@
                 </div>
               </div>
 
-              <!-- 已拍張數進度點 -->
-              <div id="mobile-progress-strip" class="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5"></div>
+              <!-- 已拍張數底片進度條 -->
+              <div id="mobile-progress-strip" class="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-xl border border-[#fbf6ec]/15 bg-[#1a0b0b]/85 px-2.5 py-1 backdrop-blur-sm"></div>
 
-              <!-- 相機尚未啟動或錯誤引導 -->
-              <div id="mobile-cam-error" class="absolute inset-0 z-30 hidden flex-col items-center justify-center bg-slate-900/95 p-6 text-center">
-                <p id="mobile-cam-error-msg" class="text-base font-semibold text-white">無法開啟相機</p>
-                <p class="mt-2 max-w-xs text-xs leading-relaxed text-slate-300">
-                  請確認已允許本網頁存取相機權限，並使用 Safari（iOS）或 Chrome（Android）瀏覽。
+              <!-- 相機尚未啟動或錯誤引導（暖冬聖誕拍貼機鏡頭蓋風格） -->
+              <div id="mobile-cam-error" class="absolute inset-0 z-30 hidden flex-col items-center justify-center bg-[#210a0a]/95 p-6 text-center">
+                <div class="mb-3.5 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#d7a44b]/60 bg-[#6e1110]/70 text-[#f5e6c4]">
+                  <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                </div>
+                <p id="mobile-cam-error-msg" class="text-base font-black text-[#fbf6ec]">準備開啟相機</p>
+                <p id="mobile-cam-error-desc" class="mt-2 max-w-xs text-xs leading-relaxed text-[#e1d2ba]">
+                  點擊下方按鈕允許相機存取，即可即時預覽並開始四連拍。
                 </p>
                 <div class="mt-5 flex flex-wrap justify-center gap-2.5">
                   <button
                     id="btn-mobile-retry-cam"
                     type="button"
-                    class="h-11 rounded-xl bg-white px-5 text-sm font-semibold text-slate-900"
+                    class="shutter-btn h-11 rounded-xl px-5 text-sm font-bold text-white"
                   >
-                    重新開啟相機
+                    開啟相機
                   </button>
                   <button
                     id="btn-mobile-mock-cam"
                     type="button"
-                    class="h-11 rounded-xl border border-white/25 px-4 text-xs font-medium text-white"
+                    class="h-11 rounded-xl border border-[#f5e6c4]/35 px-4 text-xs font-semibold text-[#fbf6ec] transition-colors hover:bg-white/10"
                   >
                     使用模擬畫面測試
                   </button>
@@ -902,112 +1183,140 @@
             </div>
           </div>
 
-          <!-- 控制面板（濾鏡 / 對位檢視 / 快門） -->
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 lg:col-span-5">
-            <div class="mb-4 border-b border-slate-100 pb-3.5">
-              <p class="text-xs font-medium text-slate-500" data-bind="subtitle"></p>
-              <h1 class="mt-0.5 text-lg font-bold tracking-tight text-slate-900" data-bind="title"></h1>
-            </div>
-
-            <!-- 濾鏡選擇 -->
-            <div>
-              <h2 class="mb-2 text-xs font-bold text-slate-800">選擇人像濾鏡</h2>
-              <div id="mobile-filter-list" class="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-2 lg:overflow-visible"></div>
-            </div>
-
-            <!-- 格位對位檢視 -->
-            <div class="mt-4 border-t border-slate-100 pt-3.5">
-              <div class="mb-2 flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-700">預覽各格對位框</span>
-                <span class="text-[11px] text-slate-400">可預先確認去背互動位置</span>
+          <!-- 拍貼機暖白控制檯（濾鏡 / 對位檢視 / 實體快門） -->
+          <div class="booth-paper overflow-hidden rounded-3xl lg:col-span-5">
+            <!-- 招牌小標頭 -->
+            <div class="border-b border-[#e1d2ba] bg-[#f3e9d7]/80 px-5 py-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="xmas-sticker text-2xl leading-none" aria-hidden="true">
+                  <span class="text-[#e6343d]">M</span><span class="text-[#15843b]">e</span><span class="text-[#e6343d]">r</span><span class="text-[#15843b]">r</span><span class="text-[#e6343d]">y</span>
+                  <span class="ml-1 text-[#15843b]">X</span><span class="text-[#e6343d]">m</span><span class="text-[#15843b]">a</span><span class="text-[#e6343d]">s</span>
+                </span>
+                <span class="font-display text-xs font-black tracking-wider text-[#6e1110]">4 CUTS</span>
               </div>
-              <div id="mobile-slot-preview-tabs" class="flex items-center gap-1 rounded-xl bg-[#f3f4f6] p-1"></div>
+              <h1 class="mt-2 text-base font-black tracking-tight text-[#241413]" data-bind="title"></h1>
+              <p class="mt-0.5 text-xs font-medium text-[#69524f]" data-bind="subtitle"></p>
             </div>
 
-            <!-- 開始拍攝 CTA -->
-            <div class="mt-5 pt-2">
-              <button
-                id="btn-mobile-shoot"
-                type="button"
-                class="flex h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#1b427d] px-5 py-3.5 text-base font-semibold text-white shadow-sm transition-all hover:bg-[#143361] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
-                </svg>
-                <span id="btn-mobile-shoot-label">開始四連拍</span>
-              </button>
+            <div class="p-4 sm:p-5">
+              <!-- 濾鏡選擇 -->
+              <div>
+                <h2 class="mb-2.5 text-xs font-black text-[#241413]">選擇人像底片濾鏡</h2>
+                <div id="mobile-filter-list" class="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-2 lg:overflow-visible"></div>
+              </div>
+
+              <!-- 格位對位檢視 -->
+              <div class="ticket-dashed mt-4 pt-4">
+                <div class="mb-2 flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#241413]">預覽各格對位框</span>
+                  <span class="text-[11px] text-[#69524f]">預先確認合拍構圖</span>
+                </div>
+                <div id="mobile-slot-preview-tabs" class="flex items-center gap-1.5 rounded-2xl border border-[#e1d2ba] bg-[#f3e9d7] p-1"></div>
+              </div>
+
+              <!-- 實體快門 CTA -->
+              <div class="mt-5 pt-1">
+                <button
+                  id="btn-mobile-shoot"
+                  type="button"
+                  class="shutter-btn flex h-[54px] w-full items-center justify-center gap-2.5 rounded-2xl px-5 text-base font-black text-white disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <span class="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white/90 bg-white/15">
+                    <span class="h-2.5 w-2.5 rounded-full bg-white"></span>
+                  </span>
+                  <span id="btn-mobile-shoot-label">開始四連拍</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </main>
 
-      <!-- (2-B) 手機相片合成過場 -->
+      <!-- (2-B) 手機相片出紙沖洗過場 -->
       <main id="mobile-processing-view" class="mx-auto hidden w-full max-w-md flex-1 items-center justify-center p-5">
-        <div class="w-full rounded-2xl border border-slate-200 bg-white p-7 text-center shadow-sm">
-          <h2 class="text-lg font-bold text-slate-900">相片沖洗中</h2>
-          <p class="mt-1.5 text-sm text-slate-500">正在為您合成高畫質 9:16 專屬人生四格...</p>
-          <div class="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-            <div class="animate-develop-bar h-full w-2/5 rounded-full bg-[#1b427d]"></div>
+        <div class="booth-paper w-full rounded-3xl p-7 text-center">
+          <div class="mx-auto mb-4 w-32">
+            <div class="h-3 w-full rounded-full border-2 border-[#2f1211] bg-[#241110]"></div>
+            <div class="mx-auto -mt-1.5 h-20 w-20 overflow-hidden rounded-b-xl border-x-2 border-b-2 border-[#e1d2ba] bg-[#f3e9d7] pt-1">
+              <div class="animate-dispense mx-auto grid w-14 grid-cols-2 gap-1 rounded-sm border border-[#2f1211]/40 bg-[#6e1110] p-1 shadow-sm">
+                <div class="h-6 rounded-[2px] bg-[#fbf6ec]"></div>
+                <div class="h-6 rounded-[2px] bg-[#fbf6ec]"></div>
+                <div class="h-6 rounded-[2px] bg-[#fbf6ec]"></div>
+                <div class="h-6 rounded-[2px] bg-[#fbf6ec]"></div>
+              </div>
+            </div>
+          </div>
+          <p class="font-display text-xs font-black tracking-widest text-[#15843b]">DEVELOPING FILM</p>
+          <h2 class="mt-1 text-lg font-black text-[#241413]">相片沖洗出紙中</h2>
+          <p class="mt-1.5 text-sm text-[#69524f]">正在為您合成高畫質 9:16 專屬人生四格...</p>
+          <div class="mt-5 h-2 w-full overflow-hidden rounded-full border border-[#d4c0a3] bg-[#f3e9d7]">
+            <div class="animate-develop-bar h-full w-2/5 rounded-full bg-[#df2f36]"></div>
           </div>
         </div>
       </main>
 
       <!-- (2-C) 手機拍完成品頁（不需等待上傳即刻顯示） -->
-      <main id="mobile-result-view" class="mx-auto hidden w-full max-w-5xl flex-1 px-4 py-5 sm:px-6 sm:py-8">
-        <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10">
-          <!-- 成品預覽圖 -->
+      <main id="mobile-result-view" class="mx-auto hidden w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+        <div class="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
+          <!-- 成品相紙預覽 -->
           <div class="flex flex-col items-center lg:col-span-6">
-            <div class="w-full max-w-[350px] overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+            <div class="relative w-full max-w-[350px] rounded-2xl border-2 border-[#2f1211] bg-[#fbf6ec] p-3.5 shadow-[0_14px_34px_rgba(24,3,3,0.48)]">
+              <div aria-hidden="true" class="pointer-events-none absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-1 rounded-sm border border-[#d7a44b]/60 bg-[#f5e6c4]/95 shadow-sm"></div>
               <img
                 id="mobile-result-img"
                 alt="拍攝完成的 9:16 人生四格相片"
                 class="aspect-[9/16] w-full rounded-xl object-contain"
               />
             </div>
-            <p class="mt-3 text-center text-xs font-medium text-slate-600" data-bind="iosSaveHint"></p>
+            <p class="mt-3.5 text-center text-xs font-semibold text-[#f5e6c4]" data-bind="iosSaveHint"></p>
           </div>
 
-          <!-- 下載與抽獎指引卡片 -->
+          <!-- 下載與聖誕抽獎票券卡 -->
           <div class="lg:col-span-6">
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <p class="text-xs font-semibold text-[#1b427d]">拍攝完成</p>
-              <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">您的年末四格相片已完成</h2>
-
-              <div class="mt-5 flex flex-col gap-3 sm:flex-row">
-                <button
-                  id="btn-mobile-download"
-                  type="button"
-                  class="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#1b427d] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#143361] active:scale-[0.98]"
-                >
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                  </svg>
-                  <span>下載相片</span>
-                </button>
-                <button
-                  id="btn-mobile-retake"
-                  type="button"
-                  class="flex h-12 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700 transition-colors hover:border-[#1b427d] hover:text-[#1b427d]"
-                >
-                  重新拍攝
-                </button>
+            <div class="booth-paper overflow-hidden rounded-3xl">
+              <div class="border-b border-[#e1d2ba] bg-[#f3e9d7]/80 px-6 py-4 flex items-center justify-between">
+                <span class="font-display text-xs font-extrabold tracking-widest text-[#15843b]">PHOTO READY · 2025</span>
+                <span class="text-xs font-bold text-[#6e1110]">聖誕限定四格</span>
               </div>
 
-              <div class="mt-6 border-t border-slate-100 pt-5">
-                <h3 class="text-sm font-bold text-slate-900">發 IG 公開限動／貼文參加抽獎</h3>
-                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-bind="raffleNotice"></p>
-                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#f3f4f6] px-4 py-3">
-                  <span class="text-xs font-semibold text-[#1b427d]" data-bind="igTagHint"></span>
+              <div class="p-6">
+                <h2 class="text-2xl font-black tracking-tight text-[#241413]">您的年末四格相片已完成</h2>
+
+                <div class="mt-5 flex flex-col gap-3 sm:flex-row">
                   <button
-                    id="btn-mobile-copy-ig"
+                    id="btn-mobile-download"
                     type="button"
-                    class="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#1b427d] hover:text-[#1b427d]"
+                    class="shutter-btn flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl px-5 text-sm font-black text-white"
                   >
-                    複製帳號
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>下載相片</span>
                   </button>
+                  <button
+                    id="btn-mobile-retake"
+                    type="button"
+                    class="holly-btn flex h-12 items-center justify-center rounded-2xl px-5 text-sm font-black text-white"
+                  >
+                    再拍一次
+                  </button>
+                </div>
+
+                <div class="ticket-dashed mt-6 pt-5">
+                  <h3 class="text-sm font-black text-[#6e1110]">發 IG 公開限動／貼文參加抽獎</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-[#4f3a37]" data-bind="raffleNotice"></p>
+                  <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#e1d2ba] bg-[#f3e9d7] px-4 py-3">
+                    <span class="text-xs font-bold text-[#15843b]" data-bind="igTagHint"></span>
+                    <button
+                      id="btn-mobile-copy-ig"
+                      type="button"
+                      class="shrink-0 rounded-xl border border-[#2f1211]/20 bg-[#fbf6ec] px-3 py-1.5 text-xs font-bold text-[#241413] transition-colors hover:border-[#15843b] hover:text-[#15843b]"
+                    >
+                      複製帳號
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1075,15 +1384,15 @@
          */
         FRAMES: [
           {
-            id: 'classic-navy',
-            name: '冬日深藍',
+            id: 'xmas-velvet',
+            name: '聖誕絲絨紅',
             styleTag: '經典 2×2 四格',
             placeholderTheme: {
-              bg: '#1b427d',
-              fg: '#ffffff',
-              accent: '#d8c39e',
-              line: 'rgba(255,255,255,0.28)',
-              decoColor: 'rgba(216,195,158,0.85)',
+              bg: '#74110f',
+              fg: '#fbf6ec',
+              accent: '#f0c674',
+              line: 'rgba(251,246,236,0.34)',
+              decoColor: 'rgba(240,198,116,0.9)',
             },
             story: {
               width: 1080,
@@ -1112,18 +1421,20 @@
 
         /**
          * 濾鏡清單（FILTERS）
-         * 同時包含即時預覽用 CSS filter 與不支援 ctx.filter 之瀏覽器（如舊版 iOS Safari）的像素調整參數
+         * 同時包含即時預覽用 CSS filter、底片色票代表色與舊版 iOS Safari 像素調整參數
          */
         FILTERS: [
           {
             id: 'original',
             name: '原圖自然',
+            swatch: '#d6a57c',
             cssFilter: 'none',
             fallback: null,
           },
           {
             id: 'bright-beauty',
             name: '清透提亮美肌',
+            swatch: '#f7c8b6',
             cssFilter: 'brightness(1.09) contrast(0.95) saturate(1.06)',
             fallback: {
               brightness: 1.09,
@@ -1137,6 +1448,7 @@
           {
             id: 'japanese-film',
             name: '日系底片柔光',
+            swatch: '#e3c095',
             cssFilter: 'brightness(1.05) contrast(0.91) saturate(0.88) sepia(0.13)',
             fallback: {
               brightness: 1.05,
@@ -1150,6 +1462,7 @@
           {
             id: 'editorial-bw',
             name: '質感黑白',
+            swatch: '#4a4a4a',
             cssFilter: 'grayscale(1) contrast(1.12) brightness(1.03)',
             fallback: {
               brightness: 1.03,
@@ -1163,6 +1476,7 @@
           {
             id: 'winter-cool',
             name: '冬日冷調清新',
+            swatch: '#a5c4e8',
             cssFilter: 'brightness(1.04) contrast(1.04) saturate(0.92) hue-rotate(-6deg)',
             fallback: {
               brightness: 1.04,
@@ -1520,11 +1834,11 @@
       function generatePlaceholderOverlayDataUrl(frame, variant) {
         const spec = frame[variant];
         const theme = frame.placeholderTheme || {
-          bg: '#1b427d',
-          fg: '#ffffff',
-          accent: '#d8c39e',
-          line: 'rgba(255,255,255,0.28)',
-          decoColor: 'rgba(216,195,158,0.85)',
+          bg: '#74110f',
+          fg: '#fbf6ec',
+          accent: '#f5e6c4',
+          line: 'rgba(245,230,196,0.34)',
+          decoColor: 'rgba(245,230,196,0.88)',
         };
 
         const canvas = document.createElement('canvas');
@@ -1598,9 +1912,9 @@
 
           // 左上角低調格號
           const badgeSize = Math.max(36, Math.round(Math.min(slot.w, slot.h) * 0.1));
-          ctx.fillStyle = 'rgba(27, 66, 125, 0.78)';
+          ctx.fillStyle = 'rgba(116, 17, 15, 0.84)';
           ctx.fillRect(slot.x + 14, slot.y + 14, badgeSize + 14, badgeSize);
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = '#fbf6ec';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.font = `700 ${Math.round(badgeSize * 0.52)}px "Plus Jakarta Sans", sans-serif`;
@@ -1617,7 +1931,7 @@
           ctx.clip();
 
           // 半透明優雅弧形飾片壓在格子邊緣（不遮擋畫面主體）
-          ctx.fillStyle = theme.bg === '#1b427d' ? 'rgba(27, 66, 125, 0.42)' : 'rgba(255, 255, 255, 0.55)';
+          ctx.fillStyle = theme.bg === '#74110f' ? 'rgba(116, 17, 15, 0.48)' : 'rgba(255, 255, 255, 0.55)';
           ctx.beginPath();
           ctx.arc(slot.x + slot.w, slot.y + slot.h, decoRadius * 1.65, Math.PI, Math.PI * 1.5);
           ctx.lineTo(slot.x + slot.w, slot.y + slot.h);
@@ -1937,16 +2251,27 @@
           }
           return true;
         } catch (err) {
-          console.error('[Camera] 開啟失敗：', err);
           let friendlyMsg = '無法啟動攝影機，請檢查裝置連線與權限設定';
-          if (err && err.name === 'NotAllowedError') {
-            friendlyMsg = '相機權限已被拒絕，請至瀏覽器網址列允許相機存取後重試';
-          } else if (err && err.name === 'NotFoundError') {
-            friendlyMsg = '找不到可用的攝影機鏡頭，請確認鏡頭是否已接妥';
-          } else if (err && err.name === 'NotReadableError') {
-            friendlyMsg = '攝影機正被其他應用程式佔用，請關閉其他相機軟體後重試';
+          let friendlyDesc = '請確認已允許本網頁存取相機權限，並使用 Safari（iOS）或 Chrome（Android）瀏覽。';
+          if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
+            friendlyMsg = '尚未取得相機權限';
+            friendlyDesc = '請至瀏覽器網址列或系統設定允許本頁存取相機後，再點擊「開啟相機」；或先使用模擬畫面測試流程。';
+          } else if (err && (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError')) {
+            friendlyMsg = '找不到可用的攝影機鏡頭';
+            friendlyDesc = '請確認鏡頭已接妥，或先點擊下方「使用模擬畫面測試」體驗拍攝流程。';
+          } else if (err && (err.name === 'NotReadableError' || err.name === 'TrackStartError')) {
+            friendlyMsg = '攝影機正被其他應用程式佔用';
+            friendlyDesc = '請先關閉其他正在使用鏡頭的程式，再點擊下方重新嘗試。';
           }
           if (errorMsgEl) errorMsgEl.textContent = friendlyMsg;
+          const mobileDescEl = $('mobile-cam-error-desc');
+          if (appState.mode !== 'kiosk' && mobileDescEl) {
+            mobileDescEl.textContent = friendlyDesc;
+          }
+          const mobileRetryBtn = $('btn-mobile-retry-cam');
+          if (appState.mode !== 'kiosk' && mobileRetryBtn) {
+            mobileRetryBtn.textContent = '重新開啟相機';
+          }
           if (errorOverlay) {
             errorOverlay.classList.remove('hidden');
             errorOverlay.classList.add('flex');
@@ -1989,13 +2314,13 @@
           ctx.fillRect(0, 0, w, h);
 
           // 動態幾何光影圓與棚拍參考十字線
-          ctx.fillStyle = 'rgba(27, 66, 125, 0.09)';
+          ctx.fillStyle = 'rgba(116, 17, 15, 0.11)';
           ctx.beginPath();
           ctx.arc(w * 0.5 + Math.sin(t * 1.1) * 90, h * 0.45 + Math.cos(t * 0.8) * 30, 175, 0, Math.PI * 2);
           ctx.fill();
 
           // 簡易人物輪廓參考
-          ctx.fillStyle = '#334155';
+          ctx.fillStyle = '#4a2b2a';
           ctx.beginPath();
           ctx.arc(w * 0.5, h * 0.36 + Math.sin(t * 2) * 5, 76, 0, Math.PI * 2);
           ctx.fill();
@@ -2004,7 +2329,7 @@
           ctx.fill();
 
           // 右上角顯示測試時間碼（驗證鏡像方向）
-          ctx.fillStyle = '#1b427d';
+          ctx.fillStyle = '#74110f';
           ctx.font = '600 26px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText('模擬預覽鏡頭（測試模式）', w * 0.5, h * 0.88);
@@ -2224,15 +2549,15 @@
 
         dot.className = 'h-2 w-2 rounded-full';
         if (status === 'uploading') {
-          dot.classList.add('bg-[#1b427d]');
+          dot.classList.add('bg-[#d7a44b]');
           text.textContent = customText || '列印檔備份中';
           btn.title = '正在背景上傳 4×6 列印版';
         } else if (status === 'done') {
-          dot.classList.add('bg-emerald-600');
+          dot.classList.add('bg-[#22a851]');
           text.textContent = customText || '列印檔已備份';
           btn.title = '4×6 列印版已安全備份至雲端';
         } else if (status === 'error') {
-          dot.classList.add('bg-red-600');
+          dot.classList.add('bg-[#ef4444]');
           text.textContent = customText || '列印備份失敗・點此重試';
           btn.title = '點此重新上傳失敗的 4×6 列印版';
         }
@@ -2295,14 +2620,14 @@
             text: pickupUrl,
             width: 220,
             height: 220,
-            colorDark: '#1b427d',
+            colorDark: '#5b0e0d',
             colorLight: '#ffffff',
             correctLevel: window.QRCode.CorrectLevel.M,
           });
         } else {
           // 若 qrcode.js CDN 載入受阻時的退回顯示
           const fallbackDiv = document.createElement('div');
-          fallbackDiv.className = 'flex h-full w-full items-center justify-center p-3 text-center text-xs text-slate-600';
+          fallbackDiv.className = 'flex h-full w-full items-center justify-center p-3 text-center text-xs text-[#69524f]';
           fallbackDiv.textContent = 'QRCode 元件尚未載入，請確認網路連線。';
           qrContainer.appendChild(fallbackDiv);
         }
@@ -2320,8 +2645,8 @@
           item.className =
             'h-8 w-8 overflow-hidden rounded-md border transition-all ' +
             (capturedThumbUrls[i]
-              ? 'border-white bg-black shadow-sm'
-              : 'border-white/30 bg-black/45 flex items-center justify-center text-[11px] font-semibold text-white/75 tabular-nums');
+              ? 'border-[#f5e6c4] bg-black shadow-sm'
+              : 'border-[#f5e6c4]/30 bg-black/50 flex items-center justify-center text-[11px] font-bold text-[#f5e6c4]/80 tabular-nums');
           if (capturedThumbUrls[i]) {
             const img = document.createElement('img');
             img.src = capturedThumbUrls[i];
@@ -2329,7 +2654,7 @@
             img.className = 'h-full w-full object-cover';
             item.appendChild(img);
           } else {
-            item.textContent = String(i + 1);
+            item.textContent = `0${i + 1}`;
           }
           strip.appendChild(item);
         }
@@ -2748,11 +3073,12 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className =
-            'h-8 flex-1 rounded-lg text-xs font-semibold tabular-nums transition-colors ' +
+            'h-8 flex-1 rounded-xl text-xs font-bold tabular-nums transition-all ' +
             (active
-              ? 'bg-white text-[#1b427d] shadow-sm'
-              : 'text-slate-600 hover:text-slate-900');
-          btn.textContent = `第 ${i + 1} 格`;
+              ? 'border border-[#2f1211]/20 bg-[#fbf6ec] text-[#6e1110] shadow-sm'
+              : 'text-[#69524f] hover:text-[#241413]');
+          btn.textContent = `0${i + 1}`;
+          btn.setAttribute('aria-label', `檢視第 ${i + 1} 格對位`);
           btn.addEventListener('click', () => {
             if (appState.isShooting) return;
             appState.previewSlotIndex = i;
@@ -2761,6 +3087,15 @@
           });
           container.appendChild(btn);
         }
+      }
+
+      function getFilterButtonClass(isSelected) {
+        return (
+          'flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border-2 px-3 py-2.5 text-xs font-bold transition-all ' +
+          (isSelected
+            ? 'border-[#16331e] bg-[#15843b] text-[#fbf6ec] shadow-[0_3px_0_#0b4a20]'
+            : 'border-[#e1d2ba] bg-white text-[#241413] hover:border-[#6e1110]/45 hover:bg-[#f3e9d7]/50')
+        );
       }
 
       function renderFilterSelectors(targetMode) {
@@ -2773,12 +3108,18 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.dataset.filterId = filter.id;
-          btn.className =
-            'shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-all ' +
-            (isSelected
-              ? 'border-[#1b427d] bg-[#1b427d] text-white'
-              : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50');
-          btn.textContent = filter.name;
+          btn.className = getFilterButtonClass(isSelected);
+
+          const swatch = document.createElement('span');
+          swatch.className = 'h-3.5 w-3.5 shrink-0 rounded-full border border-black/20';
+          swatch.style.backgroundColor = filter.swatch || '#d6a57c';
+          swatch.setAttribute('aria-hidden', 'true');
+
+          const label = document.createElement('span');
+          label.textContent = filter.name;
+
+          btn.appendChild(swatch);
+          btn.appendChild(label);
 
           btn.addEventListener('click', () => {
             if (appState.isShooting) return;
@@ -2796,11 +3137,7 @@
         if (!container) return;
         container.querySelectorAll('button[data-filter-id]').forEach((btn) => {
           const selected = btn.dataset.filterId === appState.selectedFilterId;
-          btn.className =
-            'shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-all ' +
-            (selected
-              ? 'border-[#1b427d] bg-[#1b427d] text-white'
-              : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50');
+          btn.className = getFilterButtonClass(selected);
         });
       }
 
@@ -3155,7 +3492,43 @@
         const frame = getCurrentFrame();
         renderProgressDots('mobile-progress-strip', frame.story.slots.length, []);
         await updateLiveViewportAlignment(0);
-        await startCamera();
+
+        // 先查詢相機權限狀態：已授權則直接啟動；尚未授權或被封鎖則顯示友善啟動引導，避免頁面載入即噴出 Permission denied
+        let permissionState = 'prompt';
+        try {
+          if (navigator.permissions && navigator.permissions.query) {
+            const status = await navigator.permissions.query({ name: 'camera' });
+            permissionState = status.state;
+          }
+        } catch (_) {
+          permissionState = 'prompt';
+        }
+
+        if (permissionState === 'granted') {
+          await startCamera();
+        } else {
+          const overlay = $('mobile-cam-error');
+          const msgEl = $('mobile-cam-error-msg');
+          const descEl = $('mobile-cam-error-desc');
+          const retryBtn = $('btn-mobile-retry-cam');
+          if (permissionState === 'denied') {
+            if (msgEl) msgEl.textContent = '尚未取得相機權限';
+            if (descEl) {
+              descEl.textContent = '請至瀏覽器網址列允許本頁存取相機後點擊重試，或先使用模擬畫面測試流程。';
+            }
+            if (retryBtn) retryBtn.textContent = '重新開啟相機';
+          } else {
+            if (msgEl) msgEl.textContent = '點擊開啟相機開始拍貼';
+            if (descEl) {
+              descEl.textContent = '請允許瀏覽器存取相機，即可即時預覽濾鏡並進行四連拍。';
+            }
+            if (retryBtn) retryBtn.textContent = '開啟相機';
+          }
+          if (overlay) {
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+          }
+        }
       }
 
       function initMobileMode() {
