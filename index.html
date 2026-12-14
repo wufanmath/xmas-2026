@@ -446,42 +446,33 @@
               </div>
               <img
                 id="pickup-image"
-                alt="吳凡數學 拍貼機成品照"
+                alt="2026吳凡數學聖誕拍貼機成品照"
                 referrerpolicy="no-referrer"
                 class="hidden h-full max-h-full w-auto max-w-full rounded-xl object-contain"
               />
             </div>
-            <p class="mt-2 shrink-0 text-center text-[11px] font-semibold text-[#f5e6c4] sm:mt-3 sm:text-xs">
-              長按上方相片即可直接儲存至手機相簿
-            </p>
           </div>
 
           <!-- 右／下：聖誕取照票券卡 -->
           <div class="flex w-full shrink-0 flex-col justify-center md:col-span-6">
             <div class="booth-paper overflow-hidden rounded-2xl sm:rounded-3xl">
-              <div class="border-b border-[#e1d2ba] bg-[#f3e9d7]/80 px-4 py-2.5 sm:px-6 sm:py-4">
-                <p class="font-display text-xs font-extrabold tracking-wide text-[#15843b] sm:text-sm">MERRY CHRISTMAS · PHOTO RECEIPT</p>
-                <p class="mt-0.5 text-[11px] font-medium text-[#69524f] sm:text-xs" data-bind="subtitle"></p>
+              <div class="border-b border-[#e1d2ba] bg-[#f3e9d7]/80 px-4 py-3.5 text-center sm:px-6 sm:py-5 md:text-left">
+                <h1 class="text-xl font-black tracking-tight text-[#241413] sm:text-2xl">2026吳凡數學聖誕拍貼機</h1>
               </div>
 
               <div class="p-4 sm:p-6">
-                <h1 class="text-lg font-black tracking-tight text-[#241413] sm:text-2xl" data-bind="title"></h1>
-
-                <div class="mt-3 space-y-2.5 sm:mt-5 sm:space-y-3">
-                  <button
-                    id="btn-pickup-download"
-                    type="button"
-                    class="shutter-btn flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold text-white sm:h-[52px] sm:rounded-2xl sm:px-5"
-                  >
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                      <polyline points="7 10 12 15 17 10"></polyline>
-                      <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    <span id="btn-pickup-download-label">下載高畫質相片</span>
-                  </button>
-                  <p class="text-[11px] leading-relaxed text-[#69524f] sm:text-xs" data-bind="iosSaveHint"></p>
-                </div>
+                <button
+                  id="btn-pickup-download"
+                  type="button"
+                  class="shutter-btn flex h-12 w-full items-center justify-center gap-2 rounded-xl px-4 text-base font-bold text-white sm:h-[54px] sm:rounded-2xl sm:px-5"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span id="btn-pickup-download-label">下載相片</span>
+                </button>
               </div>
             </div>
           </div>
@@ -3997,20 +3988,98 @@
           imgEl.src = validUrl;
         }
 
+        const filename = `wufan_xmas_2026_${Date.now()}.jpg`;
+        let cachedBlob = null;
+        let cachedFile = null;
+
+        const buildImageFile = (blob) => {
+          const mimeType = blob.type && blob.type.startsWith('image/') ? blob.type : 'image/jpeg';
+          return new File([blob], filename, { type: mimeType });
+        };
+
+        // 預先背景載入相片 Blob／File，確保 iOS Safari 點擊「下載相片」時能立即同步呼叫系統分享選單（不因等待 fetch 而失去手勢授權）
+        const prefetchPromise = fetch(validUrl, { mode: 'cors' })
+          .then((res) => {
+            if (!res.ok) throw new Error('fetch failed');
+            return res.blob();
+          })
+          .then((blob) => {
+            cachedBlob = blob;
+            cachedFile = buildImageFile(blob);
+            return { blob, file: cachedFile };
+          })
+          .catch(() => null);
+
         const dlBtn = $('btn-pickup-download');
         const dlLabel = $('btn-pickup-download-label');
         if (dlBtn) {
           dlBtn.addEventListener('click', async () => {
-            if (dlLabel) dlLabel.textContent = '準備下載中...';
+            if (dlBtn.disabled) return;
             dlBtn.disabled = true;
+
             try {
-              const res = await fetch(validUrl, { mode: 'cors' });
-              if (!res.ok) throw new Error('fetch failed');
-              const blob = await res.blob();
-              triggerBlobDownload(blob, `wufan_xmas_${Date.now()}.jpg`);
+              // 1. 若相片 File 已預載完成且支援系統檔案分享（iOS Safari / Android），立即同步觸發原生分享選單以便「儲存影像」
+              if (cachedFile && typeof navigator.share === 'function') {
+                const canShareFile =
+                  typeof navigator.canShare !== 'function' || navigator.canShare({ files: [cachedFile] });
+                if (canShareFile) {
+                  await navigator.share({ files: [cachedFile] });
+                  return;
+                }
+              }
+
+              // 2. 若尚未預載完成，立即取得相片資料
+              if (dlLabel) dlLabel.textContent = '準備相片中...';
+              let blob = cachedBlob;
+              let file = cachedFile;
+              if (!blob) {
+                const prefetched = await prefetchPromise;
+                if (prefetched) {
+                  blob = prefetched.blob;
+                  file = prefetched.file;
+                } else {
+                  const res = await fetch(validUrl, { mode: 'cors' });
+                  if (!res.ok) throw new Error('fetch failed');
+                  blob = await res.blob();
+                  file = buildImageFile(blob);
+                  cachedBlob = blob;
+                  cachedFile = file;
+                }
+              }
+
+              // 3. 嘗試透過系統分享傳送圖片檔案（iOS 可於分享選單直接點選「儲存影像」）
+              if (file && typeof navigator.share === 'function') {
+                const canShareFile =
+                  typeof navigator.canShare !== 'function' || navigator.canShare({ files: [file] });
+                if (canShareFile) {
+                  await navigator.share({ files: [file] });
+                  return;
+                }
+              }
+
+              // 4. 不支援檔案分享的裝置（例如桌機瀏覽器），退回直接下載檔案
+              triggerBlobDownload(blob, filename);
               showToast('已開始下載相片');
-            } catch (_) {
-              // 若瀏覽器阻擋跨網域下載，平滑退回新分頁連結並給予長按提示
+            } catch (err) {
+              // 使用者主動關閉系統分享視窗不視為錯誤
+              if (err && err.name === 'AbortError') {
+                return;
+              }
+              // 若分享被阻擋但已取得 Blob，退回直接下載
+              if (cachedBlob) {
+                triggerBlobDownload(cachedBlob, filename);
+                showToast('已開始下載相片');
+                return;
+              }
+              // 若跨網域取得失敗，嘗試分享網址或開啟原圖
+              if (typeof navigator.share === 'function') {
+                try {
+                  await navigator.share({ title: '2026吳凡數學聖誕拍貼機', url: validUrl });
+                  return;
+                } catch (shareErr) {
+                  if (shareErr && shareErr.name === 'AbortError') return;
+                }
+              }
               const fallbackLink = document.createElement('a');
               fallbackLink.href = validUrl;
               fallbackLink.target = '_blank';
@@ -4018,7 +4087,6 @@
               document.body.appendChild(fallbackLink);
               fallbackLink.click();
               document.body.removeChild(fallbackLink);
-              showToast('若未自動下載，請長按相片選擇「儲存到照片」', 3500);
             } finally {
               if (dlLabel) dlLabel.textContent = '下載相片';
               dlBtn.disabled = false;
