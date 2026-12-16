@@ -915,36 +915,36 @@
         <!-- (1-D) 機台成品領照頁（直式上下滿版、橫式雙欄滿版，全裝置零捲動） -->
         <div id="kiosk-result" class="mx-auto hidden h-full w-full max-w-[1280px] flex-1 items-center justify-center overflow-hidden px-3 py-3 sm:px-6 sm:py-4 lg:px-10">
           <div class="flex h-full w-full flex-col items-center justify-center gap-3 overflow-hidden md:grid md:grid-cols-12 md:gap-6 lg:gap-10">
-            <!-- 左／上：9:16 剛沖洗好的成品相紙展示 -->
+            <!-- 左／上：4×6 剛沖洗好的成品相紙展示（掃碼下載仍維持 9:16 限動版） -->
             <div class="flex min-h-0 w-full flex-1 items-center justify-center md:col-span-6 md:h-full">
               <div class="relative flex h-full max-h-full items-center justify-center rounded-2xl border-2 border-[#2f1211] bg-[#fbf6ec] p-2 shadow-[0_12px_28px_rgba(24,3,3,0.48)] sm:p-3">
                 <div aria-hidden="true" class="pointer-events-none absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-1 rounded-sm border border-[#d7a44b]/60 bg-[#f5e6c4]/95 shadow-sm sm:-top-3 sm:h-6 sm:w-24"></div>
                 <img
                   id="kiosk-result-img"
-                  alt="拍攝完成 9:16 成品照"
+                  alt="拍攝完成 4×6 成品照"
                   class="h-full max-h-full w-auto max-w-full rounded-xl object-contain"
                 />
               </div>
             </div>
 
-            <!-- 右／下：聖誕取照票券、QR Code 與 4×6 列印張數選單 -->
+            <!-- 右／下：聖誕取照票券、QR Code 與列印拍貼 -->
             <div class="flex w-full shrink-0 flex-col justify-center md:col-span-6 md:h-full">
               <div class="booth-paper mx-auto w-full max-w-[540px] overflow-hidden rounded-2xl sm:rounded-3xl">
                 <div class="flex items-center justify-between border-b border-[#e1d2ba] bg-[#f3e9d7]/80 px-4 py-2 sm:px-5 sm:py-2.5">
                   <span class="font-display text-xs font-extrabold tracking-widest text-[#15843b]">PHOTO READY · 2026</span>
                 </div>
 
-                <div class="p-3 sm:p-4 lg:p-5">
+                <div class="p-3.5 sm:p-5 lg:p-6">
                   <!-- 成功上傳並產生 QR Code 區塊 -->
                   <div id="kiosk-qr-success" class="hidden">
-                    <div class="flex flex-row items-center gap-3 sm:gap-4">
-                      <div class="shrink-0 rounded-xl border-2 border-[#2f1211] bg-white p-1.5 shadow-[0_4px_0_rgba(36,7,7,0.18)] sm:rounded-2xl sm:p-2.5">
-                        <div id="kiosk-qrcode" class="h-[92px] w-[92px] sm:h-[126px] sm:w-[126px] lg:h-[152px] lg:w-[152px]"></div>
+                    <div class="flex flex-row items-center gap-3.5 sm:gap-5">
+                      <div class="shrink-0 rounded-xl border-2 border-[#2f1211] bg-white p-2 shadow-[0_4px_0_rgba(36,7,7,0.18)] sm:rounded-2xl sm:p-2.5">
+                        <div id="kiosk-qrcode" class="h-[108px] w-[108px] sm:h-[144px] sm:w-[144px] lg:h-[172px] lg:w-[172px]"></div>
                       </div>
                       <div class="min-w-0 flex-1 text-left">
                         <p class="text-[11px] font-black tracking-wide text-[#15843b] sm:text-xs">相片已完成！</p>
-                        <h2 class="mt-0.5 text-base font-black tracking-tight text-[#241413] sm:mt-1 sm:text-lg lg:text-2xl">手機掃碼立即領照</h2>
-                        <p class="mt-1 text-xs leading-snug text-[#5c4542] sm:mt-1.5 sm:text-sm sm:leading-relaxed">
+                        <h2 class="mt-0.5 text-base font-black tracking-tight text-[#241413] sm:mt-1 sm:text-xl lg:text-2xl">手機掃碼立即領照</h2>
+                        <p class="mt-1 text-xs leading-snug text-[#5c4542] sm:mt-2 sm:text-sm sm:leading-relaxed">
                           請打開手機相機掃描左側 QR Code<br />
                           即可儲存 9:16 高畫質限定相片
                         </p>
@@ -984,93 +984,82 @@
                     </div>
                   </div>
 
-                  <!-- 現場機台限定：列印 4×6 實體相片（2×2 四宮格，點擊即印、絕不自動列印） -->
-                  <div
-                    id="kiosk-print-section"
-                    class="mt-3 rounded-2xl border border-[#1b427d]/20 bg-white p-2.5 shadow-[0_2px_10px_rgba(27,66,125,0.08)] sm:mt-4 sm:p-3.5"
-                  >
-                    <div class="mb-2 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-1.5">
-                        <svg class="h-4 w-4 shrink-0 text-[#1b427d]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                          <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                          <rect x="6" y="14" width="12" height="8"></rect>
-                        </svg>
-                        <h3 class="text-xs font-black tracking-tight text-[#1b427d] sm:text-sm">列印 4×6 實體相片</h3>
-                      </div>
-                      <span
-                        id="kiosk-print-count-badge"
-                        class="tabular-nums text-[11px] font-bold text-[#1b427d]/75 sm:text-xs"
-                      >
-                        本組已列印 0 張
-                      </span>
+                  <!-- 現場機台限定：列印拍貼（直接接在條碼下方，不額外包卡片） -->
+                  <div id="kiosk-print-section" class="ticket-dashed mt-3.5 pt-3 sm:mt-4 sm:pt-3.5">
+                    <div class="mb-2.5 flex items-center gap-1.5">
+                      <svg class="h-4 w-4 shrink-0 text-[#c41f26]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                      </svg>
+                      <h3 class="text-sm font-black tracking-tight text-[#6e1110] sm:text-base">列印拍貼</h3>
                     </div>
 
-                    <!-- 列印狀態回饋（送印中 / 冷卻鎖定 / 已達上限） -->
+                    <!-- 列印狀態回饋（送印中 / 冷卻鎖定） -->
                     <div
                       id="kiosk-print-feedback"
-                      class="mb-2 hidden items-center justify-between rounded-xl border border-[#1b427d]/20 bg-[#1b427d]/5 px-2.5 py-1.5 text-[11px] font-bold text-[#1b427d] sm:text-xs"
+                      class="mb-2 hidden items-center justify-between rounded-xl border border-[#df2f36]/25 bg-[#df2f36]/10 px-2.5 py-1.5 text-[11px] font-bold text-[#9e161b] sm:text-xs"
                     >
                       <span id="kiosk-print-feedback-text">已送出至印表機…</span>
                     </div>
 
-                    <!-- 2×2 張數四宮格 -->
-                    <div id="kiosk-print-grid" class="grid grid-cols-2 gap-2">
+                    <!-- 2×2 張數四宮格（加大聖誕紅按鈕） -->
+                    <div id="kiosk-print-grid" class="grid grid-cols-2 gap-2.5">
                       <button
                         id="btn-print-1"
                         type="button"
                         data-print-copies="1"
-                        class="flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#1b427d] px-3 text-sm font-black text-white shadow-[0_3px_0_#102a52] transition-all hover:bg-[#163667] active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 sm:h-11 sm:text-[15px]"
+                        class="flex h-12 items-center justify-center gap-1.5 rounded-2xl bg-[#df2f36] px-3 text-base font-black text-white shadow-[0_4px_0_#8f1318] transition-all hover:bg-[#c9242b] active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 sm:h-14 sm:text-lg"
                       >
                         <span>1 張</span>
-                        <span class="hidden rounded bg-white/20 px-1.5 py-0.5 text-[10px] font-bold text-white/95 sm:inline">按 1</span>
+                        <span class="hidden rounded bg-white/20 px-1.5 py-0.5 text-[11px] font-bold text-white/95 sm:inline">按 1</span>
                       </button>
                       <button
                         id="btn-print-2"
                         type="button"
                         data-print-copies="2"
-                        class="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#1b427d]/30 bg-white px-3 text-sm font-black text-[#1b427d] shadow-[0_2px_0_rgba(27,66,125,0.12)] transition-all hover:border-[#1b427d] hover:bg-[#1b427d]/5 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 sm:h-11 sm:text-[15px]"
+                        class="flex h-12 items-center justify-center gap-1.5 rounded-2xl bg-[#df2f36] px-3 text-base font-black text-white shadow-[0_4px_0_#8f1318] transition-all hover:bg-[#c9242b] active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 sm:h-14 sm:text-lg"
                       >
                         <span>2 張</span>
-                        <span class="hidden rounded bg-[#1b427d]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#1b427d]/80 sm:inline">按 2</span>
+                        <span class="hidden rounded bg-white/20 px-1.5 py-0.5 text-[11px] font-bold text-white/95 sm:inline">按 2</span>
                       </button>
                       <button
                         id="btn-print-3"
                         type="button"
                         data-print-copies="3"
-                        class="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#1b427d]/30 bg-white px-3 text-sm font-black text-[#1b427d] shadow-[0_2px_0_rgba(27,66,125,0.12)] transition-all hover:border-[#1b427d] hover:bg-[#1b427d]/5 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 sm:h-11 sm:text-[15px]"
+                        class="flex h-12 items-center justify-center gap-1.5 rounded-2xl bg-[#df2f36] px-3 text-base font-black text-white shadow-[0_4px_0_#8f1318] transition-all hover:bg-[#c9242b] active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 sm:h-14 sm:text-lg"
                       >
                         <span>3 張</span>
-                        <span class="hidden rounded bg-[#1b427d]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#1b427d]/80 sm:inline">按 3</span>
+                        <span class="hidden rounded bg-white/20 px-1.5 py-0.5 text-[11px] font-bold text-white/95 sm:inline">按 3</span>
                       </button>
                       <button
                         id="btn-print-custom"
                         type="button"
-                        class="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#1b427d]/45 bg-[#f7f9fc] px-3 text-sm font-black text-[#1b427d] transition-all hover:border-solid hover:border-[#1b427d] hover:bg-[#1b427d]/5 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 sm:h-11 sm:text-[15px]"
+                        class="flex h-12 items-center justify-center gap-1.5 rounded-2xl bg-[#9e161b] px-3 text-base font-black text-white shadow-[0_4px_0_#5e0a0e] transition-all hover:bg-[#851116] active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 sm:h-14 sm:text-lg"
                       >
-                        <span>自訂</span>
+                        <span>自訂張數</span>
                       </button>
                     </div>
 
-                    <!-- 自訂張數微調面板（點擊「自訂」原地展開，開啟期間自動暫停返回待機倒數） -->
+                    <!-- 自訂張數微調面板（點擊「自訂張數」原地展開，開啟期間自動暫停返回待機倒數） -->
                     <div id="kiosk-print-custom-panel" class="hidden space-y-2.5">
-                      <div class="flex items-center justify-between gap-2 rounded-xl border border-[#1b427d]/20 bg-[#f7f9fc] px-2.5 py-2">
+                      <div class="flex items-center justify-between gap-2 rounded-xl border border-[#df2f36]/25 bg-white px-3 py-2">
                         <div class="text-left">
-                          <p class="text-xs font-black text-[#1b427d]">選擇列印張數</p>
-                          <p id="custom-print-limit-hint" class="text-[11px] font-semibold text-[#5c6d87]">可印 1～10 張</p>
+                          <p class="text-xs font-black text-[#6e1110] sm:text-sm">選擇列印張數</p>
+                          <p id="custom-print-limit-hint" class="text-[11px] font-semibold text-[#8c524f]">單次可選 1～10 張</p>
                         </div>
                         <div class="flex items-center gap-2">
                           <button
                             id="btn-custom-print-dec"
                             type="button"
                             aria-label="減少張數"
-                            class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#1b427d]/30 bg-white text-lg font-black text-[#1b427d] transition-colors hover:bg-[#1b427d]/10 disabled:cursor-not-allowed disabled:opacity-35 sm:h-10 sm:w-10"
+                            class="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#df2f36]/35 bg-[#fff5f5] text-xl font-black text-[#c41f26] transition-colors hover:bg-[#df2f36] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-11"
                           >
                             −
                           </button>
                           <span
                             id="custom-print-val"
-                            class="min-w-[3.2rem] text-center tabular-nums text-xl font-black text-[#1b427d]"
+                            class="min-w-[3.4rem] text-center tabular-nums text-2xl font-black text-[#df2f36]"
                           >
                             4
                           </span>
@@ -1078,37 +1067,37 @@
                             id="btn-custom-print-inc"
                             type="button"
                             aria-label="增加張數"
-                            class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#1b427d]/30 bg-white text-lg font-black text-[#1b427d] transition-colors hover:bg-[#1b427d]/10 disabled:cursor-not-allowed disabled:opacity-35 sm:h-10 sm:w-10"
+                            class="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#df2f36]/35 bg-[#fff5f5] text-xl font-black text-[#c41f26] transition-colors hover:bg-[#df2f36] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-11"
                           >
                             +
                           </button>
                         </div>
                       </div>
 
-                      <div class="grid grid-cols-2 gap-2">
+                      <div class="grid grid-cols-2 gap-2.5">
                         <button
                           id="btn-custom-print-cancel"
                           type="button"
-                          class="h-10 rounded-xl border border-[#1b427d]/25 bg-white text-xs font-bold text-[#4a5a75] transition-colors hover:bg-[#f2f5fa] sm:text-sm"
+                          class="h-11 rounded-xl border border-[#d4c0a3] bg-[#f3e9d7]/80 text-sm font-bold text-[#5c4542] transition-colors hover:bg-[#efe0c6] sm:h-12 sm:text-base"
                         >
                           取消
                         </button>
                         <button
                           id="btn-custom-print-confirm"
                           type="button"
-                          class="h-10 rounded-xl bg-[#1b427d] text-xs font-black text-white shadow-[0_3px_0_#102a52] transition-colors hover:bg-[#163667] disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
+                          class="h-11 rounded-xl bg-[#df2f36] text-sm font-black text-white shadow-[0_4px_0_#8f1318] transition-colors hover:bg-[#c9242b] disabled:cursor-not-allowed disabled:opacity-45 sm:h-12 sm:text-base"
                         >
-                          確認列印
+                          列印此張數
                         </button>
                       </div>
                     </div>
                   </div>
 
                   <!-- 自動重置倒數與下一位按鈕 -->
-                  <div class="ticket-dashed mt-3 flex items-center justify-between gap-2 pt-2.5 sm:mt-4 sm:pt-3">
+                  <div class="ticket-dashed mt-3 flex items-center justify-between gap-2 pt-2.5 sm:mt-3.5 sm:pt-3">
                     <p class="tabular-nums text-xs font-medium text-[#69524f] sm:text-sm">
                       <span id="kiosk-reset-timer" class="font-black text-[#6e1110]">60</span> 秒後自動返回待機頁
-                      <span id="kiosk-reset-paused-tag" class="ml-1 hidden rounded bg-[#1b427d]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#1b427d]">已暫停</span>
+                      <span id="kiosk-reset-paused-tag" class="ml-1 hidden rounded bg-[#df2f36]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#9e161b]">已暫停</span>
                     </p>
                     <button
                       id="btn-kiosk-next"
@@ -1376,31 +1365,31 @@
           </div>
 
           <!-- 區塊 A3：4×6 相片靜默列印設定（搭配 Chrome --kiosk-printing） -->
-          <div class="rounded-2xl border border-[#1b427d]/25 bg-white/90 p-4">
+          <div class="rounded-2xl border border-[#d4c0a3] bg-[#f3e9d7]/65 p-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h4 class="text-sm font-black text-[#1b427d]">4×6 實體列印設定（靜默列印）</h4>
-                <p class="mt-0.5 text-[11px] text-[#5c6d87]">僅於機台結果頁顯示；點擊張數後送印，搭配 Chrome <code class="rounded bg-[#eef2f8] px-1 py-0.5 text-[10px] text-[#1b427d]">--kiosk-printing</code>。</p>
+                <h4 class="text-sm font-black text-[#6e1110]">4×6 實體列印設定（靜默列印）</h4>
+                <p class="mt-0.5 text-[11px] text-[#69524f]">僅於機台結果頁顯示；點擊張數並確認後送印，搭配 Chrome <code class="rounded bg-[#fbf6ec] px-1 py-0.5 text-[10px] text-[#6e1110]">--kiosk-printing</code>。</p>
               </div>
               <button
                 id="btn-print-test-page"
                 type="button"
-                class="h-8 rounded-lg border border-[#1b427d]/35 bg-[#f4f7fc] px-3 text-xs font-black text-[#1b427d] transition-colors hover:bg-[#1b427d] hover:text-white"
+                class="h-8 rounded-lg border border-[#df2f36]/40 bg-[#fff5f5] px-3 text-xs font-black text-[#b4181e] transition-colors hover:bg-[#df2f36] hover:text-white"
               >
                 列印測試頁
               </button>
             </div>
 
             <div class="mt-3 space-y-3">
-              <label class="flex cursor-pointer items-center justify-between rounded-xl border border-[#1b427d]/20 bg-[#f7f9fc] px-3.5 py-2.5">
+              <label class="flex cursor-pointer items-center justify-between rounded-xl border border-[#e1d2ba] bg-white px-3.5 py-2.5">
                 <span class="text-xs font-bold text-[#241413]">顯示列印選項（結果頁 4×6 四宮格）</span>
-                <input id="checkbox-print-enabled" type="checkbox" checked class="h-4 w-4 accent-[#1b427d]" />
+                <input id="checkbox-print-enabled" type="checkbox" checked class="h-4 w-4 accent-[#df2f36]" />
               </label>
 
               <div>
                 <div class="mb-1 flex items-center justify-between text-xs">
                   <label for="slider-print-scale" class="font-bold text-[#241413]">列印縮放微調（修正印表機裁切邊距）</label>
-                  <span id="val-print-scale" class="tabular-nums font-bold text-[#1b427d]">100%</span>
+                  <span id="val-print-scale" class="tabular-nums font-bold text-[#6e1110]">100%</span>
                 </div>
                 <input
                   id="slider-print-scale"
@@ -1410,9 +1399,9 @@
                   step="1"
                   value="100"
                   class="wb-slider w-full"
-                  style="background: linear-gradient(90deg, #dce5f2 0%, #99b3db 50%, #1b427d 100%);"
+                  style="background: linear-gradient(90deg, #e5dccb 0%, #ef9a9a 55%, #df2f36 100%);"
                 />
-                <div class="mt-1 flex justify-between text-[10px] font-semibold text-[#5c6d87]">
+                <div class="mt-1 flex justify-between text-[10px] font-semibold text-[#69524f]">
                   <span>96%（內縮防裁字）</span>
                   <span>100%</span>
                   <span>104%（外擴防白邊）</span>
@@ -1465,6 +1454,29 @@
               </select>
             </div>
 
+            <!-- 每張拍照倒數秒數調整 -->
+            <div class="rounded-xl border border-[#e1d2ba] bg-[#f3e9d7]/60 px-3.5 py-3">
+              <div class="mb-1.5 flex items-center justify-between text-xs">
+                <label for="slider-countdown-seconds" class="font-bold text-[#241413]">每張拍照倒數秒數</label>
+                <span id="val-countdown-seconds" class="tabular-nums font-black text-[#6e1110]">6 秒</span>
+              </div>
+              <input
+                id="slider-countdown-seconds"
+                type="range"
+                min="1"
+                max="10"
+                step="1"
+                value="6"
+                class="wb-slider w-full"
+                style="background: linear-gradient(90deg, #e5dccb 0%, #ef9a9a 55%, #df2f36 100%);"
+              />
+              <div class="mt-1 flex justify-between text-[10px] font-semibold text-[#69524f]">
+                <span>1 秒（快拍）</span>
+                <span>6 秒（預設）</span>
+                <span>10 秒（多人整隊）</span>
+              </div>
+            </div>
+
             <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <label class="flex cursor-pointer items-center justify-between rounded-xl border border-[#e1d2ba] bg-[#f3e9d7]/60 px-3.5 py-2.5">
                 <span class="text-xs font-bold text-[#241413]">左右鏡像預覽與拍照</span>
@@ -1499,6 +1511,57 @@
             </button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- 列印確認彈窗（「確定印 X 張嗎？」防誤觸確認視窗）                           -->
+    <!-- ====================================================================== -->
+    <div
+      id="kiosk-print-confirm-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="print-confirm-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+    >
+      <div class="booth-paper w-full max-w-[380px] overflow-hidden rounded-3xl border-2 border-[#2f1211] p-6 text-center shadow-[0_24px_60px_rgba(20,4,4,0.6)] sm:p-7">
+        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#df2f36]/15 text-[#df2f36]">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </div>
+
+        <h3 id="print-confirm-title" class="flex items-baseline justify-center gap-1.5 text-xl font-black tracking-tight text-[#241413] sm:text-2xl">
+          <span>確定印</span>
+          <span
+            id="print-confirm-copies"
+            class="mx-0.5 inline-block tabular-nums text-4xl font-black leading-none text-[#df2f36] drop-shadow-[0_2px_0_rgba(223,47,54,0.18)] sm:text-5xl"
+          >
+            1
+          </span>
+          <span>張嗎？</span>
+        </h3>
+
+        <p class="mt-2 text-xs font-medium text-[#69524f] sm:text-sm">確認後將立即送出至 4×6 相片印表機</p>
+
+        <div class="mt-6 grid grid-cols-2 gap-3">
+          <button
+            id="btn-print-confirm-cancel"
+            type="button"
+            class="h-12 rounded-2xl border-2 border-[#d4c0a3] bg-[#f3e9d7] text-base font-black text-[#5c4542] transition-colors hover:bg-[#ead9bc] sm:h-14 sm:text-lg"
+          >
+            取消
+          </button>
+          <button
+            id="btn-print-confirm-ok"
+            type="button"
+            class="h-12 rounded-2xl bg-[#df2f36] text-base font-black text-white shadow-[0_4px_0_#8f1318] transition-all hover:bg-[#c9242b] active:translate-y-0.5 sm:h-14 sm:text-lg"
+          >
+            確定
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1693,14 +1756,14 @@
 
         /**
          * 現場機台 4×6 靜默列印參數
-         * - maxCustomPrint: 「自訂」張數輸入上限（預設 10 張）
-         * - maxPrintsPerSession: 單組拍照累計列印上限（預設 10 張；設為 0 代表不限）
+         * - maxCustomPrint: 「自訂」張數單次輸入上限（預設 10 張）
+         * - maxPrintsPerSession: 單組拍照累計列印上限（0 代表不設上限）
          * - print.cooldownSeconds: 送印後防誤觸冷卻鎖定秒數（預設 5 秒）
          * - print.defaultEnabled: 是否預設在結果頁顯示列印四宮格（預設 true）
          * - print.defaultScale: 預設列印縮放微調百分比（96~104，預設 100）
          */
         maxCustomPrint: 10,
-        maxPrintsPerSession: 10,
+        maxPrintsPerSession: 0,
         print: {
           cooldownSeconds: 5,
           defaultEnabled: true,
@@ -1717,6 +1780,7 @@
         cameraDeviceId: 'wufan_pb_camera_device_id',
         kioskMirror: 'wufan_pb_kiosk_mirror',
         soundMuted: 'wufan_pb_sound_muted',
+        countdownSeconds: 'wufan_pb_countdown_seconds',
         kioskWhiteBalance: 'wufan_pb_kiosk_wb_v1',
         kioskBeauty: 'wufan_pb_kiosk_beauty_v1',
         kioskPrint: 'wufan_pb_kiosk_print_v1',
@@ -1835,6 +1899,23 @@
         } catch (_) {}
       }
 
+      function loadCountdownSecondsFromStorage() {
+        const fallback = Math.round(clampNumber(CONFIG.capture.countdownSeconds ?? 6, 1, 10));
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.countdownSeconds);
+          if (raw === null || raw === '') return fallback;
+          return Math.round(clampNumber(Number(raw), 1, 10));
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function saveCountdownSecondsToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.countdownSeconds, String(appState.countdownSeconds));
+        } catch (_) {}
+      }
+
       const appState = {
         mode: 'kiosk', // 'kiosk' | 'pickup'
         kioskStage: 'standby', // 'standby' | 'preview' | 'shooting' | 'processing' | 'result'
@@ -1843,12 +1924,13 @@
         selectedFilterId: CONFIG.FILTERS[0].id,
         previewSlotIndex: 0,
 
-        // 相機狀態
+        // 相機與拍攝倒數狀態
         activeStream: null,
         selectedDeviceId: localStorage.getItem(STORAGE_KEYS.cameraDeviceId) || '',
         mobileFacingMode: 'user', // 'user' | 'environment'
         kioskMirror: localStorage.getItem(STORAGE_KEYS.kioskMirror) !== 'false', // 預設開啟鏡像
         isMuted: localStorage.getItem(STORAGE_KEYS.soundMuted) === 'true',
+        countdownSeconds: loadCountdownSecondsFromStorage(),
         isMockCamera: false,
         mockRafId: null,
 
@@ -1871,6 +1953,7 @@
         printLastSentCopies: 0,
         isCustomPrintOpen: false,
         customPrintQty: 4,
+        pendingPrintCopies: null,
 
         // 連拍與成品狀態
         isShooting: false,
@@ -4240,8 +4323,10 @@
               stageLabel.textContent = `準備拍攝第 ${shotIdx + 1} / ${totalShots} 張`;
             }
 
-            // 6-5-4-3-2-1 倒數
-            const countSec = Math.max(1, Number(CONFIG.capture.countdownSeconds) || 6);
+            // 動態讀取設定的每張拍照倒數秒數（預設 6 秒，可於設定內 1~10 秒調整）
+            const countSec = Math.round(
+              clampNumber(appState.countdownSeconds || CONFIG.capture.countdownSeconds || 6, 1, 10)
+            );
             if (countdownWrap) {
               countdownWrap.classList.remove('hidden');
               countdownWrap.classList.add('flex');
@@ -4400,16 +4485,81 @@
         appState.printCooldownRemaining = 0;
       }
 
-      function resetSessionPrintState() {
+      function resetSessionPrintState(preservePrintContainer = false) {
         clearPrintCooldownTimer();
+        closePrintConfirmModal(false);
         appState.sessionPrintCount = 0;
         appState.isPrinting = false;
         appState.printLastSentCopies = 0;
         appState.isCustomPrintOpen = false;
+        appState.pendingPrintCopies = null;
         appState.customPrintQty = Math.min(4, Math.max(1, Number(CONFIG.maxCustomPrint) || 10));
-        const container = $('print-container');
-        if (container) container.innerHTML = '';
+        if (!preservePrintContainer) {
+          const container = $('print-container');
+          if (container) container.innerHTML = '';
+        }
         syncKioskPrintUI();
+      }
+
+      function isPrintConfirmModalOpen() {
+        const modal = $('kiosk-print-confirm-modal');
+        return Boolean(modal && !modal.classList.contains('hidden'));
+      }
+
+      function openPrintConfirmModal(requestedCopies) {
+        if (appState.mode !== 'kiosk' || appState.kioskStage !== 'result') return;
+        if (!appState.kioskPrint.enabled) return;
+        if (appState.isPrinting || appState.printCooldownRemaining > 0) return;
+
+        if (!appState.latestPrintObjectUrl || !appState.latestPrintBlob) {
+          showToast('4×6 列印影像尚未就緒，請稍候重試');
+          return;
+        }
+
+        const customCap = Math.max(1, Math.round(Number(CONFIG.maxCustomPrint) || 10));
+        const copies = Math.round(clampNumber(requestedCopies, 1, customCap));
+        appState.pendingPrintCopies = copies;
+
+        const copiesEl = $('print-confirm-copies');
+        if (copiesEl) copiesEl.textContent = String(copies);
+
+        // 確認視窗開啟期間暫停結果頁自動返回待機倒數
+        pauseKioskResetTimer();
+
+        const modal = $('kiosk-print-confirm-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closePrintConfirmModal(shouldResumeTimer = true) {
+        appState.pendingPrintCopies = null;
+        const modal = $('kiosk-print-confirm-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+        if (shouldResumeTimer) {
+          // 點擊取消：收合自訂輸入（若有）並立即回到結果頁自動返回待機倒數
+          if (appState.isCustomPrintOpen) {
+            appState.isCustomPrintOpen = false;
+            syncKioskPrintUI();
+          }
+          if (appState.kioskStage === 'result') {
+            startKioskResetTimer(true);
+          }
+        }
+      }
+
+      function confirmPendingPrint() {
+        const copies = appState.pendingPrintCopies;
+        if (!copies) {
+          closePrintConfirmModal(true);
+          return;
+        }
+        closePrintConfirmModal(false);
+        triggerKioskPhotoPrint(copies);
       }
 
       function syncKioskPrintSettingsUI() {
@@ -4438,15 +4588,6 @@
         const isLimitReached = sessionLimit > 0 && remaining <= 0;
         const hasPrintReady = Boolean(appState.latestPrintObjectUrl);
         const isLocked = appState.isPrinting || appState.printCooldownRemaining > 0 || !hasPrintReady || isLimitReached;
-
-        // 累計張數顯示
-        const countBadge = $('kiosk-print-count-badge');
-        if (countBadge) {
-          countBadge.textContent =
-            sessionLimit > 0
-              ? `本組已列印 ${appState.sessionPrintCount} / ${sessionLimit} 張`
-              : `本組已列印 ${appState.sessionPrintCount} 張`;
-        }
 
         // 回饋狀態列
         const feedbackEl = $('kiosk-print-feedback');
@@ -4477,7 +4618,7 @@
         if (gridEl) gridEl.classList.toggle('hidden', showCustom);
         if (customPanelEl) customPanelEl.classList.toggle('hidden', !showCustom);
 
-        // 各按鈕啟用狀態（若剩餘額度不足該按鈕張數亦鎖定防誤觸）
+        // 各按鈕啟用狀態
         [1, 2, 3].forEach((n) => {
           const btn = $(`btn-print-${n}`);
           if (!btn) return;
@@ -4503,7 +4644,7 @@
         if (valEl) valEl.textContent = String(appState.customPrintQty);
         if (hintEl) {
           hintEl.textContent =
-            maxCustom > 1 ? `可印 1～${maxCustom} 張` : maxCustom === 1 ? '本組剩餘可印 1 張' : '已達上限';
+            maxCustom > 1 ? `單次可選 1～${maxCustom} 張` : maxCustom === 1 ? '可印 1 張' : '已達上限';
         }
         if (decBtn) decBtn.disabled = appState.customPrintQty <= 1 || isLocked;
         if (incBtn) incBtn.disabled = appState.customPrintQty >= maxCustom || isLocked;
@@ -4529,7 +4670,7 @@
         if (!appState.isCustomPrintOpen) return;
         appState.isCustomPrintOpen = false;
         syncKioskPrintUI();
-        if (shouldResumeTimer && appState.kioskStage === 'result') {
+        if (shouldResumeTimer && appState.kioskStage === 'result' && !isPrintConfirmModalOpen()) {
           startKioskResetTimer(true);
         }
       }
@@ -4655,15 +4796,17 @@
 
         try {
           await printImageSilently(appState.latestPrintObjectUrl, copies);
+          appState.isPrinting = false;
           showToast(`已送出 ${copies} 張 4×6 相片至印表機`);
+          // 點擊確定送印完成後直接返回待機首頁（保留 #print-container 交由 afterprint 清理，不影響列印佇列與背景上傳）
+          enterKioskStandby(true);
         } catch (err) {
           console.error('[Print] 列印失敗：', err);
+          appState.isPrinting = false;
           appState.sessionPrintCount = Math.max(0, appState.sessionPrintCount - copies);
           showToast('列印送出失敗，請確認印表機連線狀態', 3000);
-        } finally {
-          appState.isPrinting = false;
-          startPrintCooldownLock();
-          if (wasCustomOpen && appState.kioskStage === 'result') {
+          syncKioskPrintUI();
+          if (appState.kioskStage === 'result' && (wasCustomOpen || appState.isKioskResetPaused)) {
             startKioskResetTimer(true);
           }
         }
@@ -4796,9 +4939,9 @@
       /**
        * 返回待機頁（不重新整理頁面、不中斷背景 4x6 上傳、主動關閉所有相機串流防過熱）
        */
-      function enterKioskStandby() {
+      function enterKioskStandby(preservePrintContainer = false) {
         clearKioskResetTimer();
-        resetSessionPrintState();
+        resetSessionPrintState(preservePrintContainer);
         stopCamera();
         appState.isShooting = false;
         appState.capturedShots = [];
@@ -4929,8 +5072,9 @@
         // 每組新拍攝皆重置累計列印張數與防呆鎖定狀態（絕不自動列印）
         resetSessionPrintState();
 
+        // 結果頁左側直接展示 4×6 實體拍貼成品；QR Code 掃碼領照仍維持上傳 9:16 版本
         const resultImg = $('kiosk-result-img');
-        if (resultImg) resultImg.src = appState.latestStoryObjectUrl;
+        if (resultImg) resultImg.src = appState.latestPrintObjectUrl;
 
         await uploadKioskStoryAndShowResult();
       }
@@ -5597,6 +5741,8 @@
         $('input-upload-preset').value = getEffectiveUploadPreset();
         $('checkbox-kiosk-mirror').checked = appState.kioskMirror;
         $('checkbox-kiosk-sound').checked = !appState.isMuted;
+        $('slider-countdown-seconds').value = String(appState.countdownSeconds);
+        $('val-countdown-seconds').textContent = `${appState.countdownSeconds} 秒`;
 
         syncKioskWhiteBalanceUI();
         syncKioskPrintSettingsUI();
@@ -5619,10 +5765,11 @@
 
       async function initKioskMode(params) {
         appState.mode = 'kiosk';
-        // 載入 localStorage 白平衡校正、自然磨皮美白與 4×6 列印設定
+        // 載入 localStorage 白平衡校正、自然磨皮美白、4×6 列印與拍照倒數設定
         appState.kioskWB = loadKioskWhiteBalanceFromStorage();
         appState.kioskBeauty = loadKioskBeautyFromStorage();
         appState.kioskPrint = loadKioskPrintFromStorage();
+        appState.countdownSeconds = loadCountdownSecondsFromStorage();
         applyPrintScaleCssVar();
         if (appState.kioskWB.lutEnabled) {
           ensureCubeLutLoaded();
@@ -5803,12 +5950,12 @@
           showToast(`已恢復預設美肌（磨皮 ${DEFAULT_KIOSK_BEAUTY.smooth}%・提亮 ${DEFAULT_KIOSK_BEAUTY.whiten}%）`);
         });
 
-        // 4×6 靜默列印四宮格與自訂張數輸入器事件（僅限現場機台結果頁）
+        // 4×6 靜默列印四宮格、自訂張數輸入器與確認彈窗事件（僅限現場機台結果頁）
         [1, 2, 3].forEach((copies) => {
           const btn = $(`btn-print-${copies}`);
           if (btn) {
             btn.addEventListener('click', () => {
-              triggerKioskPhotoPrint(copies);
+              openPrintConfirmModal(copies);
             });
           }
         });
@@ -5833,14 +5980,30 @@
         });
 
         $('btn-custom-print-confirm').addEventListener('click', () => {
-          triggerKioskPhotoPrint(appState.customPrintQty);
+          openPrintConfirmModal(appState.customPrintQty);
+        });
+
+        // 確認列印視窗事件
+        $('btn-print-confirm-cancel').addEventListener('click', () => {
+          closePrintConfirmModal(true);
+        });
+
+        $('btn-print-confirm-ok').addEventListener('click', () => {
+          confirmPendingPrint();
+        });
+
+        $('kiosk-print-confirm-modal').addEventListener('click', (e) => {
+          if (e.target === $('kiosk-print-confirm-modal')) {
+            closePrintConfirmModal(true);
+          }
         });
 
         // 齒輪設定選單：4×6 列印顯示開關、縮放微調與測試頁
         $('checkbox-print-enabled').addEventListener('change', (e) => {
           appState.kioskPrint.enabled = Boolean(e.target.checked);
-          if (!appState.kioskPrint.enabled && appState.isCustomPrintOpen) {
-            closeCustomPrintPanel(true);
+          if (!appState.kioskPrint.enabled) {
+            closePrintConfirmModal(false);
+            if (appState.isCustomPrintOpen) closeCustomPrintPanel(true);
           }
           saveKioskPrintToStorage();
           syncKioskPrintUI();
@@ -5858,6 +6021,12 @@
           generateAndPrintTestPage();
         });
 
+        $('slider-countdown-seconds').addEventListener('input', (e) => {
+          appState.countdownSeconds = Math.round(clampNumber(e.target.value, 1, 10));
+          $('val-countdown-seconds').textContent = `${appState.countdownSeconds} 秒`;
+          saveCountdownSecondsToStorage();
+        });
+
         $('kiosk-settings-form').addEventListener('submit', async (e) => {
           e.preventDefault();
           const newCloud = $('input-cloud-name').value.trim();
@@ -5865,12 +6034,15 @@
           const newDevice = $('select-kiosk-camera').value;
           const newMirror = $('checkbox-kiosk-mirror').checked;
           const newSound = $('checkbox-kiosk-sound').checked;
+          const newCountdown = Math.round(clampNumber($('slider-countdown-seconds').value, 1, 10));
 
           localStorage.setItem(STORAGE_KEYS.cloudName, newCloud);
           localStorage.setItem(STORAGE_KEYS.uploadPreset, newPreset);
           localStorage.setItem(STORAGE_KEYS.cameraDeviceId, newDevice);
           localStorage.setItem(STORAGE_KEYS.kioskMirror, String(newMirror));
           localStorage.setItem(STORAGE_KEYS.soundMuted, String(!newSound));
+          appState.countdownSeconds = newCountdown;
+          saveCountdownSecondsToStorage();
           saveKioskWhiteBalanceToStorage();
           saveKioskBeautyToStorage();
           saveKioskPrintToStorage();
@@ -5892,7 +6064,7 @@
           }
         });
 
-        // 鍵盤與簡報筆／藍牙自拍器遠端快門支援 + 結果頁數字鍵 1/2/3 快速列印
+        // 鍵盤與簡報筆／藍牙自拍器遠端快門支援 + 結果頁數字鍵 1/2/3 快速呼叫列印確認
         window.addEventListener('keydown', (e) => {
           if (appState.mode !== 'kiosk') return;
           if (appState.isCalibratingWB) {
@@ -5907,18 +6079,28 @@
             if (e.key === 'Escape') closeKioskSettingsModal();
             return;
           }
+          if (isPrintConfirmModalOpen()) {
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              closePrintConfirmModal(true);
+            } else if (e.key === 'Enter') {
+              e.preventDefault();
+              confirmPendingPrint();
+            }
+            return;
+          }
 
           const tag = (document.activeElement && document.activeElement.tagName) || '';
           if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
 
-          // 結果頁「自訂張數輸入器」開啟中：支援加減微調、Enter 送印、Esc 取消，且不觸發其他快捷鍵
+          // 結果頁「自訂張數輸入器」開啟中：支援加減微調、Enter 彈出確認、Esc 取消
           if (appState.kioskStage === 'result' && appState.isCustomPrintOpen) {
             if (e.key === 'Escape') {
               e.preventDefault();
               closeCustomPrintPanel(true);
             } else if (e.key === 'Enter') {
               e.preventDefault();
-              triggerKioskPhotoPrint(appState.customPrintQty);
+              openPrintConfirmModal(appState.customPrintQty);
             } else if (e.key === 'ArrowUp' || e.key === '+' || e.key === '=') {
               e.preventDefault();
               const maxCustom = getEffectiveCustomPrintMax();
@@ -5932,7 +6114,7 @@
             return;
           }
 
-          // 結果頁數字鍵 1 / 2 / 3 直接對應列印 1~3 張（未開啟自訂面板、列印功能啟用中）
+          // 結果頁數字鍵 1 / 2 / 3 對應呼叫列印 1~3 張確認視窗（未開啟自訂面板、列印功能啟用中）
           if (appState.kioskStage === 'result' && appState.kioskPrint.enabled && !e.ctrlKey && !e.metaKey && !e.altKey) {
             const printKeyMap = {
               '1': 1,
@@ -5945,7 +6127,7 @@
             const quickCopies = printKeyMap[e.key] || printKeyMap[e.code];
             if (quickCopies) {
               e.preventDefault();
-              triggerKioskPhotoPrint(quickCopies);
+              openPrintConfirmModal(quickCopies);
               return;
             }
           }
