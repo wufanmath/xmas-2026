@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>吳凡數學 年末拍貼機</title>
+    <title>吳凡數學-2026年末聖誕拍貼機</title>
     <meta
       name="description"
-      content="吳凡數學「感謝祭 × 聖誕節」純前端單檔網頁版拍貼機（人生四格），專為現場機台與平板操作打造，並支援掃碼專屬領照頁。"
+      content="吳凡數學「感謝祭 × 聖誕節」年末聖誕拍貼機。"
     />
-    <meta property="og:title" content="吳凡數學 年末拍貼機" />
+    <meta property="og:title" content="吳凡數學-2026年末聖誕拍貼機" />
     <meta
       property="og:description"
-      content="吳凡數學「感謝祭 × 聖誕節」純前端單檔網頁版拍貼機（人生四格），留下屬於我們的年末四格回憶。"
+      content="吳凡數學「感謝祭 × 聖誕節」年末聖誕拍貼機。"
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Hibur+Mono&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -1659,6 +1659,14 @@
                 { x: 72, y: 912, w: 450, h: 600 },
                 { x: 552, y: 912, w: 450, h: 600 },
               ],
+              dateStamp: {
+                enabled: true,
+                x: 72,
+                y: 1558,
+                height: 23,
+                color: '#ffffff',
+                fontFamily: '"Hibur Mono", monospace',
+              },
             },
           },
         ],
@@ -4070,6 +4078,54 @@
         });
       }
 
+      function formatLocalDateYYYYMMDD(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      async function drawDateStampOnCanvas(ctx, stampCfg) {
+        if (!stampCfg || !stampCfg.enabled) return;
+
+        const text = formatLocalDateYYYYMMDD(new Date());
+        const targetHeight = Math.max(8, Number(stampCfg.height) || 23);
+        const fontFamily = stampCfg.fontFamily || '"Hibur Mono", monospace';
+        const color = stampCfg.color || '#ffffff';
+
+        // 確保字體已載入完成再進行 Canvas 繪製
+        if (document.fonts && typeof document.fonts.load === 'function') {
+          try {
+            await Promise.race([
+              Promise.all([document.fonts.load(`400 ${targetHeight}px ${fontFamily}`, text), document.fonts.ready]),
+              sleep(1200),
+            ]);
+          } catch (_) {}
+        }
+
+        ctx.save();
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = color;
+
+        // 先以 100px 基準字級量測實際字形高度，反推精準讓視覺高度等於 targetHeight (23px) 的字級
+        const refSize = 100;
+        ctx.font = `400 ${refSize}px ${fontFamily}`;
+        const refMetrics = ctx.measureText(text);
+        const refAscent = refMetrics.actualBoundingBoxAscent || 0;
+        const refDescent = refMetrics.actualBoundingBoxDescent || 0;
+        const refHeight = refAscent + refDescent;
+        const calibratedFontSize = refHeight > 0 ? (targetHeight / refHeight) * refSize : targetHeight / 0.72;
+
+        ctx.font = `400 ${calibratedFontSize.toFixed(2)}px ${fontFamily}`;
+        const finalMetrics = ctx.measureText(text);
+        const drawX = (Number(stampCfg.x) || 0) + (finalMetrics.actualBoundingBoxLeft || 0);
+        const drawY = (Number(stampCfg.y) || 0) + (finalMetrics.actualBoundingBoxAscent || targetHeight);
+
+        ctx.fillText(text, drawX, drawY);
+        ctx.restore();
+      }
+
       async function composeVariantBlob(frame, variant, shotCanvases, jpegQuality) {
         const spec = frame[variant];
         const canvas = document.createElement('canvas');
@@ -4092,6 +4148,11 @@
         // 最上層疊加透明挖空外框 PNG（絕不鏡像翻轉）
         const overlayAsset = await getOverlayAsset(frame, variant);
         ctx.drawImage(overlayAsset.img, 0, 0, spec.width, spec.height);
+
+        // 4×6 外框專屬動態日期壓印（YYYY-MM-DD，位於外框 PNG 之上，不受濾鏡與白平衡影響）
+        if (spec.dateStamp && spec.dateStamp.enabled) {
+          await drawDateStampOnCanvas(ctx, spec.dateStamp);
+        }
 
         return canvasToJpegBlob(canvas, jpegQuality);
       }
