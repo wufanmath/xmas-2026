@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>吳凡數學-2026年末聖誕拍貼機</title>
+    <title>吳凡數學 年末拍貼機</title>
     <meta
       name="description"
-      content="吳凡數學「感謝祭 × 聖誕節」年末聖誕拍貼機。"
+      content="吳凡數學「感謝祭 × 聖誕節」純前端單檔網頁版拍貼機（人生四格），專為現場機台與平板操作打造，並支援掃碼專屬領照頁。"
     />
-    <meta property="og:title" content="吳凡數學-2026年末聖誕拍貼機" />
+    <meta property="og:title" content="吳凡數學 年末拍貼機" />
     <meta
       property="og:description"
-      content="吳凡數學「感謝祭 × 聖誕節」年末聖誕拍貼機。"
+      content="吳凡數學「感謝祭 × 聖誕節」純前端單檔網頁版拍貼機（人生四格），留下屬於我們的年末四格回憶。"
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -1566,6 +1566,15 @@
     </div>
 
     <!-- ====================================================================== -->
+    <!-- 全螢幕純白補光閃光層（快門前先點亮整片螢幕補光，再同步擷取鏡頭畫面）       -->
+    <!-- ====================================================================== -->
+    <div
+      id="screen-fill-flash"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 z-[120] hidden bg-[#ffffff] opacity-0"
+    ></div>
+
+    <!-- ====================================================================== -->
     <!-- 4×6 多張靜默列印專用隱藏容器（僅於 @media print 顯示，不影響畫面排版）     -->
     <!-- ====================================================================== -->
     <div id="print-container" aria-hidden="true"></div>
@@ -1617,6 +1626,9 @@
           kioskResetSeconds: 60, // 機台領照頁自動返回待機頁的秒數
           storyJpegQuality: 0.82, // 9:16 限動版 JPG 品質（兼顧清晰度與掃碼秒開，約 300~400KB）
           printJpegQuality: 0.92, // 4x6 列印版 JPG 品質（高解析度供後續沖印）
+          screenFlashLeadMs: 220, // 快門擷取前全螢幕純白預亮時間（毫秒），確保鏡頭確實吃到螢幕補光
+          screenFlashHoldMs: 80, // 擷取完成後維持純白停留時間（毫秒）
+          screenFlashFadeMs: 220, // 全螢幕補光淡出時間（毫秒）
         },
 
         /**
@@ -4318,6 +4330,96 @@
         }
       }
 
+      let screenFlashFadeTimer = null;
+
+      function hideScreenFillFlashImmediate() {
+        if (screenFlashFadeTimer !== null) {
+          clearTimeout(screenFlashFadeTimer);
+          screenFlashFadeTimer = null;
+        }
+        const el = $('screen-fill-flash');
+        if (!el) return;
+        el.style.transition = 'none';
+        el.style.opacity = '0';
+        el.classList.add('hidden');
+      }
+
+      function turnOnScreenFillFlash() {
+        if (screenFlashFadeTimer !== null) {
+          clearTimeout(screenFlashFadeTimer);
+          screenFlashFadeTimer = null;
+        }
+        const el = $('screen-fill-flash');
+        if (!el) return;
+        el.style.transition = 'none';
+        el.classList.remove('hidden');
+        el.style.opacity = '1';
+        void el.offsetWidth;
+      }
+
+      function fadeOutScreenFillFlash(fadeMs = 220) {
+        const el = $('screen-fill-flash');
+        if (!el) return;
+        const safeFade = Math.max(60, Number(fadeMs) || 220);
+        el.style.transition = `opacity ${safeFade}ms ease-out`;
+        el.style.opacity = '0';
+        if (screenFlashFadeTimer !== null) {
+          clearTimeout(screenFlashFadeTimer);
+        }
+        screenFlashFadeTimer = setTimeout(() => {
+          screenFlashFadeTimer = null;
+          el.classList.add('hidden');
+        }, safeFade + 30);
+      }
+
+      /**
+       * 等待全螢幕純白實際繪製到實體螢幕，並同步等待鏡頭輸出至少 2 幀已受白光照射的新畫面，
+       * 避免擷取到亮白前的舊暗幀，確保螢幕補光真正打亮臉部。
+       */
+      async function waitForLitCameraFrame(videoEl, minDelayMs = 220) {
+        const startTs = performance.now();
+        // 先等待 2 個瀏覽器繪製週期，確保螢幕背光已切為全白
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+        const safeMinDelay = Math.max(120, Number(minDelayMs) || 220);
+        const maxWaitMs = Math.max(420, safeMinDelay + 200);
+        const hasRVFC =
+          videoEl &&
+          !appState.isMockCamera &&
+          videoEl.readyState >= 2 &&
+          typeof videoEl.requestVideoFrameCallback === 'function';
+
+        if (!hasRVFC) {
+          const remain = Math.max(0, safeMinDelay - (performance.now() - startTs));
+          if (remain > 0) await sleep(remain);
+          return;
+        }
+
+        await new Promise((resolve) => {
+          let settled = false;
+          let framesSeen = 0;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            resolve();
+          };
+          const fallbackTimer = setTimeout(finish, maxWaitMs);
+
+          const onVideoFrame = () => {
+            if (settled) return;
+            framesSeen += 1;
+            const elapsed = performance.now() - startTs;
+            if (framesSeen >= 2 && elapsed >= safeMinDelay) {
+              clearTimeout(fallbackTimer);
+              finish();
+            } else {
+              videoEl.requestVideoFrameCallback(onVideoFrame);
+            }
+          };
+          videoEl.requestVideoFrameCallback(onVideoFrame);
+        });
+      }
+
       function triggerShutterFlash(flashElId) {
         const flashEl = $(flashElId);
         if (!flashEl) return;
@@ -4372,7 +4474,10 @@
         const countdownWrap = $(isKiosk ? 'kiosk-countdown-wrap' : 'mobile-countdown-wrap');
         const countdownNum = $(isKiosk ? 'kiosk-countdown-num' : 'mobile-countdown-num');
         const progressStripId = isKiosk ? 'kiosk-progress-strip' : 'mobile-progress-strip';
-        const flashId = isKiosk ? 'kiosk-flash' : 'mobile-flash';
+        const activeVideoEl = $(isKiosk ? 'kiosk-video' : 'mobile-video');
+        const flashLeadMs = Math.max(120, Number(CONFIG.capture.screenFlashLeadMs) || 220);
+        const flashHoldMs = Math.max(40, Number(CONFIG.capture.screenFlashHoldMs) || 80);
+        const flashFadeMs = Math.max(80, Number(CONFIG.capture.screenFlashFadeMs) || 220);
 
         renderProgressDots(progressStripId, totalShots, thumbUrls);
 
@@ -4401,7 +4506,12 @@
                 countdownNum.classList.add('animate-count-pop');
               }
               SoundEngine.playBeep(sec === 1);
-              await sleep(950);
+              // 最後 1 秒提前保留 flashLeadMs 給全螢幕純白預亮，讓快門精準落在倒數結束節拍上
+              if (sec === 1) {
+                await sleep(Math.max(200, 950 - flashLeadMs));
+              } else {
+                await sleep(950);
+              }
             }
 
             if (countdownWrap) {
@@ -4409,13 +4519,19 @@
               countdownWrap.classList.remove('flex');
             }
 
-            // 快門閃光與音效
-            SoundEngine.playShutter();
-            triggerShutterFlash(flashId);
+            // 1. 先將整個全螢幕視窗瞬間亮成純白 #FFFFFF 充當現場補光燈
+            turnOnScreenFillFlash();
+            // 2. 精準等待實體螢幕亮白 + 攝影機輸出已吃到白光的新畫面（不拍到亮白前暗幀）
+            await waitForLitCameraFrame(activeVideoEl, flashLeadMs);
 
-            // 擷取高畫質單張畫面暫存於記憶體
+            // 3. 在全螢幕維持最高亮度純白的瞬間播放快門音效並擷取高畫質畫面
+            SoundEngine.playShutter();
             const shotCanvas = captureCurrentShotToCanvas();
             appState.capturedShots.push(shotCanvas);
+
+            // 4. 維持極短白光停留後平滑淡出，回到即時預覽
+            await sleep(flashHoldMs);
+            fadeOutScreenFillFlash(flashFadeMs);
 
             // 產生微型縮圖回饋進度
             const miniCanvas = document.createElement('canvas');
@@ -4434,9 +4550,11 @@
           }
 
           // 連拍完成！立即關閉鏡頭以防外接攝影機過熱
+          hideScreenFillFlashImmediate();
           stopCamera();
           await finishKioskPostProduction(frame);
         } catch (err) {
+          hideScreenFillFlashImmediate();
           console.error('[Capture] 拍攝過程發生錯誤：', err);
           showToast('拍攝過程發生異常，請重試');
           appState.isShooting = false;
@@ -5002,6 +5120,7 @@
        */
       function enterKioskStandby(preservePrintContainer = false) {
         clearKioskResetTimer();
+        hideScreenFillFlashImmediate();
         resetSessionPrintState(preservePrintContainer);
         stopCamera();
         appState.isShooting = false;
