@@ -72,6 +72,14 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <style>
+      @font-face {
+        font-family: 'LINESeedTW-Eb';
+        src: url('./LINESeedTW_TTF_Eb.ttf') format('truetype');
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+      }
+
       :root {
         --velvet: #6e1110;
         --velvet-deep: #4c0908;
@@ -570,44 +578,6 @@
             <span class="hidden text-[#d7a44b]/60 sm:inline" aria-hidden="true">·</span>
             <span class="hidden truncate text-sm font-semibold text-[#f5e6c4]/90 sm:inline" data-bind="title"></span>
           </div>
-
-          <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <!-- 靜音開關 -->
-            <button
-              id="btn-kiosk-mute"
-              type="button"
-              title="切換提示音與快門音效"
-              aria-label="切換音效"
-              class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#fbf6ec]/15 bg-[#fbf6ec]/10 text-[#fbf6ec] transition-colors hover:bg-[#fbf6ec]/20 sm:h-10 sm:w-10"
-            >
-              <svg id="icon-kiosk-sound-on" class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-              </svg>
-              <svg id="icon-kiosk-sound-off" class="hidden h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <line x1="23" y1="9" x2="17" y2="15"></line>
-                <line x1="17" y1="9" x2="23" y2="15"></line>
-              </svg>
-            </button>
-
-            <!-- 低調齒輪設定按鈕 -->
-            <button
-              id="btn-kiosk-settings"
-              type="button"
-              title="機台設定"
-              aria-label="開啟機台設定"
-              class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#fbf6ec]/15 bg-[#fbf6ec]/10 text-[#f5e6c4]/80 transition-colors hover:bg-[#fbf6ec]/20 hover:text-white sm:h-10 sm:w-10"
-            >
-              <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path
-                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
-                ></path>
-              </svg>
-            </button>
-          </div>
         </div>
       </header>
 
@@ -913,10 +883,10 @@
         </div>
 
         <!-- (1-D) 機台成品領照頁（直式上下滿版、橫式雙欄滿版，全裝置零捲動） -->
-        <div id="kiosk-result" class="mx-auto hidden h-full w-full max-w-[1280px] flex-1 items-center justify-center overflow-hidden px-3 py-3 sm:px-6 sm:py-4 lg:px-10">
-          <div class="flex h-full w-full flex-col items-center justify-center gap-3 overflow-hidden md:grid md:grid-cols-12 md:gap-6 lg:gap-10">
+        <div id="kiosk-result" class="mx-auto hidden h-full w-full max-w-[1380px] flex-1 items-center justify-center overflow-hidden px-3 py-3 sm:px-6 sm:py-4 lg:px-8">
+          <div class="flex h-full w-full flex-col items-center justify-center gap-3 overflow-hidden md:flex-row md:gap-8 lg:gap-12">
             <!-- 左／上：4×6 剛沖洗好的成品相紙展示（掃碼下載仍維持 9:16 限動版） -->
-            <div class="flex min-h-0 w-full flex-1 items-center justify-center md:col-span-6 md:h-full">
+            <div class="flex min-h-0 w-full flex-1 items-center justify-center md:h-full md:w-auto md:flex-none">
               <div class="relative flex h-full max-h-full items-center justify-center rounded-2xl border-2 border-[#2f1211] bg-[#fbf6ec] p-2 shadow-[0_12px_28px_rgba(24,3,3,0.48)] sm:p-3">
                 <div aria-hidden="true" class="pointer-events-none absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-1 rounded-sm border border-[#d7a44b]/60 bg-[#f5e6c4]/95 shadow-sm sm:-top-3 sm:h-6 sm:w-24"></div>
                 <img
@@ -928,8 +898,8 @@
             </div>
 
             <!-- 右／下：聖誕取照票券、QR Code 與列印拍貼 -->
-            <div class="flex w-full shrink-0 flex-col justify-center md:col-span-6 md:h-full">
-              <div class="booth-paper mx-auto w-full max-w-[540px] overflow-hidden rounded-2xl sm:rounded-3xl">
+            <div class="flex w-full shrink-0 flex-col items-center justify-center md:h-full md:w-auto md:max-w-[60%]">
+              <div class="booth-paper mx-auto w-full max-w-full overflow-hidden rounded-2xl sm:w-fit sm:rounded-3xl">
                 <div class="flex items-center justify-between border-b border-[#e1d2ba] bg-[#f3e9d7]/80 px-4 py-2 sm:px-5 sm:py-2.5">
                   <span class="font-display text-xs font-extrabold tracking-widest text-[#15843b]">PHOTO READY · 2026</span>
                 </div>
@@ -937,23 +907,38 @@
                 <div class="p-3.5 sm:p-5 lg:p-6">
                   <!-- 成功上傳並產生 QR Code 區塊 -->
                   <div id="kiosk-qr-success" class="hidden">
-                    <div class="flex flex-row items-center gap-3.5 sm:gap-5">
+                    <div class="flex flex-row items-center gap-4 sm:gap-5 lg:gap-6">
                       <div class="shrink-0 rounded-xl border-2 border-[#2f1211] bg-white p-2 shadow-[0_4px_0_rgba(36,7,7,0.18)] sm:rounded-2xl sm:p-2.5">
-                        <div id="kiosk-qrcode" class="h-[108px] w-[108px] sm:h-[144px] sm:w-[144px] lg:h-[172px] lg:w-[172px]"></div>
+                        <div id="kiosk-qrcode" class="h-[124px] w-[124px] sm:h-[168px] sm:w-[168px] lg:h-[212px] lg:w-[212px]"></div>
                       </div>
-                      <div class="min-w-0 flex-1 text-left">
+                      <div class="min-w-0 text-left">
                         <p class="text-[11px] font-black tracking-wide text-[#15843b] sm:text-xs">相片已完成！</p>
-                        <h2 class="mt-0.5 text-base font-black tracking-tight text-[#241413] sm:mt-1 sm:text-xl lg:text-2xl">手機掃碼立即領照</h2>
-                        <p class="mt-1 text-xs leading-snug text-[#5c4542] sm:mt-2 sm:text-sm sm:leading-relaxed">
-                          請打開手機相機掃描左側 QR Code<br />
-                          即可儲存 9:16 高畫質限定相片
+                        <h2 class="mt-0.5 text-lg font-black tracking-tight text-[#241413] sm:mt-1 sm:text-xl lg:text-[26px]">手機掃碼立即領照</h2>
+                        <p class="mt-1 text-xs leading-snug text-[#5c4542] sm:mt-1.5 sm:whitespace-nowrap sm:text-sm sm:leading-relaxed lg:text-[15px]">
+                          請掃描左側 QR Code 儲存照片<br />
+                          或至官方 LINE 傳送取照序號即可領照！
                         </p>
+
+                        <!-- 官方 LINE 補領取照序號（與左側 QR Code 並排，寬度貼齊序號，未設定 GAS 網址時自動隱藏） -->
+                        <div
+                          id="kiosk-line-code-bar"
+                          class="mt-2.5 hidden w-fit flex-col items-start rounded-xl border border-[#15843b]/30 bg-[#e6f4ea]/90 px-3.5 py-2 sm:mt-3.5 sm:rounded-2xl sm:px-4 sm:py-2.5"
+                        >
+                          <span class="whitespace-nowrap text-[11px] font-extrabold tracking-wider text-[#15843b] sm:text-xs">官方 LINE 取照序號</span>
+                          <span
+                            id="kiosk-line-pickup-code"
+                            class="mt-3 block whitespace-nowrap tabular-nums text-3xl font-extrabold leading-none tracking-[0.08em] text-[#6e1110] sm:text-4xl lg:text-[48px]"
+                            style="font-family: 'LINESeedTW-Eb', 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;"
+                          >
+                            X48291
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
 
                   <!-- 上傳失敗或尚未設定 Cloudinary 容錯區塊 -->
-                  <div id="kiosk-qr-fallback" class="hidden">
+                  <div id="kiosk-qr-fallback" class="hidden max-w-[460px]">
                     <p class="text-xs font-bold text-[#b85a14]">雲端同步提示</p>
                     <h2 class="mt-0.5 text-base font-black text-[#241413] sm:mt-1 sm:text-lg">暫時無法產生雲端 QR Code</h2>
                     <p id="kiosk-upload-error-msg" class="mt-1 text-xs leading-relaxed text-[#5c4542] sm:mt-1.5 sm:text-sm">
@@ -1003,7 +988,7 @@
                       <span id="kiosk-print-feedback-text">已送出至印表機…</span>
                     </div>
 
-                    <!-- 2×2 張數四宮格（加大聖誕紅按鈕） -->
+                    <!-- 2×2 張數四宮格（1～4 張；自訂張數由工作人員按 Ctrl+Shift+R 隱藏呼叫） -->
                     <div id="kiosk-print-grid" class="grid grid-cols-2 gap-2.5">
                       <button
                         id="btn-print-1"
@@ -1033,15 +1018,17 @@
                         <span class="hidden rounded bg-white/20 px-1.5 py-0.5 text-[11px] font-bold text-white/95 sm:inline">按 3</span>
                       </button>
                       <button
-                        id="btn-print-custom"
+                        id="btn-print-4"
                         type="button"
-                        class="flex h-12 items-center justify-center gap-1.5 rounded-2xl bg-[#9e161b] px-3 text-base font-black text-white shadow-[0_4px_0_#5e0a0e] transition-all hover:bg-[#851116] active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 sm:h-14 sm:text-lg"
+                        data-print-copies="4"
+                        class="flex h-12 items-center justify-center gap-1.5 rounded-2xl bg-[#df2f36] px-3 text-base font-black text-white shadow-[0_4px_0_#8f1318] transition-all hover:bg-[#c9242b] active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 sm:h-14 sm:text-lg"
                       >
-                        <span>自訂張數</span>
+                        <span>4 張</span>
+                        <span class="hidden rounded bg-white/20 px-1.5 py-0.5 text-[11px] font-bold text-white/95 sm:inline">按 4</span>
                       </button>
                     </div>
 
-                    <!-- 自訂張數微調面板（點擊「自訂張數」原地展開，開啟期間自動暫停返回待機倒數） -->
+                    <!-- 自訂張數微調面板（由工作人員以 Ctrl+Shift+R 隱藏呼叫，開啟期間自動暫停返回待機倒數） -->
                     <div id="kiosk-print-custom-panel" class="hidden space-y-2.5">
                       <div class="flex items-center justify-between gap-2 rounded-xl border border-[#df2f36]/25 bg-white px-3 py-2">
                         <div class="text-left">
@@ -1096,7 +1083,7 @@
                   <!-- 自動重置倒數與下一位按鈕 -->
                   <div class="ticket-dashed mt-3 flex items-center justify-between gap-2 pt-2.5 sm:mt-3.5 sm:pt-3">
                     <p class="tabular-nums text-xs font-medium text-[#69524f] sm:text-sm">
-                      <span id="kiosk-reset-timer" class="font-black text-[#6e1110]">60</span> 秒後自動返回待機頁
+                      <span id="kiosk-reset-timer" class="font-black text-[#6e1110]">90</span> 秒後自動返回待機頁
                       <span id="kiosk-reset-paused-tag" class="ml-1 hidden rounded bg-[#df2f36]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#9e161b]">已暫停</span>
                     </p>
                     <button
@@ -1118,15 +1105,25 @@
         </div>
       </main>
 
-      <!-- 右下角極小、不干擾視覺的 4x6 列印檔背景備份狀態指示（僅有任務時顯示） -->
-      <button
-        id="kiosk-print-status"
-        type="button"
-        class="fixed bottom-3 right-4 z-30 hidden items-center gap-1.5 rounded-lg border border-[#fbf6ec]/20 bg-[#240b0b]/85 px-2.5 py-1 text-[11px] font-semibold text-[#f5e6c4] shadow-sm backdrop-blur-sm transition-colors hover:text-white"
-      >
-        <span id="kiosk-print-dot" class="h-2 w-2 rounded-full bg-[#d7a44b]"></span>
-        <span id="kiosk-print-text">列印檔備份中</span>
-      </button>
+      <!-- 右下角極小、不干擾視覺的背景同步狀態指示（僅有任務或失敗時顯示） -->
+      <div class="pointer-events-none fixed bottom-3 right-4 z-30 flex flex-col items-end gap-1.5">
+        <button
+          id="kiosk-gas-status"
+          type="button"
+          class="pointer-events-auto hidden items-center gap-1.5 rounded-lg border border-[#fbf6ec]/20 bg-[#240b0b]/85 px-2.5 py-1 text-[11px] font-semibold text-[#f5e6c4] shadow-sm backdrop-blur-sm transition-colors hover:text-white"
+        >
+          <span id="kiosk-gas-dot" class="h-2 w-2 rounded-full bg-[#ef4444]"></span>
+          <span id="kiosk-gas-text">LINE 序號同步失敗・點此重試</span>
+        </button>
+        <button
+          id="kiosk-print-status"
+          type="button"
+          class="pointer-events-auto hidden items-center gap-1.5 rounded-lg border border-[#fbf6ec]/20 bg-[#240b0b]/85 px-2.5 py-1 text-[11px] font-semibold text-[#f5e6c4] shadow-sm backdrop-blur-sm transition-colors hover:text-white"
+        >
+          <span id="kiosk-print-dot" class="h-2 w-2 rounded-full bg-[#d7a44b]"></span>
+          <span id="kiosk-print-text">列印檔備份中</span>
+        </button>
+      </div>
     </section>
 
     <!-- ====================================================================== -->
@@ -1436,6 +1433,34 @@
             </div>
 
             <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="input-gas-webhook-url" class="block text-xs font-bold text-[#241413]">官方 LINE 序號同步網址（GAS URL）</label>
+                <div class="flex items-center gap-2">
+                  <span id="used-pickup-codes-count" class="tabular-nums text-[11px] font-semibold text-[#69524f]">已用 0 組</span>
+                  <button
+                    id="btn-reset-used-pickup-codes"
+                    type="button"
+                    class="rounded-lg border border-[#d4c0a3] bg-[#f3e9d7] px-2 py-0.5 text-[11px] font-bold text-[#6e1110] transition-colors hover:bg-[#ead9bc]"
+                  >
+                    重置已用序號
+                  </button>
+                </div>
+              </div>
+              <input
+                id="input-gas-webhook-url"
+                type="text"
+                inputmode="url"
+                placeholder="https://script.google.com/macros/s/.../exec（留空不顯示取照碼）"
+                autocomplete="off"
+                class="mt-1.5 h-10 w-full rounded-xl border border-[#d4c0a3] bg-white px-3 text-sm text-[#241413] outline-none transition-colors focus:border-[#6e1110]"
+              />
+              <label class="mt-2 flex cursor-pointer items-center justify-between rounded-xl border border-[#e1d2ba] bg-[#f3e9d7]/60 px-3.5 py-2">
+                <span class="text-xs font-bold text-[#241413]">結果頁顯示領照序號（關閉時仍照常於背景回傳 GAS）</span>
+                <input id="checkbox-show-pickup-code" type="checkbox" class="h-4 w-4 accent-[#15843b]" />
+              </label>
+            </div>
+
+            <div>
               <div class="flex items-center justify-between">
                 <label for="select-kiosk-camera" class="block text-xs font-bold text-[#241413]">攝影機鏡頭裝置</label>
                 <button
@@ -1490,7 +1515,7 @@
 
             <p class="text-[11px] leading-relaxed text-[#69524f]">
               白平衡校正與滑桿會即時自動儲存於本機（localStorage）。亦可透過網址附加
-              <code class="rounded bg-[#f3e9d7] px-1 py-0.5 text-[11px] text-[#6e1110]">?cloud=...&amp;preset=...</code>
+              <code class="rounded bg-[#f3e9d7] px-1 py-0.5 text-[11px] text-[#6e1110]">?cloud=...&amp;preset=...&amp;gas=...</code>
               自動寫入並隱藏參數。
             </p>
           </div>
@@ -1604,6 +1629,13 @@
         },
 
         /**
+         * 官方 LINE 補領取照序號同步用 Google Apps Script（GAS）Web App 網址
+         * - 預設留空字串：未設定時結果頁自動隱藏取照碼提示條，不影響原本畫面
+         * - 亦可透過齒輪設定選單或網址參數 ?gas=... 自動存入 localStorage
+         */
+        gasWebhookUrl: '',
+
+        /**
          * 活動文案設定（台灣繁體中文）
          */
         copy: {
@@ -1623,7 +1655,7 @@
         capture: {
           countdownSeconds: 6, // 每張拍攝前的倒數秒數
           intervalSeconds: 1.2, // 拍完一張後到下一張倒數的間隔秒數
-          kioskResetSeconds: 60, // 機台領照頁自動返回待機頁的秒數
+          kioskResetSeconds: 90, // 機台領照頁自動返回待機頁的秒數
           storyJpegQuality: 0.82, // 9:16 限動版 JPG 品質（兼顧清晰度與掃碼秒開，約 300~400KB）
           printJpegQuality: 0.92, // 4x6 列印版 JPG 品質（高解析度供後續沖印）
           screenFlashLeadMs: 220, // 快門擷取前全螢幕純白預亮時間（毫秒），確保鏡頭確實吃到螢幕補光
@@ -1666,15 +1698,15 @@
               height: 1620,
               overlayUrl: './frame-1080x1620.png',
               slots: [
-                { x: 72, y: 282, w: 450, h: 600 },
-                { x: 552, y: 282, w: 450, h: 600 },
-                { x: 72, y: 912, w: 450, h: 600 },
-                { x: 552, y: 912, w: 450, h: 600 },
+                { x: 72, y: 252, w: 450, h: 600 },
+                { x: 552, y: 252, w: 450, h: 600 },
+                { x: 72, y: 882, w: 450, h: 600 },
+                { x: 552, y: 882, w: 450, h: 600 },
               ],
               dateStamp: {
                 enabled: true,
                 x: 72,
-                y: 1558,
+                y: 1528,
                 height: 23,
                 color: '#ffffff',
                 fontFamily: '"Hibur Mono", monospace',
@@ -1797,6 +1829,9 @@
       const STORAGE_KEYS = {
         cloudName: 'wufan_pb_cloud_name',
         uploadPreset: 'wufan_pb_upload_preset',
+        gasWebhookUrl: 'wufan_pb_gas_webhook_url',
+        showPickupCode: 'wufan_pb_show_pickup_code',
+        usedPickupCodes: 'wufan_pb_used_pickup_codes_v1',
         cameraDeviceId: 'wufan_pb_camera_device_id',
         kioskMirror: 'wufan_pb_kiosk_mirror',
         soundMuted: 'wufan_pb_sound_muted',
@@ -1995,6 +2030,13 @@
         lastFailedPrintTask: null,
         printUploadStatus: 'idle', // 'idle' | 'uploading' | 'done' | 'error'
 
+        // 官方 LINE 補領取照序號狀態（背景同步 GAS，不阻塞掃碼與列印）
+        showPickupCode: localStorage.getItem(STORAGE_KEYS.showPickupCode) !== 'false',
+        latestStorySecureUrl: '',
+        latestPickupCode: '',
+        gasSyncStatus: 'idle', // 'idle' | 'syncing' | 'done' | 'error'
+        lastFailedGasTask: null,
+
         // 快取已載入或動態生成的外框圖片
         overlayCache: new Map(),
         ctxFilterSupported: null,
@@ -2064,6 +2106,93 @@
       function getEffectiveUploadPreset() {
         const stored = (localStorage.getItem(STORAGE_KEYS.uploadPreset) || '').trim();
         return stored || (CONFIG.cloudinary.defaultUploadPreset || '').trim();
+      }
+
+      function getEffectiveGasWebhookUrl() {
+        const stored = (localStorage.getItem(STORAGE_KEYS.gasWebhookUrl) || '').trim();
+        return stored || (CONFIG.gasWebhookUrl || '').trim();
+      }
+
+      function loadUsedPickupCodes() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.usedPickupCodes);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter((item) => typeof item === 'string' && item.trim() !== '');
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveUsedPickupCodes(codesList) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.usedPickupCodes, JSON.stringify(codesList));
+        } catch (_) {}
+      }
+
+      function syncUsedPickupCodesCountUI() {
+        const countEl = $('used-pickup-codes-count');
+        if (!countEl) return;
+        countEl.textContent = `已用 ${loadUsedPickupCodes().length} 組`;
+      }
+
+      function resetUsedPickupCodes() {
+        try {
+          localStorage.removeItem(STORAGE_KEYS.usedPickupCodes);
+        } catch (_) {}
+        syncUsedPickupCodesCountUI();
+      }
+
+      const RESERVED_PICKUP_CODES = new Set(['X99999']);
+
+      function generateLinePickupCode() {
+        // 固定大寫 X 開頭＋5 位純數字（10000～99998，永久排除測試序號 X99999），搭配 localStorage 已用清單防撞號
+        const usedList = loadUsedPickupCodes();
+        const usedSet = new Set(usedList);
+        const isAllowedCandidate = (candidate) => !RESERVED_PICKUP_CODES.has(candidate) && !usedSet.has(candidate);
+        const randomFiveDigit = () => {
+          let num = 10000 + Math.floor(Math.random() * 89999);
+          try {
+            if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+              const buf = new Uint32Array(1);
+              window.crypto.getRandomValues(buf);
+              num = 10000 + (buf[0] % 89999);
+            }
+          } catch (_) {}
+          return `X${num}`;
+        };
+
+        let code = '';
+        for (let attempt = 0; attempt < 500; attempt += 1) {
+          const candidate = randomFiveDigit();
+          if (isAllowedCandidate(candidate)) {
+            code = candidate;
+            break;
+          }
+        }
+
+        if (!code) {
+          for (let n = 10000; n <= 99998; n += 1) {
+            const candidate = `X${n}`;
+            if (isAllowedCandidate(candidate)) {
+              code = candidate;
+              break;
+            }
+          }
+        }
+
+        if (!code) {
+          usedList.length = 0;
+          do {
+            code = randomFiveDigit();
+          } while (RESERVED_PICKUP_CODES.has(code));
+        }
+
+        usedList.push(code);
+        saveUsedPickupCodes(usedList);
+        syncUsedPickupCodesCountUI();
+        return code;
       }
 
       function getCurrentFrame() {
@@ -4275,6 +4404,132 @@
           });
       }
 
+      /**
+       * 官方 LINE 取照碼顯示控制（僅於現場機台且已設定 GAS 網址時顯示）
+       */
+      function syncKioskLineCodeUI() {
+        const bar = $('kiosk-line-code-bar');
+        const codeEl = $('kiosk-line-pickup-code');
+        if (!bar || !codeEl) return;
+
+        const gasUrl = getEffectiveGasWebhookUrl();
+        const shouldShow =
+          appState.mode === 'kiosk' &&
+          Boolean(appState.showPickupCode) &&
+          Boolean(gasUrl) &&
+          Boolean(appState.latestPickupCode);
+
+        if (shouldShow) {
+          codeEl.textContent = appState.latestPickupCode;
+          bar.classList.remove('hidden');
+          bar.classList.add('inline-flex');
+        } else {
+          bar.classList.add('hidden');
+          bar.classList.remove('inline-flex');
+        }
+      }
+
+      function updateKioskGasStatusIndicator(status, customText) {
+        appState.gasSyncStatus = status;
+        const btn = $('kiosk-gas-status');
+        const dot = $('kiosk-gas-dot');
+        const text = $('kiosk-gas-text');
+        if (!btn || !dot || !text) return;
+
+        if (status === 'idle' || status === 'done') {
+          btn.classList.add('hidden');
+          btn.classList.remove('flex');
+          return;
+        }
+
+        btn.classList.remove('hidden');
+        btn.classList.add('flex');
+
+        dot.className = 'h-2 w-2 rounded-full';
+        if (status === 'syncing') {
+          dot.classList.add('bg-[#d7a44b]');
+          text.textContent = customText || 'LINE 序號重傳中';
+          btn.title = '正在重新同步官方 LINE 取照碼';
+        } else if (status === 'error') {
+          dot.classList.add('bg-[#ef4444]');
+          text.textContent = customText || 'LINE 序號同步失敗・點此重試';
+          btn.title = '點此重新同步官方 LINE 取照碼至 Google Apps Script';
+        }
+      }
+
+      async function postPickupCodeToGasOnce(gasUrl, code, url) {
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(() => controller.abort(), 12000) : null;
+        try {
+          const response = await fetch(gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'save',
+              code,
+              url,
+            }),
+            ...(controller ? { signal: controller.signal } : {}),
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const respText = await response.text().catch(() => '');
+          if (respText) {
+            try {
+              const parsed = JSON.parse(respText);
+              if (parsed && (parsed.ok === false || parsed.success === false || parsed.status === 'error')) {
+                throw new Error(parsed.error || parsed.message || 'GAS 回傳失敗');
+              }
+            } catch (jsonErr) {
+              if (jsonErr && jsonErr.name !== 'SyntaxError') {
+                throw jsonErr;
+              }
+            }
+          }
+        } finally {
+          if (timeoutId) clearTimeout(timeoutId);
+        }
+      }
+
+      /**
+       * 背景非阻塞同步取照碼至 Google Apps Script（防 CORS preflight，失敗靜默重試一次，不遮擋 QR Code 與列印）
+       */
+      function syncPickupCodeToGasInBackground(task, isManualRetry = false) {
+        const { gasUrl, code, url } = task || {};
+        if (!gasUrl || !code || !url || !/^https?:\/\//i.test(gasUrl)) return;
+
+        if (isManualRetry) {
+          updateKioskGasStatusIndicator('syncing', `LINE 序號 ${code} 重傳中`);
+        }
+
+        const run = async () => {
+          try {
+            await postPickupCodeToGasOnce(gasUrl, code, url);
+            if (appState.lastFailedGasTask && appState.lastFailedGasTask.code === code) {
+              appState.lastFailedGasTask = null;
+            }
+            updateKioskGasStatusIndicator('done');
+          } catch (firstErr) {
+            console.warn('[GAS Sync] 初次同步失敗，1.5 秒後靜默重試一次：', firstErr);
+            await new Promise((resolve) => setTimeout(resolve, 1500));
+            try {
+              await postPickupCodeToGasOnce(gasUrl, code, url);
+              if (appState.lastFailedGasTask && appState.lastFailedGasTask.code === code) {
+                appState.lastFailedGasTask = null;
+              }
+              updateKioskGasStatusIndicator('done');
+            } catch (retryErr) {
+              console.warn('[GAS Sync] 重試後仍同步失敗：', retryErr);
+              appState.lastFailedGasTask = { gasUrl, code, url };
+              updateKioskGasStatusIndicator('error', `LINE 序號 ${code} 同步失敗・點此重試`);
+            }
+          }
+        };
+
+        run();
+      }
+
       function buildPickupUrl(secureUrl) {
         const base = `${window.location.origin}${window.location.pathname}`;
         return `${base}?view=${encodeURIComponent(secureUrl)}`;
@@ -4288,8 +4543,8 @@
         if (typeof window.QRCode === 'function') {
           new window.QRCode(qrContainer, {
             text: pickupUrl,
-            width: 220,
-            height: 220,
+            width: 260,
+            height: 260,
             colorDark: '#5b0e0d',
             colorLight: '#ffffff',
             correctLevel: window.QRCode.CorrectLevel.M,
@@ -4620,7 +4875,7 @@
         if (resumeExisting && appState.kioskResetRemaining > 0) {
           appState.kioskResetRemaining = Math.max(10, appState.kioskResetRemaining);
         } else {
-          appState.kioskResetRemaining = Math.max(10, Number(CONFIG.capture.kioskResetSeconds) || 60);
+          appState.kioskResetRemaining = Math.max(10, Number(CONFIG.capture.kioskResetSeconds) || 90);
         }
 
         const timerEl = $('kiosk-reset-timer');
@@ -4797,19 +5052,14 @@
         if (gridEl) gridEl.classList.toggle('hidden', showCustom);
         if (customPanelEl) customPanelEl.classList.toggle('hidden', !showCustom);
 
-        // 各按鈕啟用狀態
-        [1, 2, 3].forEach((n) => {
+        // 各按鈕啟用狀態（1～4 張）
+        [1, 2, 3, 4].forEach((n) => {
           const btn = $(`btn-print-${n}`);
           if (!btn) return;
           btn.disabled = isLocked || (Number.isFinite(remaining) && remaining < n);
         });
 
-        const customBtn = $('btn-print-custom');
-        if (customBtn) {
-          customBtn.disabled = isLocked;
-        }
-
-        // 自訂張數面板數值與加減鈕狀態
+        // 自訂張數面板數值與加減鈕狀態（由 Ctrl+Shift+R 隱藏呼叫）
         const maxCustom = getEffectiveCustomPrintMax();
         if (maxCustom >= 1) {
           appState.customPrintQty = Math.round(clampNumber(appState.customPrintQty, 1, maxCustom));
@@ -4838,7 +5088,7 @@
           showToast(`已達單組列印上限（${CONFIG.maxPrintsPerSession} 張）`);
           return;
         }
-        appState.customPrintQty = Math.min(4, maxCustom);
+        appState.customPrintQty = Math.min(5, maxCustom);
         appState.isCustomPrintOpen = true;
         // 開啟自訂張數時暫停結果頁自動重置倒數，避免輸入到一半跳回待機頁
         pauseKioskResetTimer();
@@ -4977,15 +5227,24 @@
           await printImageSilently(appState.latestPrintObjectUrl, copies);
           appState.isPrinting = false;
           showToast(`已送出 ${copies} 張 4×6 相片至印表機`);
-          // 點擊確定送印完成後直接返回待機首頁（保留 #print-container 交由 afterprint 清理，不影響列印佇列與背景上傳）
-          enterKioskStandby(true);
+          // 送印完成後維持停留在掃碼領照頁，啟動短暫防誤觸冷卻並恢復自動返回倒數
+          startPrintCooldownLock();
+          if (
+            appState.kioskStage === 'result' &&
+            (wasCustomOpen || appState.isKioskResetPaused || appState.kioskResetIntervalId === null)
+          ) {
+            startKioskResetTimer(true);
+          }
         } catch (err) {
           console.error('[Print] 列印失敗：', err);
           appState.isPrinting = false;
           appState.sessionPrintCount = Math.max(0, appState.sessionPrintCount - copies);
           showToast('列印送出失敗，請確認印表機連線狀態', 3000);
           syncKioskPrintUI();
-          if (appState.kioskStage === 'result' && (wasCustomOpen || appState.isKioskResetPaused)) {
+          if (
+            appState.kioskStage === 'result' &&
+            (wasCustomOpen || appState.isKioskResetPaused || appState.kioskResetIntervalId === null)
+          ) {
             startKioskResetTimer(true);
           }
         }
@@ -5126,6 +5385,9 @@
         appState.isShooting = false;
         appState.capturedShots = [];
         appState.previewSlotIndex = 0;
+        appState.latestPickupCode = '';
+        appState.latestStorySecureUrl = '';
+        syncKioskLineCodeUI();
         setCaptureControlsDisabled(false);
         setKioskPanel('standby');
       }
@@ -5135,6 +5397,9 @@
         resetSessionPrintState();
         appState.isShooting = false;
         appState.previewSlotIndex = 0;
+        appState.latestPickupCode = '';
+        appState.latestStorySecureUrl = '';
+        syncKioskLineCodeUI();
         setCaptureControlsDisabled(false);
         setKioskPanel('preview');
 
@@ -5163,12 +5428,15 @@
         const statusText = $('kiosk-processing-status');
 
         if (!cloudName || !uploadPreset) {
+          appState.latestPickupCode = '';
+          appState.latestStorySecureUrl = '';
+          syncKioskLineCodeUI();
           setKioskPanel('result');
           if (qrSuccessEl) qrSuccessEl.classList.add('hidden');
           if (qrFallbackEl) qrFallbackEl.classList.remove('hidden');
           if (errMsgEl) {
             errMsgEl.textContent =
-              '尚未設定 Cloudinary Cloud Name 或 Upload Preset。請點擊右上角齒輪圖示填入參數，或先使用下方按鈕進行本機備份下載。';
+              '尚未設定 Cloudinary Cloud Name 或 Upload Preset。請按 Ctrl+Shift+A 開啟機台設定填入參數，或先使用下方按鈕進行本機備份下載。';
           }
           syncKioskPrintUI();
           startKioskResetTimer();
@@ -5188,14 +5456,28 @@
             frameId,
           });
 
+          appState.latestStorySecureUrl = secureUrl;
+          const gasUrl = getEffectiveGasWebhookUrl();
+          appState.latestPickupCode = gasUrl ? generateLinePickupCode() : '';
+
           const pickupUrl = buildPickupUrl(secureUrl);
           setKioskPanel('result');
           if (qrFallbackEl) qrFallbackEl.classList.add('hidden');
           if (qrSuccessEl) qrSuccessEl.classList.remove('hidden');
           renderQrCode(pickupUrl);
+          syncKioskLineCodeUI();
           SoundEngine.playCompleteChime();
           syncKioskPrintUI();
           startKioskResetTimer();
+
+          // 若已設定 GAS 網址，於背景非阻塞同步取照碼至官方 LINE 資料庫（不影響掃碼與列印）
+          if (gasUrl && appState.latestPickupCode) {
+            syncPickupCodeToGasInBackground({
+              gasUrl,
+              code: appState.latestPickupCode,
+              url: secureUrl,
+            });
+          }
 
           // 立即於背景靜默上傳 4×6 列印版（不阻塞學生掃碼與手動列印，返回待機也不會中斷）
           enqueueBackgroundPrintUpload({
@@ -5208,6 +5490,9 @@
           });
         } catch (err) {
           console.error('[Cloudinary Story] 9:16 上傳失敗：', err);
+          appState.latestPickupCode = '';
+          appState.latestStorySecureUrl = '';
+          syncKioskLineCodeUI();
           setKioskPanel('result');
           if (qrSuccessEl) qrSuccessEl.classList.add('hidden');
           if (qrFallbackEl) qrFallbackEl.classList.remove('hidden');
@@ -5561,6 +5846,7 @@
       function sanitizeKioskPresetParams(params) {
         const urlCloud = params.get('cloud');
         const urlPreset = params.get('preset');
+        const urlGas = params.get('gas');
         let modified = false;
 
         if (urlCloud && urlCloud.trim() !== '') {
@@ -5571,14 +5857,18 @@
           localStorage.setItem(STORAGE_KEYS.uploadPreset, urlPreset.trim());
           modified = true;
         }
+        if (urlGas && urlGas.trim() !== '') {
+          localStorage.setItem(STORAGE_KEYS.gasWebhookUrl, urlGas.trim());
+          modified = true;
+        }
 
-        // 立刻隱藏網址列中的 cloud / preset 參數
-        if (modified || params.has('cloud') || params.has('preset')) {
+        // 立刻隱藏網址列中的 cloud / preset / gas 參數
+        if (modified || params.has('cloud') || params.has('preset') || params.has('gas')) {
           const keepKioskParam = (params.get('mode') || '').toLowerCase() === 'kiosk';
           const cleanUrl = keepKioskParam ? `${window.location.pathname}?mode=kiosk` : window.location.pathname;
           window.history.replaceState(null, '', cleanUrl);
           if (modified) {
-            showToast('已安全儲存雲端上傳設定並隱藏網址參數');
+            showToast('已安全儲存雲端與 LINE 同步設定並隱藏網址參數');
           }
         }
       }
@@ -5919,6 +6209,8 @@
 
         $('input-cloud-name').value = getEffectiveCloudName();
         $('input-upload-preset').value = getEffectiveUploadPreset();
+        $('input-gas-webhook-url').value = getEffectiveGasWebhookUrl();
+        $('checkbox-show-pickup-code').checked = appState.showPickupCode;
         $('checkbox-kiosk-mirror').checked = appState.kioskMirror;
         $('checkbox-kiosk-sound').checked = !appState.isMuted;
         $('slider-countdown-seconds').value = String(appState.countdownSeconds);
@@ -5926,6 +6218,7 @@
 
         syncKioskWhiteBalanceUI();
         syncKioskPrintSettingsUI();
+        syncUsedPickupCodesCountUI();
         populateCameraDeviceList();
         modal.classList.remove('hidden');
         modal.classList.add('flex');
@@ -5990,8 +6283,6 @@
           enterKioskStandby();
         });
 
-        $('btn-kiosk-mute').addEventListener('click', toggleMute);
-
         $('btn-kiosk-retry-cam').addEventListener('click', () => startCamera());
         $('btn-kiosk-mock-cam').addEventListener('click', () => startMockCameraPreview());
 
@@ -6026,13 +6317,52 @@
           }
         });
 
-        // 齒輪設定彈窗事件
-        $('btn-kiosk-settings').addEventListener('click', () => {
-          setWbAlertBanner(null, '');
-          openKioskSettingsModal();
+        // 右下角 LINE 取照碼同步失敗可點低調重試
+        $('kiosk-gas-status').addEventListener('click', () => {
+          if (appState.gasSyncStatus === 'error' && appState.lastFailedGasTask) {
+            const taskToRetry = appState.lastFailedGasTask;
+            appState.lastFailedGasTask = null;
+            syncPickupCodeToGasInBackground(taskToRetry, true);
+          }
         });
+
+        // 機台設定彈窗事件（改由 Ctrl+Shift+A 隱藏快捷鍵呼叫，並支援點擊視窗外關閉）
         $('btn-settings-close').addEventListener('click', closeKioskSettingsModal);
         $('btn-settings-cancel').addEventListener('click', closeKioskSettingsModal);
+        $('checkbox-kiosk-sound').addEventListener('change', (e) => {
+          appState.isMuted = !Boolean(e.target.checked);
+          localStorage.setItem(STORAGE_KEYS.soundMuted, String(appState.isMuted));
+          syncMuteIcons();
+          if (!appState.isMuted) {
+            SoundEngine.playBeep(false);
+            showToast('已開啟提示音與快門音效');
+          } else {
+            showToast('已靜音');
+          }
+        });
+        $('checkbox-show-pickup-code').addEventListener('change', (e) => {
+          appState.showPickupCode = Boolean(e.target.checked);
+          localStorage.setItem(STORAGE_KEYS.showPickupCode, String(appState.showPickupCode));
+          syncKioskLineCodeUI();
+          showToast(appState.showPickupCode ? '已開啟結果頁顯示領照序號' : '已隱藏結果頁領照序號（背景仍正常回傳 GAS）');
+        });
+        const settingsModalEl = $('kiosk-settings-modal');
+        let settingsPointerStartedInside = false;
+        if (settingsModalEl) {
+          settingsModalEl.addEventListener('pointerdown', (e) => {
+            settingsPointerStartedInside = e.target !== settingsModalEl;
+          });
+          settingsModalEl.addEventListener('click', (e) => {
+            if (!settingsPointerStartedInside && e.target === settingsModalEl) {
+              closeKioskSettingsModal();
+            }
+            settingsPointerStartedInside = false;
+          });
+        }
+        $('btn-reset-used-pickup-codes').addEventListener('click', () => {
+          resetUsedPickupCodes();
+          showToast('已重置本機已使用序號清單');
+        });
         $('btn-refresh-devices').addEventListener('click', async () => {
           await populateCameraDeviceList();
           showToast('已更新攝影機列表');
@@ -6130,18 +6460,14 @@
           showToast(`已恢復預設美肌（磨皮 ${DEFAULT_KIOSK_BEAUTY.smooth}%・提亮 ${DEFAULT_KIOSK_BEAUTY.whiten}%）`);
         });
 
-        // 4×6 靜默列印四宮格、自訂張數輸入器與確認彈窗事件（僅限現場機台結果頁）
-        [1, 2, 3].forEach((copies) => {
+        // 4×6 靜默列印四宮格（1～4 張）、隱藏自訂張數輸入器與確認彈窗事件（僅限現場機台結果頁）
+        [1, 2, 3, 4].forEach((copies) => {
           const btn = $(`btn-print-${copies}`);
           if (btn) {
             btn.addEventListener('click', () => {
               openPrintConfirmModal(copies);
             });
           }
-        });
-
-        $('btn-print-custom').addEventListener('click', () => {
-          openCustomPrintPanel();
         });
 
         $('btn-custom-print-dec').addEventListener('click', () => {
@@ -6211,6 +6537,8 @@
           e.preventDefault();
           const newCloud = $('input-cloud-name').value.trim();
           const newPreset = $('input-upload-preset').value.trim();
+          const newGasUrl = $('input-gas-webhook-url').value.trim();
+          const newShowPickupCode = $('checkbox-show-pickup-code').checked;
           const newDevice = $('select-kiosk-camera').value;
           const newMirror = $('checkbox-kiosk-mirror').checked;
           const newSound = $('checkbox-kiosk-sound').checked;
@@ -6218,9 +6546,12 @@
 
           localStorage.setItem(STORAGE_KEYS.cloudName, newCloud);
           localStorage.setItem(STORAGE_KEYS.uploadPreset, newPreset);
+          localStorage.setItem(STORAGE_KEYS.gasWebhookUrl, newGasUrl);
+          localStorage.setItem(STORAGE_KEYS.showPickupCode, String(newShowPickupCode));
           localStorage.setItem(STORAGE_KEYS.cameraDeviceId, newDevice);
           localStorage.setItem(STORAGE_KEYS.kioskMirror, String(newMirror));
           localStorage.setItem(STORAGE_KEYS.soundMuted, String(!newSound));
+          appState.showPickupCode = newShowPickupCode;
           appState.countdownSeconds = newCountdown;
           saveCountdownSecondsToStorage();
           saveKioskWhiteBalanceToStorage();
@@ -6234,6 +6565,20 @@
 
           syncMuteIcons();
           syncKioskPrintUI();
+          if (appState.kioskStage === 'result' && appState.latestStorySecureUrl) {
+            const effectiveGasUrl = getEffectiveGasWebhookUrl();
+            if (!effectiveGasUrl) {
+              appState.latestPickupCode = '';
+            } else if (!appState.latestPickupCode) {
+              appState.latestPickupCode = generateLinePickupCode();
+              syncPickupCodeToGasInBackground({
+                gasUrl: effectiveGasUrl,
+                code: appState.latestPickupCode,
+                url: appState.latestStorySecureUrl,
+              });
+            }
+          }
+          syncKioskLineCodeUI();
           applyPreviewVisualStyles();
           closeKioskSettingsModal();
           showToast('機台設定已儲存');
@@ -6255,6 +6600,25 @@
             }
             return;
           }
+
+          // 工作人員隱藏快捷鍵：Ctrl+Shift+A 開啟／關閉機台設定視窗（避免學生在畫面誤觸）
+          if (
+            e.ctrlKey &&
+            e.shiftKey &&
+            !e.altKey &&
+            (e.key === 'A' || e.key === 'a' || e.code === 'KeyA')
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (isSettingsModalOpen()) {
+              closeKioskSettingsModal();
+            } else if (!isPrintConfirmModalOpen()) {
+              setWbAlertBanner(null, '');
+              openKioskSettingsModal();
+            }
+            return;
+          }
+
           if (isSettingsModalOpen()) {
             if (e.key === 'Escape') closeKioskSettingsModal();
             return;
@@ -6272,6 +6636,23 @@
 
           const tag = (document.activeElement && document.activeElement.tagName) || '';
           if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+
+          // 工作人員隱藏快捷鍵：結果頁按下 Ctrl+Shift+R 呼叫（或維持）自訂列印張數面板，並攔截瀏覽器強制重新整理
+          if (
+            appState.kioskStage === 'result' &&
+            appState.kioskPrint.enabled &&
+            e.ctrlKey &&
+            e.shiftKey &&
+            !e.altKey &&
+            (e.key === 'R' || e.key === 'r' || e.code === 'KeyR')
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!appState.isCustomPrintOpen) {
+              openCustomPrintPanel();
+            }
+            return;
+          }
 
           // 結果頁「自訂張數輸入器」開啟中：支援加減微調、Enter 彈出確認、Esc 取消
           if (appState.kioskStage === 'result' && appState.isCustomPrintOpen) {
@@ -6294,15 +6675,17 @@
             return;
           }
 
-          // 結果頁數字鍵 1 / 2 / 3 對應呼叫列印 1~3 張確認視窗（未開啟自訂面板、列印功能啟用中）
+          // 結果頁數字鍵 1 / 2 / 3 / 4 對應呼叫列印 1~4 張確認視窗（未開啟自訂面板、列印功能啟用中）
           if (appState.kioskStage === 'result' && appState.kioskPrint.enabled && !e.ctrlKey && !e.metaKey && !e.altKey) {
             const printKeyMap = {
               '1': 1,
               '2': 2,
               '3': 3,
+              '4': 4,
               Numpad1: 1,
               Numpad2: 2,
               Numpad3: 3,
+              Numpad4: 4,
             };
             const quickCopies = printKeyMap[e.key] || printKeyMap[e.code];
             if (quickCopies) {
